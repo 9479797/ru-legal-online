@@ -604,8 +604,14 @@ function head(title, sub, risk) {
 
 function changeScope(next) {
   if(next==='sale' && S.scope!=='sale'){
-    S.saleChosen=['site','vkshop','market','donut','tgbot'].includes(S.path[2]);
-    if(S.saleChosen) S.salePlace=S.path[2];
+    const context=(S.path||[]).join('/');
+    // Вручную выбранное место продажи сохраняем при возврате к той же связке.
+    // Новая связка заново определяет исходное место, не наследуя старую покупку.
+    if (S.saleChoiceRoute!==context) {
+      S.saleChosen=['site','vkshop','market','donut','tgbot'].includes(S.path[2]);
+      if(S.saleChosen) S.salePlace=S.path[2];
+      S.saleChoiceRoute=context;
+    }
   }
   S.scope=next;render();
 }
@@ -621,6 +627,11 @@ function returnToChoice(num) {
   const position = {left:window.scrollX, top:window.scrollY};
   const lists = [...document.querySelectorAll('.board-choices')].map(el=>({id:el.closest('.step').id, top:el.scrollTop, left:el.scrollLeft}));
   if (num > 0) S.path = S.path.slice(0, num);
+  else if (S.goal==='book' && S.scope==='sale') {
+    // Кнопка этапа продажи ведёт обратно к выбору места предложения.
+    S.saleChosen=false;
+    S.saleChoiceRoute=(S.path||[]).join('/');
+  }
   render();
   for (const saved of lists) {
     const list = document.getElementById(saved.id)?.querySelector('.board-choices');
@@ -667,7 +678,7 @@ document.addEventListener('click', (e) => {
   const bs = e.target.closest('[data-book-scope]');
   if (bs) { if(dlg.open) dlg.close(); changeScope(bs.dataset.bookScope); return; }
   const sp = e.target.closest('[data-sale-place]');
-  if (sp) { if(dlg.open) dlg.close(); S.salePlace = sp.dataset.salePlace; S.saleChosen=true; render(); return; }
+  if (sp) { if(dlg.open) dlg.close(); S.salePlace = sp.dataset.salePlace; S.saleChosen=true; S.saleChoiceRoute=(S.path||[]).join('/'); render(); return; }
   const tl = e.target.closest('[data-tool]');
   if (tl) { if (tl.dataset.tool === 'calendar') openCalendar(); else openCompare(); return; }
   const s = e.target.closest('[data-save]');
