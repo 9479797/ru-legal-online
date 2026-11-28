@@ -46,15 +46,16 @@ assert(ads.here.can.some(x=>x.includes('erid')),
  'Проверка маркировки рекламы маркетплейса отсутствует');
 // Конкретные подтверждённые каналы публикации:
 const market=D.bookPlaces.market;
-assert(market.details.includes('Ozon')&&market.details.includes('Wildberries')&&
- market.details.includes('Ridero')&&market.details.includes('Литрес'),
- 'Нет подсказки по конкретным книжным сервисам');
+assert(market.details.includes('Ozon')&&market.details.includes('Ridero')&&
+ market.details.includes('Литрес'),'Нет подсказки по цифровым книжным сервисам');
+assert(!market.details.includes('печатные книги'),'Печатные товары не должны быть предлагаемым путём');
 assert(market.details.includes('не подтверждает самостоятельную загрузку любого PDF'),
  'Озон ошибочно подан как универсальный PDF-магазин');
-assert(market.check.some(x=>x.text.includes('печатного материала'))&&
- market.check.some(x=>x.text.includes('Электронная книга и PDF')),
- 'Не разделены печатные и цифровые предложения');
-assert(card.details.includes('Для PDF-памятки отдельно выясните'),
+assert(market.check.some(x=>x.text.includes('Электронная книга и отдельный PDF')),
+ 'Потеряно различие электронной книги и отдельного PDF');
+assert(!market.check.some(x=>/печатн|печать по требованию/i.test(x.text)),
+ 'Активный чек-лист не должен предлагать бумажную продукцию');
+assert(card.details.includes('Для отдельного PDF нужно проверить'),
  'Неподтверждённая продажа PDF выглядит безусловно доступной');
 const page=fs.readFileSync(root+'index.html','utf8');
 const from=page.indexOf('const place ='),to=page.indexOf('\nfunction card(',from);
