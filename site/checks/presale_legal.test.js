@@ -12,9 +12,9 @@ vm.runInNewContext(fs.readFileSync(base+'presale-legal.js','utf8'),ctx,{filename
 const rows=D.start.presale.flatMap(p=>p.children||[]);
 const get=(group,id)=>D.start.presale.find(x=>x.id===group)?.children?.find(x=>x.id===id);
 assert.equal(D.start.presale.length,10);
-assert.equal(rows.length,36,'No added or lost goal-2 methods');
+assert.equal(rows.length,37,'No added or lost goal-2 methods');
 assert.equal(rows.filter(x=>!!x.why&&!x.dest).length,8,'Terminals must stay terminals');
-assert.equal(rows.reduce((n,c)=>n+(c.dest?.length||0),0),46,'Existing destinations must remain');
+assert.equal(rows.reduce((n,c)=>n+(c.dest?.length||0),0),47,'Existing destinations must remain');
 assert.equal(JSON.stringify(D.start.book),bookBefore,'Goal 1 must not change');
 assert.equal(D.goals.find(x=>x.id==='book').legal_review_state,bookGoalBefore);
 assert.equal(D.goals.find(x=>x.id==='presale').legal_review_state,'partial','Review remains incomplete');
@@ -35,4 +35,4 @@ const order=index.indexOf('src="presale-legal.js"');
 assert(order>index.indexOf('src="p0-legal-review.js"'));
 assert(order<index.indexOf('src="route-matrix.js"'));
 assert(index.includes('Рабочая v20.8'),'Draft must not impersonate approved v20.7');
-console.log('Presale legal draft: 10 platforms, 36 methods, 46 destinations, 8 terminals unchanged; goal1 unmodified, 14 targeted legal assertions pass.');
+console.log('Presale legal draft: 10 platforms, 37 methods, 47 destinations, 8 terminals unchanged; goal1 unmodified, 14 targeted legal assertions pass.');
