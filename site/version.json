@@ -58,7 +58,7 @@
     "checks/legal_corrections_2026-11-29.test.js": "5a66b0cd93f048a2464c47f230cfcd9f48408f3242367a74c488b52a52f86397",
     "presale-legal.js": "c1b9ec24f68cff85932f7b2e1ebbae2c6817d79ff3c50ccf39d318c3f9818502",
     "checks/presale_legal.test.js": "e4cb67feca84191bfefae01e8ded5cea4a1e2110f42a1b084770bf34c9c16bf8",
-    "checks/browser_smoke.cjs": "f2ec5654a1bb057c786347ae620a72d448f50a652c5bcaa16ae7554924d37cba"
+    "checks/browser_smoke.cjs": "147bc7f4363a0e02ff775c750dfe25687874282c66cf3c871113fe7ad6a273a8"
   },
   "canonical_main_modified": false,
   "backup_location": "reviews/ru-reklama-online/site-audit-2026-11-23/ in pravka/reklama-audit-checkpoint-2026-11",
