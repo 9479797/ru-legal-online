@@ -21,7 +21,7 @@ assert.equal(D.goals.find(x=>x.id==='presale').legal_review_state,'partial','Rev
 assert.equal(get('bloggers','presale-bl-paid').risk,'y','Influencer without actual platform cannot be marked green');
 assert(get('bloggers','presale-bl-paid').details.includes('URL'));
 assert.equal(get('bloggers','presale-bl-banned').fines.length,0,'No automatic sanction for mixed scenario');
-assert(get('vk','p-vk-early').details.includes('не предрешает'),'Own-product post must not be automatic advertising');
+assert(get('vk','p-vk-early').details.includes('нельзя автоматически решать вопрос'),'Own-product post must not be automatic advertising');
 assert(!get('vk','p-vk-early').details.includes('Реклама: маркировка'),'No blanket erid requirement for own post');
 assert(get('list','p-wl-old').details.includes('если такое предварительное согласие было получено'),'Old contacts with proven consent not automatically prohibited');
 assert(get('list','p-wl-mail').details.includes('email'),'Email route specifically assessed');
