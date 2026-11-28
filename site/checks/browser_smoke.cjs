@@ -125,7 +125,7 @@ async function checkPresaleDraft(page){
   assert((await page.locator('#dlg').innerText()).includes('URL'),'Actual publication platform warning absent');
   await page.locator('#dlg .x').click();
   await selectCard(page,0,'instagram');
-  assert.equal(await page.locator('#step-2 button[data-id="p-ig-info"]').count(),1,'Instagram conditional own-product info lost');
+  assert.equal(await page.locator('#step-2 button[data-pick="1"][data-id="p-ig-info"]').count(),1,'Instagram conditional own-product info lost');
   await selectCard(page,1,'p-ig-ad');
   assert.equal(await page.locator('#step-4').count(),0,'Instagram advertising terminal must not produce an offer');
   await selectCard(page,0,'list');
