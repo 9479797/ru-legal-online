@@ -336,16 +336,16 @@ window.SCHEMA = {
   ],
 
   goals: [
-    { id: "book", name: "Продать текстовые материалы: памятку, гайд, книгу", short: "текстовые материалы", obj: "текстовые материалы", ready: true },
-    { id: "presale", name: "Предпродажа курса", short: "предпродажа", obj: "предзапись на курс", ready: true },
-    { id: "course", name: "Продать онлайн-курс", short: "курс", obj: "курс", ready: true },
-    { id: "marathon", name: "Продать марафон или интенсив", short: "марафон", obj: "марафон", ready: true },
-    { id: "club", name: "Продать платный клуб или подписку", short: "клуб или подписка", obj: "доступ в клуб", ready: true, destHint: "где принимаете оплату" },
-    { id: "doula", name: "Продать личное сопровождение", short: "личное сопровождение", obj: "сопровождение", ready: true },
-    { id: "consult", name: "Продать персональную консультацию", short: "консультация", obj: "консультации", ready: true, destHint: "в каком формате" },
-    { id: "event", name: "Продать билеты на онлайн-мероприятие", short: "онлайн-мероприятие", obj: "билеты", ready: true, destHint: "где продаёте и проводите" },
-    { id: "adsell", name: "Продать рекламу в своём канале", short: "продажа рекламы", ready: true, startTitle: "Где ваш канал", destHint: "как оформить" },
-    { id: "partner", name: "Платить партнёрам за продажи (партнёрская программа)", short: "партнёрская программа", ready: true, startTitle: "Кто продаёт ваш продукт за процент", startHint: "цвет полосы — риск работы с такими партнёрами", destHint: "через что работаете" }
+    { id: "book", name: "Продать текстовые материалы: памятку, гайд, книгу", short: "текстовые материалы", obj: "текстовые материалы", ready: true, legal_review_state: "partial" },
+    { id: "presale", name: "Предпродажа курса", short: "предпродажа", obj: "предзапись на курс", ready: true, legal_review_state: "pending" },
+    { id: "course", name: "Продать онлайн-курс", short: "курс", obj: "курс", ready: true, legal_review_state: "pending" },
+    { id: "marathon", name: "Продать марафон или интенсив", short: "марафон", obj: "марафон", ready: true, legal_review_state: "pending" },
+    { id: "club", name: "Продать платный клуб или подписку", short: "клуб или подписка", obj: "доступ в клуб", ready: true, legal_review_state: "pending", destHint: "где принимаете оплату" },
+    { id: "doula", name: "Продать личное сопровождение", short: "личное сопровождение", obj: "сопровождение", ready: true, legal_review_state: "pending" },
+    { id: "consult", name: "Продать персональную консультацию", short: "консультация", obj: "консультации", ready: true, legal_review_state: "partial", destHint: "в каком формате" },
+    { id: "event", name: "Продать билеты на онлайн-мероприятие", short: "онлайн-мероприятие", obj: "билеты", ready: true, legal_review_state: "pending", destHint: "где продаёте и проводите" },
+    { id: "adsell", name: "Продать рекламу в своём канале", short: "продажа рекламы", ready: true, legal_review_state: "pending", startTitle: "Где ваш канал", destHint: "как оформить" },
+    { id: "partner", name: "Платить партнёрам за продажи (партнёрская программа)", short: "партнёрская программа", ready: true, legal_review_state: "pending", startTitle: "Кто продаёт ваш продукт за процент", startHint: "цвет полосы — риск работы с такими партнёрами", destHint: "через что работаете" }
   ],
 
   formWho: { none: "без оформления", self: "для самозанятого", ipnpd: "для ИП на НПД", ip: "для ИП", ooo: "для ООО", ano: "для АНО" },
