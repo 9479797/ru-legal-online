@@ -37,7 +37,7 @@ async function checkMainRoute(page){
   await selectCard(page,1,'book-site-page');
   await selectCard(page,2,'site');
   assert.equal(await page.locator('#step-4').count(),1,'Main route lacks result');
-  assert((await page.locator('#step-4').innerText()).includes('Путь до оформления заказа'),'Missing offer-preview logic');
+  assert((await page.locator('#step-4').innerText()).includes('Что произойдёт после перехода'),'Missing offer-preview explanation');
   await page.screenshot({path:path.join(output,'desktop-result.png'),fullPage:false});
 }
 async function checkBackAndPersistence(page){
