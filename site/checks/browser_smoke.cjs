@@ -121,7 +121,9 @@ async function checkPresaleDraft(page){
   assert.equal(await paid.count(),1,'Paid blogger route button must exist');
   assert(await paid.evaluate(el=>el.closest('.opt')?.classList.contains('y')),'Unverified paid blogger route must be yellow');
   await selectCard(page,1,'presale-bl-paid');
-  assert((await page.locator('#steps').innerText()).includes('URL'),'Actual publication platform warning absent');
+  await page.locator('#step-2 button[data-more="1"][data-id="presale-bl-paid"]').first().click();
+  assert((await page.locator('#dlg').innerText()).includes('URL'),'Actual publication platform warning absent');
+  await page.locator('#dlg .x').click();
   await selectCard(page,0,'instagram');
   assert.equal(await page.locator('#step-2 button[data-id="p-ig-info"]').count(),1,'Instagram conditional own-product info lost');
   await selectCard(page,1,'p-ig-ad');
