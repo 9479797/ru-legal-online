@@ -51,14 +51,14 @@
     "TASKS.md": "b7ff0c6e4f3d319e313a2ad4988498c83260c7abbaa659ad4e3e2a1a30f9ec42",
     "telegram-funnels.js": "a7062e7dce716dfedf719486ba9667a52d9affe75dd5069ad92f08f7a87312d0",
     "youtube-funnels.js": "7b08f5fa66254135dcf5dab9bc833ec255ddf8307211117009e1ad82789ec9da",
-    "version.json": "3c607fc1c739d10ee942272d199d48590a4c556715614886f4004669b63d7d28",
+    "version.json": "5464c1ca1f128a6242dba96a1c64b91add06593a626db1e87d9bdb3cc6dfa5fb",
     "checks/legal_corrections_2026-11-29.test.js": "5a66b0cd93f048a2464c47f230cfcd9f48408f3242367a74c488b52a52f86397",
     "presale-legal.js": "c1b9ec24f68cff85932f7b2e1ebbae2c6817d79ff3c50ccf39d318c3f9818502",
     "checks/presale_legal.test.js": "e4cb67feca84191bfefae01e8ded5cea4a1e2110f42a1b084770bf34c9c16bf8",
-    "checks/browser_smoke.cjs": "147bc7f4363a0e02ff775c750dfe25687874282c66cf3c871113fe7ad6a273a8"
+    "checks/browser_smoke.cjs": "5ab4dfff8c6d4476a1c9dceceedc3ba73564fae232639e1f8dab8e0d5431bb00"
   },
   "source_ref": "work/presale-goal2-2026-11-29",
-  "source_commit_before_manifest": "07c86e7ea7f5006034cdb429928f3fd5bd3780e8",
+  "source_commit_before_manifest": "909e530e1787bf0eaaf901eeb4978734e5a88e46",
   "previous_published_url_unverified": "https://reklama-frontend.gulfopt.chatgpt.site",
   "publish_status": "Рабочая редакция v20.8 цели №2 — не утверждена, не merged",
   "drive_site_folder": "https://drive.google.com/drive/folders/10BkTBIjl9sIcI2GvyHU4arxgByXkQ8gp",
