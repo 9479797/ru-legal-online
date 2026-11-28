@@ -10,7 +10,7 @@ const fs = require('node:fs');
 const http = require('node:http');
 const { chromium } = require('playwright');
 const root = path.resolve(__dirname, '..');
-const output = path.join(__dirname, 'browser-screenshots');
+const output = path.resolve(root, '..', 'browser-artifacts');
 fs.mkdirSync(output, {recursive:true});
 
 const mime = {'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.md':'text/plain; charset=utf-8'};
