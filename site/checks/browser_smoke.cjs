@@ -117,8 +117,9 @@ async function checkPresaleDraft(page){
   await selectCard(page,2,'plsite');
   assert.equal(await page.locator('#step-4').count(),1,'Goal2 destination not rendered');
   await selectCard(page,0,'bloggers');
-  const paid=page.locator('#step-2 .opt.y button[data-id="presale-bl-paid"]');
-  assert.equal(await paid.count(),1,'Unverified paid blogger route must be yellow');
+  const paid=page.locator('#step-2 button[data-pick="1"][data-id="presale-bl-paid"]').first();
+  assert.equal(await paid.count(),1,'Paid blogger route button must exist');
+  assert(await paid.evaluate(el=>el.closest('.opt')?.classList.contains('y')),'Unverified paid blogger route must be yellow');
   await selectCard(page,1,'presale-bl-paid');
   assert((await page.locator('#steps').innerText()).includes('URL'),'Actual publication platform warning absent');
   await selectCard(page,0,'instagram');
