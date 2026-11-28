@@ -54,6 +54,7 @@ jobs:
           node site/checks/marketplace_all_methods.test.js
           node site/checks/book_print_disabled.test.js
           node site/checks/goal1_cross_routes.test.js
+          node site/checks/goal1_all_results.test.js
           node site/checks/consult_legal.test.js
           node site/checks/all_goal_sectioning.test.js
           node site/checks/goal1_copy.test.js
