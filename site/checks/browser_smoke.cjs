@@ -123,11 +123,26 @@ async function main(){
     await checkSaleMode(page);
     await checkInfluencerPlatforms(page);
     await checkCriticalTerminals(page);
-    await page.setViewportSize({width:390,height:844});
     await page.evaluate(()=>localStorage.clear());
-    await page.reload({waitUntil:'domcontentloaded'});
-    assert.equal(await page.locator('#steps button[data-pick="0"]').count()>0,true,'Mobile route selection missing');
-    await page.screenshot({path:path.join(output,'mobile-home.png'),fullPage:false});
+    for (const width of [320,390,430]) {
+      await page.setViewportSize({width,height:844});
+      await page.reload({waitUntil:'domcontentloaded'});
+      assert.equal(await page.locator('#steps button[data-pick="0"]').count()>0,true,'Mobile route selection missing');
+      const navigation = await page.evaluate(()=>{
+        const box = document.querySelector('.winbtns');
+        const outer = box.getBoundingClientRect();
+        return {
+          overflow:box.scrollWidth>box.clientWidth,
+          visible:[...box.children].every(el=>{
+            const r=el.getBoundingClientRect();
+            return r.left>=outer.left-1 && r.right<=outer.right+1 &&
+                   r.right<=innerWidth+1 && el.scrollWidth<=el.clientWidth+1;
+          })
+        };
+      });
+      assert(!navigation.overflow && navigation.visible,'Mobile header controls clipped at '+width+'px');
+      if(width===390) await page.screenshot({path:path.join(output,'mobile-home.png'),fullPage:false});
+    }
     assert.deepEqual(errors,[],'Uncaught browser JavaScript errors');
     console.log(JSON.stringify({status:'PASS',browser:'Chromium',checked:'desktop/main route/back without autoscroll/persistence/sale/mismatched product/influencer platform/8 P0/mobile',screenshots:3}));
   } catch(e){
