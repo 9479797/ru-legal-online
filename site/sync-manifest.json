@@ -37,7 +37,7 @@
     "frontend-motion.js": "0c335a2b8709541b5bd92fb2a8f69b2da72ab4ad5a2faed8637c1f8a2561ee32",
     "frontend.css": "f4b0cfbbe875403c33ffb758870353b7f4575d8bf821b4f3463fe3ad32875a61",
     "goal1-copy.js": "38bb98a421e998bc1f161add0d8827a418dc25fb3af228624a4a1d593c3465cc",
-    "index.html": "690fdae88481ac22a7bcc21d117b8533c45701fbc08db0469e5facc7f6d19ded",
+    "index.html": "073cc11c511120fbb8116b0dcd6a1421ffb8f09981f8fad6388b412a29460f18",
     "instagram-legal.js": "d716c7a39994c53a0f06d81551973255e88ec0e06560f06f7c260e72af282014",
     "LEGAL_REVIEW_2026-11-24.md": "e81dd87e65e24cb0aab677593ac2e2b739a6382c4921900c64505903cba9b9fa",
     "markirovka.html": "9c00877e973f1ac02ad4e005a35ae40a8ca7fcc445482701bcf2a62db00256fa",
@@ -51,7 +51,7 @@
     "TASKS.md": "18ea434d5867aa637b1e34fc8ad20c406191047a5bc9f75b4ee6f8df8e8fb794",
     "telegram-funnels.js": "a7062e7dce716dfedf719486ba9667a52d9affe75dd5069ad92f08f7a87312d0",
     "youtube-funnels.js": "7b08f5fa66254135dcf5dab9bc833ec255ddf8307211117009e1ad82789ec9da",
-    "version.json": "fe7cd059384b104ac66c5d76d145825bf502716db07c2248b052c92424c2c437",
+    "version.json": "6f2722443974b6124d97e5e310ad499ca87b6b74a074a02c35bad8049de07189",
     "checks/legal_corrections_2026-11-29.test.js": "e8a8b5670f2b8ec30ed773d3747d28f810b56e0eea0a0ac2e86c41bcb0151e38"
   },
   "source_ref": "pravka/site-legal-corrections-2026-11-29",
