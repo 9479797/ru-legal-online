@@ -48,6 +48,20 @@ for(const a of D.start.book)for(const b of a.children||[]){
    assert(!re.test(t||''),'Бумажная продажа осталась в активной карточке '+b.id+': '+t);
  }
 }
+// Справочные пояснения и два редакторских примера у каждой активной карточки
+// тоже не должны предлагать исключённый физический продукт.
+for(const file of ['card-help.js','goal1-copy.js'])
+  vm.runInNewContext(fs.readFileSync(root+file,'utf8'),schema,{filename:file});
+for(const a of D.start.book)for(const b of [a,...a.children||[]]){
+ const help=schema.window.CardHelp.get(b);
+ for(const t of [help.explanation,...help.examples.flatMap(x=>[x.text,x.why]),help.note||''])
+   assert(!re.test(t||''),'Печатный продукт остался в активной подсказке '+b.id+': '+t);
+}
+for(const id of Object.keys(D.bookPlaces)){
+ const help=schema.window.CardHelp.get({id,routeResult:'offer',materialFormat:'file'});
+ for(const t of [help.explanation,...help.examples.flatMap(x=>[x.text,x.why])])
+   assert(!re.test(t||''),'Печатный продукт остался в справке места назначения '+id+': '+t);
+}
 // Состав путей не меняется, модель доступа к сайту пока только в плане разработки.
 assert.equal(D.routeMatrix.rows.length,65);
 assert.equal(D.routeMatrix.rows.reduce((n,r)=>n+r.destinations.length,0),585);
