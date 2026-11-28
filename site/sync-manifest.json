@@ -48,10 +48,10 @@
     "route-matrix.js": "8c700dc94789cb6b6610d09f2162bef048643d4765c960b9a84b064a817a4f59",
     "settings-layout.js": "1613c4c6772338063b21f62addb8be0916affb907686c035c9d61d8eb3f7285e",
     "SOURCES.md": "032f42d2586c4ba7c19ffb66691706528475e7acefdc6523e7b5d215e2fbf535",
-    "TASKS.md": "e381e13e627b74ed9ff480bc42d8a2d3c8f62bdcd4985d30b85b77dc723afa85",
+    "TASKS.md": "81ad8e47f6f4e1b66cf1e586e54eb3700e6a7f6eaf57ba6c5f6182dd8a3fd238",
     "telegram-funnels.js": "a7062e7dce716dfedf719486ba9667a52d9affe75dd5069ad92f08f7a87312d0",
     "youtube-funnels.js": "7b08f5fa66254135dcf5dab9bc833ec255ddf8307211117009e1ad82789ec9da",
-    "version.json": "a4cec64a58030a106fe1115d8366f09d1884b311c86c24486d3a1b331d90ca13",
+    "version.json": "4ff60f6d9ac77ab8c7416d38610ceebd205197d23ce52100b61872fc246af407",
     "checks/legal_corrections_2026-11-29.test.js": "e8a8b5670f2b8ec30ed773d3747d28f810b56e0eea0a0ac2e86c41bcb0151e38"
   },
   "source_ref": "main",
