@@ -39,6 +39,7 @@
     const rename=t=>t.replace(/Печатная книга/g,'Печатные материалы').replace(/печатная книга/g,'печатные материалы').replace(/печатной книги/g,'печатных материалов').replace(/печатную книгу/g,'печатные материалы').replace(/о книге/g,'о материале').replace(/книги/g,'материала').replace(/книгу/g,'материал');
     a.short=rename(a.short);
     b.name=rename(b.name); b.short=rename(b.short);
+    if(b.id==='book-site-sample') b.short='Фрагмент на сайте → предложение полной версии материала.';
     if(a.nextTitle) a.nextTitle=rename(a.nextTitle);
     if(b.id==='tg-expert') b.name='Экспертная публикация в канале';
     if(b.id==='tg-reply') b.short='Ответьте по существу вопроса; ссылка на предложение нужна не всегда.';
