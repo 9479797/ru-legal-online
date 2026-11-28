@@ -40,8 +40,13 @@ for(const sample of [false,true]){
  if(chain.length<3){
    earlyEnds++;
    assert(!hasOrder&&!hasSubscription,key+' — остановленный путь представлен покупкой');
-   if(b.why)assert(titles.includes(b.review?'Что нужно проверить':'Почему нельзя'),
-     key+' — отсутствует основание предупреждения');
+   if(b.why){
+     if(ctx.window.InstagramCodewordFlow.active(S,'all'))
+       assert(titles.includes('Правовой итог')&&JSON.stringify(out).includes('запрещён'),
+         key+' — в особой цепочке Instagram потерян правовой итог');
+     else assert(titles.includes(b.review?'Что нужно проверить':'Почему нельзя'),
+       key+' — отсутствует основание предупреждения');
+   }
    if(b.uncommitted)assert(JSON.stringify(out).includes('не гарантированы'),
      key+' — подарок даёт ложную гарантию');
    if(issue)assert(titles.includes('Статус маршрута'),
