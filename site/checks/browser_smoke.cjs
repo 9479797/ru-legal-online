@@ -106,6 +106,34 @@ async function checkCriticalTerminals(page){
     assert(result.includes('Почему')||result.includes('Требуется')||result.includes('проверить'),'P0 warning not displayed: '+platform+'/'+method);
   }
 }
+async function checkPresaleDraft(page){
+  await page.evaluate(()=>localStorage.clear());
+  await page.reload({waitUntil:'domcontentloaded'});
+  await page.locator('#goal').selectOption('presale');
+  assert.equal(await page.locator('#goal').inputValue(),'presale');
+  await selectCard(page,0,'vk');
+  await selectCard(page,1,'p-vk-early');
+  assert((await page.locator('#steps').innerText()).includes('собственном') || (await page.locator('#steps').innerText()).includes('курсе'),'Goal2 legal text not rendered');
+  await selectCard(page,2,'plsite');
+  assert.equal(await page.locator('#step-4').count(),1,'Goal2 destination not rendered');
+  await selectCard(page,0,'bloggers');
+  const paid=page.locator('#step-2 .opt.y button[data-id="presale-bl-paid"]');
+  assert.equal(await paid.count(),1,'Unverified paid blogger route must be yellow');
+  await selectCard(page,1,'presale-bl-paid');
+  assert((await page.locator('#steps').innerText()).includes('URL'),'Actual publication platform warning absent');
+  await selectCard(page,0,'instagram');
+  assert.equal(await page.locator('#step-2 button[data-id="p-ig-info"]').count(),1,'Instagram conditional own-product info lost');
+  await selectCard(page,1,'p-ig-ad');
+  assert.equal(await page.locator('#step-4').count(),0,'Instagram advertising terminal must not produce an offer');
+  await selectCard(page,0,'list');
+  await selectCard(page,1,'p-wl-old');
+  assert.equal(await page.locator('#step-4').count(),0,'Old-base without opt-in should warn instead of offering purchase');
+  await selectCard(page,1,'p-wl-mail');
+  await selectCard(page,2,'plsite');
+  assert.equal(await page.locator('#step-4').count(),1,'Consented email route should still reach the offer preview');
+  await page.screenshot({path:path.join(output,'presale-goal2-draft.png'),fullPage:false});
+}
+
 async function main(){
   const server=serverForSite();
   await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve);});
@@ -123,6 +151,7 @@ async function main(){
     await checkSaleMode(page);
     await checkInfluencerPlatforms(page);
     await checkCriticalTerminals(page);
+    await checkPresaleDraft(page);
     await page.evaluate(()=>localStorage.clear());
     for (const width of [320,390,430]) {
       await page.setViewportSize({width,height:844});
@@ -144,7 +173,7 @@ async function main(){
       if(width===390) await page.screenshot({path:path.join(output,'mobile-home.png'),fullPage:false});
     }
     assert.deepEqual(errors,[],'Uncaught browser JavaScript errors');
-    console.log(JSON.stringify({status:'PASS',browser:'Chromium',checked:'desktop/main route/back without autoscroll/persistence/sale/mismatched product/influencer platform/8 P0/mobile',screenshots:3}));
+    console.log(JSON.stringify({status:'PASS',browser:'Chromium',checked:'desktop/main route/back without autoscroll/persistence/sale/mismatched product/influencer platform/8 P0/presale goal2/mobile',screenshots:4}));
   } catch(e){
     if(page){try{await page.screenshot({path:path.join(output,'failure.png'),fullPage:true});}catch(_e){}}
     console.error('Browser smoke FAILED:',e.stack||e);process.exitCode=1;
