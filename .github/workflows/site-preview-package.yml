@@ -4,6 +4,7 @@ on:
     branches:
       - 'site/tiktok-funnels-2026-11-28'
       - 'pravka/site-legal-corrections-2026-11-29'
+      - 'work/presale-goal2-2026-11-29'
   pull_request:
     branches:
       - main
@@ -20,6 +21,8 @@ jobs:
         run: node site/checks/p0_legal_review.test.js
       - name: Regression check for 29.11.2026 legal corrections
         run: node site/checks/legal_corrections_2026-11-29.test.js
+      - name: Check presale advertising distinctions (working goal 2)
+        run: node site/checks/presale_legal.test.js
       - name: Run real Chromium browser smoke test
         run: |
           npm install --no-save --no-package-lock playwright@1.57.0
