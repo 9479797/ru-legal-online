@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - 'site/tiktok-funnels-2026-11-28'
+      - 'pravka/site-legal-corrections-2026-11-29'
   pull_request:
     branches:
       - main
@@ -17,6 +18,8 @@ jobs:
         run: node scripts/proverka_skhemy.js
       - name: Verify nine historical P0 scenarios
         run: node site/checks/p0_legal_review.test.js
+      - name: Regression check for 29.11.2026 legal corrections
+        run: node site/checks/legal_corrections_2026-11-29.test.js
       - name: Validate legal audit registry coverage (NOT legal approval)
         run: node scripts/check_site_audit.js
       - name: Verify source checksum manifest
@@ -39,7 +42,7 @@ jobs:
           test -f site/youtube-funnels.js
           test -f site/data.js
           cd site
-          zip -q -r ../reklama-site-v20.7-2026-11-28.zip . -x '*.DS_Store'
+          zip -q -r ../reklama-site-v20.7-legal-2026-11-29.zip . -x '*.DS_Store'
       - name: Upload legal audit work package
         uses: actions/upload-artifact@v4
         with:
@@ -50,7 +53,7 @@ jobs:
       - name: Upload site package
         uses: actions/upload-artifact@v4
         with:
-          name: reklama-site-v20.7
+          name: reklama-site-v20.7-legal-2026-11-29
           path: site/
           if-no-files-found: error
           retention-days: 30
