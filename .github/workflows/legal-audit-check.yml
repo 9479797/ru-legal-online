@@ -48,6 +48,7 @@ jobs:
           node site/checks/youtube_all_methods.test.js
           node site/checks/rutube_dzen_all_methods.test.js
           node site/checks/tiktok_all_methods.test.js
+          node site/checks/bloggers_all_methods.test.js
           node site/checks/consult_legal.test.js
           node site/checks/all_goal_sectioning.test.js
           node site/checks/goal1_copy.test.js
