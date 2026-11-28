@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Схема продвижения — доработка интерфейса</title>
+<title>Схема продвижения и маркировки рекламы — РФ</title>
 <style>
 /* VOICE: спокойный наставник для эксперта-новичка, без юридического жаргона
    IDEA: маршрутная карта — шаг за шагом от площадки к безопасной продаже
@@ -124,7 +124,7 @@ dialog::backdrop{background:rgba(20,21,34,.45)}
 .ml{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px}
 .lab{align-self:flex-start;padding:2px 9px;border-radius:999px;color:#fff;font-family:"Arial Narrow",Arial,sans-serif;font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase}
 @media(max-width:600px){.opt{flex:1 1 100%;max-width:none}.tools{margin-left:0;width:100%;justify-content:space-between}.two{grid-template-columns:minmax(0,1fr)}.foot{padding:18px}
-.top{position:static}.bar{gap:8px;padding:8px 14px}.word{font-size:15px}.pathbar{padding:6px 14px 8px}.crumbs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;min-width:0}.crumbs li{flex:0 0 auto}.crumb{white-space:nowrap}.winbtns{width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.winbtn{flex:0 0 auto}.seg button{font-size:0;gap:0;padding:0 10px}.seg button svg{width:16px;height:16px}.cta{min-height:36px}.hero{padding:18px}.hero h1{font-size:26px}}
+.top{position:static}.bar{gap:8px;padding:8px 14px}.word{font-size:15px}.pathbar{padding:6px 14px 8px}.crumbs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;min-width:0}.crumbs li{flex:0 0 auto}.crumb{white-space:nowrap}.winbtns{width:100%;flex-wrap:wrap;overflow-x:visible;scrollbar-width:none}.winbtn{flex:0 0 auto}.seg button{font-size:0;gap:0;padding:0 10px}.seg button svg{width:16px;height:16px}.cta{min-height:36px}.hero{padding:18px}.hero h1{font-size:26px}}
 .savebar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
 .savemsg{font-size:13px;color:var(--muted)}
 #print{display:none}
@@ -182,6 +182,7 @@ dialog::backdrop{background:rgba(20,21,34,.45)}
 <section class="hero" aria-labelledby="h0">
 <div class="hero-about">
 <h1 id="h0">Проверка рекламной связки</h1>
+<p class="start-note" id="legal-review-status" role="status">Юридическая проверка выбранной цели не завершена.</p>
 
 </div>
 <div class="fields">
@@ -202,7 +203,7 @@ dialog::backdrop{background:rgba(20,21,34,.45)}
 <template id="navigation-help"><p>Схема помогает проверить, как вы рассказываете о своём продукте, куда ведёте читателя и какие рекламные требования нужно учесть. Она подходит для материалов, курсов, консультаций и других онлайн-проектов.</p><p>Выберите статус, цель и нужный раздел: «Продвижение» или «Продажу». Для текстовых материалов укажите формат и, при необходимости, бесплатный фрагмент.</p><ol><li><b>Площадка.</b> Выберите, где человек впервые видит материал.</li><li><b>Как вы рассказываете о материале.</b> Выберите конкретный способ: например, ответ на входящий вопрос или публикацию со ссылкой.</li><li><b>Чем заканчивается связка.</b> Выберите место, куда приходит читатель. Кнопка «Посмотреть итог» открывает разбор собранного маршрута.</li></ol><p>На ПК три этапа расположены рядом. Чтобы собрать другой маршрут, выберите площадку в первой колонке: следующие шаги обновятся, а настройки сохранятся.</p><p></p><p>Цветная полоса показывает оценку риска, а фиолетовая рамка с галочкой — выбранную карточку. Кнопка «?» у карточки открывает пояснение с примерами, «Ответственность» — отдельный разбор ответственности.</p><p>Условия конкретной публикации нужно проверить даже для обычных вариантов. Примеры о здоровье требуют отдельной проверки объекта рекламы: книга, услуга, лекарство или БАД. Оформление и выполнение заказа относятся к сопровождению онлайн-бизнеса.</p></template>
 
 <footer>
-<details class="version-note"><summary>Рабочая версия · 28.11.2026 · v20.7 · Проверка критических связок</summary><p>Сохранён интерфейс сайта v20; обычные и рискованные действия доступны в единой схеме с выбранными этапами. Проверено распределение вариантов по десяти целям; собственные сведения в Instagram отделены от запрещённой рекламы. Дополнительно пересмотрена цель консультаций; для текстовых материалов проверены маршруты TikTok без служебной нумерации. Для YouTube отдельно разобраны собственные публикации, бесплатные фрагменты, независимые обзоры, подарки, платные интеграции, партнёрские ссылки, спонсорство и Shorts. Для Telegram уточнены собственные посты, отзывы блогеров, бартер, партнёрские ссылки и технические ограничения Telegram Ads. Выбранный маршрут сохраняется, автоматическая прокрутка после выбора выключена. Полный правовой аудит остальных целей продолжается. Цвет карточки не является юридическим заключением.</p><p><a href="TASKS.md">Задачи и нерешённые вопросы</a> · <a href="LEGAL_REVIEW_2026-11-24.md">Результаты дополнительной сверки</a></p></details>
+<details class="version-note"><summary>Версия сайта v20.7 · утверждена 29.11.2026 · юридические правки 29.11.2026 · проверка кампаний отдельно</summary><p>Сохранён интерфейс сайта v20; обычные и рискованные действия доступны в единой схеме с выбранными этапами. Проверено распределение вариантов по десяти целям; собственные сведения в Instagram отделены от запрещённой рекламы. Дополнительно пересмотрена цель консультаций; для текстовых материалов проверены маршруты TikTok без служебной нумерации. Для YouTube отдельно разобраны собственные публикации, бесплатные фрагменты, независимые обзоры, подарки, платные интеграции, партнёрские ссылки, спонсорство и Shorts. Для Telegram уточнены собственные посты, отзывы блогеров, бартер, партнёрские ссылки и технические ограничения Telegram Ads. Выбранный маршрут сохраняется, автоматическая прокрутка после выбора выключена. Полный правовой аудит остальных целей продолжается. Цвет карточки не является юридическим заключением.</p><p><a href="TASKS.md">Задачи и нерешённые вопросы</a> · <a href="LEGAL_REVIEW_2026-11-24.md">Результаты дополнительной сверки</a></p></details>
 <div class="foot">
 <div style="flex:1 1 340px;display:flex;flex-direction:column;gap:10px">
 <span class="tag" style="align-self:flex-start">Как пользоваться</span>
@@ -429,6 +430,7 @@ function syncRouteLayout() {
 
 function render() {
   const goal = D.goals.find((g) => g.id === S.goal);
+  $('#legal-review-status').textContent = goal.legal_review_state === 'partial' ? 'Юридическая проверка цели выполнена частично. Это не разрешение на размещение рекламы.' : 'Юридическая проверка цели ещё не завершена. Схема доступна как рабочий черновик.';
   if (S.goal !== 'book') S.scope = 'promotion';
   $('#scope').value = S.scope;
   $('#form').value = S.form;
@@ -486,7 +488,7 @@ function render() {
   window.SettingsLayout.fit();
   if(S.scope === 'promotion') window.DesktopBoard.decorate($('#steps'),{goal:S.goal,platform:S.path[0]});
   requestAnimationFrame(syncRouteLayout);
-  $('#legal').textContent = 'Это разбор, а не юридическое заключение. Маршруты Telegram, YouTube и TikTok уточнены 28.11.2026; другие ветки ранее сверялись 24–25.11.2026. Другие цели и исходные суммы: ' + D.checked + ', их проверка продолжается. Неопределённые условия не являются подтверждённым разрешением или запретом.';
+  $('#legal').textContent = 'Версия сайта v20.7 утверждена 29.11.2026. Статус юридической проверки цели: ' + (goal.legal_review_state === 'partial' ? 'частичная юридическая проверка' : 'юридическая проверка не завершена') + '. Техническая готовность маршрута не означает юридического разрешения. Статус конкретного материала определяется по его содержанию, площадке, дате и участникам. Это разбор, а не юридическое заключение.';
 }
 
 /* Итог для печати, PDF или текстового файла */
@@ -517,7 +519,7 @@ function summaryParts() {
   }
   if (S.goal === 'book') out.blocks = out.blocks.concat(bookUI.summaryBlocks(b, d, a));
   out.blocks = out.blocks.filter((x) => x[1].length);
-  out.legal = 'Рабочая матрица окончаний 28.11.2026 · v12. Это разбор, а не юридическое заключение. Нерешённые условия и суммы требуют проверки под конкретный случай.';
+  out.legal = 'Рабочая версия v20.7 · правки 29.11.2026. Юридический статус цели: ' + (goal.legal_review_state === 'partial' ? 'проверена частично' : 'проверка не завершена') + '. Технический путь и цвет карточки не являются разрешением размещения; проверьте конкретный креатив, площадку и дату.';
   return out;
 }
 

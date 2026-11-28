@@ -3,12 +3,13 @@ on:
   push:
     branches:
       - 'site/tiktok-funnels-2026-11-28'
+      - 'pravka/site-legal-corrections-2026-11-29'
   pull_request:
     branches:
       - main
 jobs:
   package:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
     steps:
@@ -17,6 +18,21 @@ jobs:
         run: node scripts/proverka_skhemy.js
       - name: Verify nine historical P0 scenarios
         run: node site/checks/p0_legal_review.test.js
+      - name: Regression check for 29.11.2026 legal corrections
+        run: node site/checks/legal_corrections_2026-11-29.test.js
+      - name: Run real Chromium browser smoke test
+        run: |
+          npm install --no-save --no-package-lock playwright@1.57.0
+          npx playwright install --with-deps chromium
+          node site/checks/browser_smoke.cjs
+      - name: Upload browser smoke screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-browser-smoke
+          path: browser-artifacts/
+          if-no-files-found: ignore
+          retention-days: 14
       - name: Validate legal audit registry coverage (NOT legal approval)
         run: node scripts/check_site_audit.js
       - name: Verify source checksum manifest
@@ -39,7 +55,7 @@ jobs:
           test -f site/youtube-funnels.js
           test -f site/data.js
           cd site
-          zip -q -r ../reklama-site-v20.7-2026-11-28.zip . -x '*.DS_Store'
+          zip -q -r ../reklama-site-v20.7-legal-2026-11-29.zip . -x '*.DS_Store'
       - name: Upload legal audit work package
         uses: actions/upload-artifact@v4
         with:
@@ -50,7 +66,7 @@ jobs:
       - name: Upload site package
         uses: actions/upload-artifact@v4
         with:
-          name: reklama-site-v20.7
+          name: reklama-site-v20.7-legal-2026-11-29
           path: site/
           if-no-files-found: error
           retention-days: 30
