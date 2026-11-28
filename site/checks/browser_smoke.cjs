@@ -1,0 +1,141 @@
+/* End-to-end browser smoke test of the working site (not legal approval).
+ * Run: npm install --no-save --no-package-lock playwright@1.57.0
+ *      npx playwright install chromium
+ *      node site/checks/browser_smoke.cjs
+ */
+'use strict';
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const fs = require('node:fs');
+const http = require('node:http');
+const { chromium } = require('playwright');
+const root = path.resolve(__dirname, '..');
+const output = path.join(__dirname, 'browser-screenshots');
+fs.mkdirSync(output, {recursive:true});
+
+const mime = {'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.md':'text/plain; charset=utf-8'};
+function serverForSite(){
+  return http.createServer((req, res)=>{
+    const requestPath = decodeURIComponent((req.url || '/').split('?')[0]);
+    const full = path.resolve(root, '.' + requestPath);
+    if (full !== root && !full.startsWith(root + path.sep)) { res.writeHead(403); res.end(); return; }
+    const target = fs.existsSync(full) && fs.statSync(full).isDirectory() ? path.join(full, 'index.html') : full;
+    fs.readFile(target,(err, data)=>{
+      if(err){res.writeHead(404);res.end('Not found');return;}
+      res.writeHead(200,{'Content-Type':mime[path.extname(target)] || 'application/octet-stream'});
+      res.end(data);
+    });
+  });
+}
+async function selectCard(page, stage, id){
+  const el = page.locator('#steps button[data-pick="' + stage + '"][data-id="' + id + '"]');
+  assert.equal(await el.count(),1,'Missing or duplicate card: '+stage+'/'+id);
+  await el.click({timeout:15000});
+}
+async function checkMainRoute(page){
+  await selectCard(page,0,'site');
+  await selectCard(page,1,'book-site-page');
+  await selectCard(page,2,'site');
+  assert.equal(await page.locator('#step-4').count(),1,'Main route lacks result');
+  assert((await page.locator('#step-4').innerText()).includes('Путь до оформления заказа'),'Missing offer-preview logic');
+  await page.screenshot({path:path.join(output,'desktop-result.png'),fullPage:false});
+}
+async function checkBackAndPersistence(page){
+  const pos = await page.evaluate(()=>{window.scrollTo(0,Math.min(300,document.body.scrollHeight-window.innerHeight));return window.scrollY;});
+  const breadcrumb = page.locator('[data-step-nav="2"]');
+  assert.equal(await breadcrumb.count(),1,'Missing stage-2 back button');
+  // Dispatch without letting Playwright scroll to the control: tests the application's own scroll handling.
+  await breadcrumb.dispatchEvent('click');
+  await page.waitForTimeout(120);
+  const now = await page.evaluate(()=>window.scrollY);
+  assert(Math.abs(now-pos)<=4,'Going back changed the viewport position: '+pos+' -> '+now);
+  assert.equal(await page.locator('#step-4').count(),0,'Going back should clear the previous result');
+  assert.equal(await page.locator('#step-2').count(),1,'Going back should keep the platform and reopen method choice');
+  await selectCard(page,1,'book-site-page');
+  await selectCard(page,2,'site');
+  await page.locator('#format').selectOption('print');
+  await page.locator('#sample').check();
+  assert.equal(await page.locator('#step-4').count(),1);
+  const prior = await page.evaluate(()=>JSON.parse(localStorage.getItem('skhema-state-all')));
+  assert.deepEqual(prior.path,['site','book-site-page','site'],'Selected route not saved');
+  assert.equal(prior.format,'print');
+  assert.equal(prior.sample,true);
+  await page.reload({waitUntil:'domcontentloaded'});
+  assert.equal(await page.locator('#format').inputValue(),'print','Format not restored');
+  assert.equal(await page.locator('#sample').isChecked(),true,'Sample option not restored');
+  assert.equal(await page.locator('#step-4').count(),1,'Full route not restored after reload');
+  await page.screenshot({path:path.join(output,'desktop-restored.png'),fullPage:false});
+}
+async function checkSaleMode(page){
+  await page.locator('#scope').selectOption('sale');
+  assert.equal(await page.locator('#scope').inputValue(),'sale');
+  await page.locator('[data-sale-place="donut"]').first().click();
+  const body = await page.locator('#steps').innerText();
+  assert(body.includes('Подписка и печатный экземпляр'),'Printing/subscription mismatch was not explained');
+  await page.locator('#scope').selectOption('promotion');
+  assert.equal(await page.locator('#step-4').count(),1,'Switching back to promotion lost the route');
+}
+async function checkInfluencerPlatforms(page){
+  await page.evaluate(()=>localStorage.clear());
+  await page.reload({waitUntil:'domcontentloaded'});
+  await selectCard(page,0,'bloggers');
+  await selectCard(page,1,'bl-paid');
+  assert.equal(await page.locator('#publisher').count(),1,'Missing actual publisher selector');
+  await page.locator('#publisher').selectOption('instagram');
+  assert((await page.locator('#steps').innerText()).includes('Рекламное размещение в Instagram запрещено'),'Instagram publisher warning absent');
+  assert.equal(await page.locator('#step-4').count(),0,'Prohibited influencer destination should not be completed');
+  await page.locator('#publisher').selectOption('vk');
+  assert.equal(await page.locator('#steps button[data-pick="2"][data-id="site"]').count(),1,'Allowed destination not restored');
+  await selectCard(page,2,'site');
+  assert.equal(await page.locator('#step-4').count(),1,'Publisher choice was not used');
+}
+async function checkCriticalTerminals(page){
+  const cases=[
+    ['instagram','word'],['instagram','target'],
+    ['telegram','tg-vpn'],['youtube','yt-vpn'],['tiktok','tt-vpn'],
+    ['bloggers','bl-doctor'],['bloggers','bl-banned'],['direct','dir-med']
+  ];
+  for(const [platform,method] of cases){
+    await page.evaluate(()=>localStorage.clear());
+    await page.reload({waitUntil:'domcontentloaded'});
+    await selectCard(page,0,platform);
+    await selectCard(page,1,method);
+    assert.equal(await page.locator('#step-4').count(),0,'P0 wrongly produced a finished offer: '+platform+'/'+method);
+    assert.equal(await page.locator('#steps [data-pick="2"]').count(),0,'P0 wrongly permits a destination: '+platform+'/'+method);
+    const result=await page.locator('#steps').innerText();
+    assert(result.includes('Почему')||result.includes('Требуется')||result.includes('проверить'),'P0 warning not displayed: '+platform+'/'+method);
+  }
+}
+async function main(){
+  const server=serverForSite();
+  await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve);});
+  const url='http://127.0.0.1:'+server.address().port+'/index.html';
+  let browser,page;
+  const errors=[];
+  try{
+    browser=await chromium.launch({headless:true});
+    page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'});
+    page.on('pageerror',e=>errors.push(String(e)));
+    await page.goto(url,{waitUntil:'domcontentloaded'});
+    await page.locator('#steps button[data-pick="0"]').first().waitFor();
+    await checkMainRoute(page);
+    await checkBackAndPersistence(page);
+    await checkSaleMode(page);
+    await checkInfluencerPlatforms(page);
+    await checkCriticalTerminals(page);
+    await page.setViewportSize({width:390,height:844});
+    await page.evaluate(()=>localStorage.clear());
+    await page.reload({waitUntil:'domcontentloaded'});
+    assert.equal(await page.locator('#steps button[data-pick="0"]').count()>0,true,'Mobile route selection missing');
+    await page.screenshot({path:path.join(output,'mobile-home.png'),fullPage:false});
+    assert.deepEqual(errors,[],'Uncaught browser JavaScript errors');
+    console.log(JSON.stringify({status:'PASS',browser:'Chromium',checked:'desktop/main route/back without autoscroll/persistence/sale/mismatched product/influencer platform/8 P0/mobile',screenshots:3}));
+  } catch(e){
+    if(page){try{await page.screenshot({path:path.join(output,'failure.png'),fullPage:true});}catch(_e){}}
+    console.error('Browser smoke FAILED:',e.stack||e);process.exitCode=1;
+  } finally {
+    if(browser)await browser.close();
+    await new Promise(resolve=>server.close(resolve));
+  }
+}
+main().catch(err=>{console.error(err.stack||err);process.exitCode=1;});
