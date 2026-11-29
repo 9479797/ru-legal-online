@@ -23,6 +23,7 @@ const u=SaleUI.create({D,S,esc,step:(n,t,h,b)=>`<section id="step-${n}"><h2>${t}
 let total=0;
 for(const goal of goalIds.filter(x=>x!=='book')) {
   const opts=u.options(goal);assert(opts.length>0,goal+' must have places');
+  assert(!u.selection(goal).place,'Selection must start empty for '+goal);
   for(const [id] of opts){
     assert(D.places[id],goal+'/'+id+' not grounded in data.js');
     const legal=u.placeLegal(goal,id);assert(legal?.requirement&&legal?.risk&&legal?.fix&&legal?.law,goal+'/'+id+' audit missing');
@@ -32,7 +33,6 @@ for(const goal of goalIds.filter(x=>x!=='book')) {
     assert(view.includes('ст. 8 № 38-ФЗ'),'Art.8 conditional check missing');
     assert(out.blocks.some(([label])=>label==='Правовое требование места продажи'),'Export missing review');
   }
-  assert(!u.selection(goal).place);
   assert(u.set(goal,'place',opts[0][0]));
   assert(!u.selection(goal).mode,'place change should clear mode');
   assert(u.set(goal,'mode','info'));
