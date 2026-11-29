@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - pravka/ig-codeword-first-chain-2026-11-28 # QA working branch; remove before merge
     paths:
       - "skills/**"
       - "scripts/**"
