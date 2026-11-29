@@ -6,6 +6,7 @@ const context={window:{}};
 for(const name of ['data.js','instagram-legal.js','consult-legal.js','youtube-funnels.js','telegram-funnels.js','p0-legal-review.js','presale-legal.js','presale-platforms.js','promotion-audit.js','sale-ui.js'])
  vm.runInNewContext(fs.readFileSync(path.join(root,name),'utf8'),context,{filename:name});
 const D=context.window.SCHEMA,SaleUI=context.window.SaleUI;
+assert.equal(Object.values(SaleUI.saleLegal).reduce((sum,g)=>sum+Object.keys(g).length,0),23);
 const goalIds=D.goals.map(x=>x.id);
 assert.equal(goalIds.length,10);assert.equal(Object.keys(SaleUI.locations).length,9);
 assert.equal(JSON.stringify(goalIds.filter(x=>x!=='book')),JSON.stringify(Object.keys(SaleUI.locations)));
@@ -22,7 +23,15 @@ const u=SaleUI.create({D,S,esc,step:(n,t,h,b)=>`<section id="step-${n}"><h2>${t}
 let total=0;
 for(const goal of goalIds.filter(x=>x!=='book')) {
   const opts=u.options(goal);assert(opts.length>0,goal+' must have places');
-  for(const [id]of opts)assert(D.places[id],goal+'/'+id+' not grounded in data.js');
+  for(const [id] of opts){
+    assert(D.places[id],goal+'/'+id+' not grounded in data.js');
+    const legal=u.placeLegal(goal,id);assert(legal?.requirement&&legal?.risk&&legal?.fix&&legal?.law,goal+'/'+id+' audit missing');
+    u.set(goal,'place',id);u.set(goal,'mode','banner');
+    const view=u.renderStage(goal),out=u.summary(goal,'ИП');
+    assert(view.includes(legal.requirement)&&view.includes(legal.fix),'UI audit missing '+goal+'/'+id);
+    assert(view.includes('ст. 8 № 38-ФЗ'),'Art.8 conditional check missing');
+    assert(out.blocks.some(([label])=>label==='Правовое требование места продажи'),'Export missing review');
+  }
   assert(!u.selection(goal).place);
   assert(u.set(goal,'place',opts[0][0]));
   assert(!u.selection(goal).mode,'place change should clear mode');

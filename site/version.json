@@ -63,8 +63,8 @@
     "checks/browser_smoke.cjs": "cbb666038d3fc531c5684e229821ac35da3c7639c7487306511b750c5699b357",
     "promotion-audit.js": "71757e60b9f59f177c2691b2fab565b827f2581a3e6c3dfb2774a76dc1ba1342",
     "checks/promotion_audit.test.cjs": "db32e4c48ae367d9e8dac7ef1e461cc4164098448a82348bec5d18cd5e0d5bf5",
-    "sale-ui.js": "3a36f59abced3406b9835f5030d65d9bff105a5f8a20f981f687376bb8896215",
-    "checks/sale_section.test.cjs": "2f1514e63a7f066d1b95facbbdfb0e83b50c2c609b8d08f5c6e57ee3c637d589"
+    "sale-ui.js": "61f597197e3b4236cfc51f430e9636796ddab059707694990ba13df4dbab627a",
+    "checks/sale_section.test.cjs": "03e6377bec5c640c7bde94fbad64836ea05aa0461407c9b21cc992235d1d5b1c"
   },
   "canonical_main_modified": true,
   "backup_location": "reviews/ru-reklama-online/site-audit-2026-11-23/ in pravka/reklama-audit-checkpoint-2026-11",
@@ -281,5 +281,9 @@
   "sale_goal_count": 9,
   "sale_approved": false,
   "sale_review_date": "2026-11-29",
-  "sale_scope": "Место предложения, квалификация материалов и рекламные роли. Не договоры, платежи и исполнение."
+  "sale_scope": "Место предложения, квалификация материалов и рекламные роли. Не договоры, платежи и исполнение.",
+  "sale_legal_review_status": "DRAFT — 23 места продажи имеют отдельные юридические условия; не утверждено",
+  "sale_legal_review_places": 23,
+  "sale_legal_review_date": "2026-11-29",
+  "sale_legal_review_report": "reviews/ru-reklama-online/site-sale-audit/2026-11-29/sale-nine-goals-foundation-DRAFT.md"
 }
