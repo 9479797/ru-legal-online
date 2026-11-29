@@ -42,8 +42,18 @@ assert(P.card('course','direct','c-dir-search').here.can.some(x=>x.includes('н�
 assert(P.card('course','tg','c-tg-post').details.includes('не становится рекламой автоматически'));
 assert(P.card('course','tg','c-tg-bot').details.includes('Stars с 2024 года'));
 assert.equal(P.card('course','partners','c-pt-joint').risk,'y','Joint webinar cannot be unconditionally green');
+assert(P.card('course','partners','c-pt-joint').here.can.every(x=>!x.includes('ссылки друг на друга')),'Unconditional mutual-links permission remains');
+assert(P.card('course','partners','c-pt-joint').here.cannot.some(x=>x.includes('взаимные ссылки')),'Mutual-links advertising qualification missing');
+assert(P.card('course','webinar','c-web-sale').here.can.some(x=>x.includes('доказуемым согласием')),'Email marketing consent must be evidenced');
+assert(P.card('course','webinar','c-web-sale').here.can.every(x=>!x.includes('поставил галочку')),'Checkbox improperly required for marketing consent');
+assert(P.card('course','webinar','c-web-spam').safer.includes('не обязательно является галочкой'),'Spam alternative must not impose mandatory checkbox');
+assert(P.card('course','partners','c-pt-lecturer').here.can.every(x=>!x.includes('регалии на лендинге')),'Unqualified promotion of physician on landing page remains');
+assert(!P.card('course','partners','c-pt-lecturer').details.includes('словесное указание профессии по позиции ФАС'),'Obsolete FAS 2018 interpretation remains');
+assert(P.limitText.includes('Завершение учебного маршрута не подтверждает'),'Restricted resource risk notice incomplete');
 const page=fs.readFileSync(path.join(root,'index.html'),'utf8');
 assert(page.includes('src="promotion-audit.js"'));
+assert(page.includes('Условные действия — не разрешение на рекламу'),'Green heading lacks restricted-source qualification');
+assert(page.includes('Не является юридическим разрешением'),'Export lacks restricted-source qualification');
 for(const token of ['actual-blog-publisher','sourceNotice(S.goal','blogPublisherByGoal','requiresPublisher(S.goal'])
   assert(page.includes(token),'Missing live UI '+token);
 assert(fs.readFileSync(path.join(root,'desktop-board.js'),'utf8').includes('data-route-blocked'), 'Desktop board lost visible legal block reason');
