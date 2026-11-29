@@ -79,6 +79,31 @@ with sync_playwright() as p:
     mob.reload()
     assert mob.locator("#product").input_value() == "site_access", "Mobile product selection was not restored"
     mob.close()
+    # Desktop visual regression: main selectors stay in one row; product/excerpt
+    # remain fully visible, never hidden behind horizontal scrolling.
+    for width in (1024, 1280, 1440):
+        pg.set_viewport_size({"width": width, "height": 900})
+        pg.select_option("#goal", "book")
+        for product in ("material", "site_access"):
+            pg.select_option("#product", product)
+            geometry = pg.evaluate("""() => {
+              const fields = document.querySelector('.hero .fields');
+              const bounds = fields.getBoundingClientRect();
+              const ids = ['#scope','#form','#goal','#product'];
+              const visible = ids.every(id => {
+                const r = document.querySelector(id).getBoundingClientRect();
+                return r.width > 0 && r.left >= bounds.left - 2 && r.right <= bounds.right + 2;
+              });
+              const excerpt = document.querySelector('#book-settings .sample-with-help').getBoundingClientRect();
+              const main = ['#scope','#form','#goal'].map(id => document.querySelector(id).getBoundingClientRect());
+              return {
+                noHorizontalClip: fields.scrollWidth <= fields.clientWidth + 2,
+                visibleControls: visible,
+                excerptVisible: excerpt.right <= bounds.right + 2,
+                primarySingleRow: Math.max(...main.map(r => r.y)) - Math.min(...main.map(r => r.y)) <= 2
+              };
+            }""")
+            assert all(geometry.values()), f"Header controls clipped or reordered at {width}px / {product}: {geometry}"
     pg.goto((SITE / "markirovka.html").as_uri()); pg.wait_for_timeout(200)
     for form in pg.eval_on_selector_all("#form option", "e=>e.map(x=>x.value)"):
         pg.select_option("#form", form)
