@@ -9,6 +9,9 @@ for(const f of ['data.js','instagram-legal.js','consult-legal.js','youtube-funne
   vm.runInNewContext(fs.readFileSync(path.join(root,f),'utf8'),ctx,{filename:f});
 }
 const D=ctx.window.SCHEMA,U=ctx.window.SaleUI,A=ctx.window.SaleAudit,B=ctx.window.BookUI;
+const pageText=fs.readFileSync(path.join(root,'index.html'),'utf8');
+assert(pageText.includes('учебная проверка всех 10 целей и переходов выполнена'),'Sale review status not updated');
+assert(pageText.includes('Редакция не утверждена'),'Sale status must remain draft');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const S={goal:'book',scope:'sale',path:[],saleByGoal:{},salePlace:'site',saleChosen:true,product:'material',format:'file',sample:false,form:'ip'};
 const fn=n=>`<div id="stage-${n}">`;
