@@ -1,5 +1,5 @@
-/* Work-in-progress: conditional advertising/legal rules for goals 3–10.
- * Reviewed 29.11.2026. This does not approve any specific advertising campaign.
+/* Goal 3 educational routes approved 29.11.2026; shared rules for goals 4–10 await individual legal approval.
+ * Approval never covers specific advertising campaigns.
  * Approved book/presale goals intentionally remain unchanged.
  */
 (function(){
