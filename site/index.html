@@ -233,6 +233,7 @@ dialog::backdrop{background:rgba(20,21,34,.45)}
 <script src="presale-legal.js"></script>
 <script src="presale-platforms.js"></script>
 <script src="presale-ui.js"></script>
+<script src="promotion-audit.js"></script>
 <script src="route-matrix.js"></script>
 <script src="book-ui.js"></script>
 <script src="card-help.js"></script>
@@ -284,6 +285,7 @@ if(S.product === 'site_access') S.format = 'file';
 S.sample = S.sample === true;
 if (!['site','vkshop','market','donut','tgbot'].includes(S.salePlace)) S.salePlace = 'site';
 if (!(D.bookPublishers || []).some(p => p.id === S.publisher)) S.publisher = '';
+if (!S.blogPublisherByGoal || typeof S.blogPublisherByGoal !== 'object' || Array.isArray(S.blogPublisherByGoal)) S.blogPublisherByGoal = {};
 const bookUI = window.BookUI.create({ D, S, esc, curForm, saveBar });
 const presaleUI = window.PresaleUI.create({ D, S, esc, formNote, fineRows });
 
@@ -393,7 +395,8 @@ function finalPanel(link, p, from) {
   const publication = S.goal === 'book' ? bookUI.publicationInfo(platform, link) : null;
   if (publication && !publication.needsCheck) from = publication.name;
   const publicationWarning = S.goal === 'book' ? bookUI.publicationNotice(platform, link) : '';
-  const warning = publicationWarning || (platform && ['instagram','telegram','youtube','tiktok'].includes(platform.id) ? '<div class="note attention"><b>Условия исходной площадки: ' + esc(platform.name) + '</b><p>' + esc(platform.details) + '</p></div>' : '');
+  const routeNotice = !['book','presale'].includes(S.goal) ? window.PromotionAudit?.sourceNotice(S.goal, platform, link, S) : null;
+  const warning = (routeNotice ? '<div class="note attention"><b>' + esc(routeNotice.title) + '</b><p>' + esc(routeNotice.message) + '</p></div>' : '') + (publicationWarning || (platform && ['instagram','telegram','youtube','tiktok'].includes(platform.id) ? '<div class="note attention"><b>Условия исходной площадки: ' + esc(platform.name) + '</b><p>' + esc(platform.details) + '</p></div>' : ''));
   if (S.goal === 'presale' && link) return presaleUI.out(link, p, platform);
   if (S.goal === 'book' && bookUI.nonPurchase(link, p)) return warning + '<section class="note"><h3>Что проверить в выбранном действии</h3>' + list(link.here.can) + '<h4>Чего избегать</h4>' + list(link.here.cannot) + '</section>' + bookUI.outcome(link, p);
   if (S.goal === 'book' && bookUI.incompatible(p)) return warning + bookUI.outcome(link, p);
@@ -478,18 +481,25 @@ function render() {
     html += step(1, goal.startTitle || 'Где вы начинаете', goal.startHint || 'цвет полосы — риск рекламы на площадке', '<div class="row">' + level1().map((n) => card(n, 0, S.path[0])).join('') + '</div>');
     const [a, b, d] = c;
     if (a && a.children) {
-      html += step(2, a.nextTitle, '', (S.goal === 'book' ? bookUI.publicationChoice(a) : '') + '<div class="row">' + a.children.map((n) => card(n, 1, S.path[1])).join('') + '</div>');
+      const checkBlogSource = window.PromotionAudit?.supported.includes(S.goal) && a.id === 'bloggers';
+      const blogSourceChoice = checkBlogSource ? '<div class="note publication-settings"><label for="actual-blog-publisher">На какой площадке блогер опубликует материал?</label><select id="actual-blog-publisher"><option value="">Выберите площадку</option>' + (D.bookPublishers || []).map(p => '<option value="' + esc(p.id) + '"' + (window.PromotionAudit.publisherFor(S)===p.id ? ' selected' : '') + '>' + esc(p.name) + '</option>').join('') + '</select><p>Площадка публикации и место покупки курса — разные вещи. Instagram: рекламное размещение запрещено; для Telegram/YouTube действуют особые ограничения.</p></div>' : '';
+      html += step(2, a.nextTitle, '', (S.goal === 'book' ? bookUI.publicationChoice(a) : '') + blogSourceChoice + '<div class="row">' + a.children.map((n) => card(n, 1, S.path[1])).join('') + '</div>');
       const publicationIssue = S.goal === 'book' ? bookUI.publicationIssue(a, b) : null;
       if (S.goal === 'book' && b?.uncommitted) {
         html += step(3, 'Итог подарка без условий', '', bookUI.giftOutcome(b) + saveBar());
       } else if (publicationIssue) {
         html += step(3, publicationIssue.title, '', bookUI.publicationNotice(a, b) + saveBar());
+      } else if (b && b.dest && window.PromotionAudit?.requiresPublisher(S.goal, a, b) && window.PromotionAudit.publisherStatus(window.PromotionAudit.publisherFor(S)).blocked) {
+        const status = window.PromotionAudit.publisherStatus(window.PromotionAudit.publisherFor(S));
+        html += step(3, 'Проверка фактической площадки блогера', '', '<div class="note attention"><p>' + esc(status.message) + '</p><p>Измените выбор площадки в шаге 2, чтобы продолжить. Это не запрет на любую деятельность блогера.</p></div>');
       } else if (b && b.dest) {
         const destinationHint = S.goal === 'book' ? (b.republish ? 'где публикуете копию' : b.transfer ? 'куда переводите аудиторию' : b.id === 'tg-bot' ? 'где размещено предложение' : 'какой результат нужен: информация, переход или предложение') : S.goal === 'presale' ? presaleUI.hint(b) : goal.destHint || 'где продаёте';
         html += step(3, 'Куда ведёт «' + b.name + '»', destinationHint, '<div class="row">' + childrenOf(b).map((n) => card(n, 2, S.path[2])).join('') + '</div>');
         if (d) html += step(4, 'Итог: ' + (S.goal === 'book' ? bookUI.publicationInfo(a, b)?.name || a.name : a.name) + ' → ' + d.name, '', finalPanel(b, d, a.name) + saveBar());
       } else if (b) {
-        html += step(3, b.review ? 'Требуется отдельная проверка' : 'Почему так нельзя', '', (S.goal === 'book' ? bookUI.publicationNotice(a, b) : '') + redPanel(b, a.children) + saveBar());
+        const sourceNotice = !['book','presale'].includes(S.goal) ? window.PromotionAudit?.sourceNotice(S.goal, a, b, S) : null;
+        const restriction = sourceNotice ? '<div class="note attention"><b>' + esc(sourceNotice.title) + '</b><p>' + esc(sourceNotice.message) + '</p></div>' : '';
+        html += step(3, b.review ? 'Требуется отдельная проверка' : 'Почему так нельзя', '', (S.goal === 'book' ? bookUI.publicationNotice(a, b) : '') + restriction + redPanel(b, a.children) + saveBar());
       }
     } else if (a) {
       html += step(2, a.name + ': если продаёте здесь', '', finalPanel(null, a) + saveBar());
@@ -517,6 +527,8 @@ function summaryParts() {
   const publication = S.goal === 'book' ? bookUI.publicationInfo(a, b) : null;
   const out = { title: goal.name + ' · ' + curForm().name, path: [a, b, d].filter(Boolean).map((n, i) => n.name + (i === 0 && publication ? ' (' + publication.name + ')' : '')).join(' → '), blocks: [] };
   if (curForm().note) out.blocks.push(['Ваш статус', [curForm().note]]);
+  const sourceNotice = !['book','presale'].includes(S.goal) ? window.PromotionAudit?.sourceNotice(S.goal, a, b, S) : null;
+  if (sourceNotice) out.blocks.push(['Фактическая площадка и правовые ограничения', [sourceNotice.title, sourceNotice.message]]);
   const publicationIssue = S.goal === 'book' ? bookUI.publicationIssue(a, b) : null;
   if (S.goal === 'book' && (b?.uncommitted || publicationIssue || (b?.dest && !d))) {
     out.blocks.push(['Действия выбранного маршрута', b.here?.can || []], ['Ограничения', b.here?.cannot || []]);
@@ -532,7 +544,7 @@ function summaryParts() {
   }
   if (S.goal === 'book') out.blocks = out.blocks.concat(bookUI.summaryBlocks(b, d, a));
   out.blocks = out.blocks.filter((x) => x[1].length);
-  out.legal = 'Рабочая версия v20.7 · правки 29.11.2026. Юридический статус цели: ' + (goal.legal_review_state === 'partial' ? 'проверена частично' : 'проверка не завершена') + '. Технический путь и цвет карточки не являются разрешением размещения; проверьте конкретный креатив, площадку и дату.';
+  out.legal = 'Схема v20.8; изменения продвижения целей 3–10 находятся на согласовании. Юридический статус цели: ' + (goal.legal_review_state === 'partial' ? 'проверена частично' : 'проверка не завершена') + '. Технический путь и цвет карточки не являются разрешением размещения; проверьте конкретный креатив, площадку и дату.';
   return out;
 }
 
@@ -731,7 +743,13 @@ function setTheme(m) {
 if (typeof ResizeObserver !== 'undefined') { const routeObserver = new ResizeObserver(() => requestAnimationFrame(syncRouteLayout)); routeObserver.observe($('.pathbar')); routeObserver.observe($('#steps')); }
 window.addEventListener('resize', () => {requestAnimationFrame(syncRouteLayout);window.SettingsLayout.fit();});
 if(document.fonts)document.fonts.ready.then(()=>window.SettingsLayout.fit());
-document.addEventListener('change', e => { if (e.target.id === 'publisher') { S.publisher = (D.bookPublishers || []).some(p => p.id === e.target.value) ? e.target.value : ''; render(); $('#publisher')?.focus(); } });
+document.addEventListener('change', e => {
+  if (e.target.id === 'publisher') { S.publisher = (D.bookPublishers || []).some(p => p.id === e.target.value) ? e.target.value : ''; render(); $('#publisher')?.focus(); }
+  if (e.target.id === 'actual-blog-publisher') {
+    S.blogPublisherByGoal[S.goal] = (D.bookPublishers || []).some(p => p.id === e.target.value) ? e.target.value : '';
+    S.path = S.path.slice(0,2); render(); $('#actual-blog-publisher')?.focus({preventScroll:true});
+  }
+});
 $('#form').innerHTML = D.forms.map((f) => '<option value="' + f.id + '">' + esc(f.name) + '</option>').join('');
 $('#goal').innerHTML = D.goals.map((g) => '<option value="' + g.id + '">' + esc(g.name) + '</option>').join('');
 $('#form').value = S.form; $('#goal').value = S.goal;
