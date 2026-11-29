@@ -69,6 +69,13 @@ jobs:
           path: reviews/ru-reklama-online/site-route-audit/2026-11-28/
           if-no-files-found: error
           retention-days: 30
+      - name: Upload goal 4 legal review report (draft)
+        uses: actions/upload-artifact@v4
+        with:
+          name: goal4-marathon-legal-report-DRAFT-2026-11-29
+          path: reviews/ru-reklama-online/site-route-audit/2026-11-29/goal4-marathon-legal-audit-v1.md
+          if-no-files-found: error
+          retention-days: 30
       - name: Upload site package
         uses: actions/upload-artifact@v4
         with:
