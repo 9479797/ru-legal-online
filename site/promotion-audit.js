@@ -70,7 +70,7 @@
   const jt=must('course','partners','c-pt-joint');
   jt.details='Эфир или совместное выступление могут быть информационными, но не автоматически. Отдельная платная интеграция, ссылка за процент и рекламное выделение курса оцениваются по конкретному материалу; при наличии рекламы выполняются требования маркировки и проверяется фактическая площадка.';
   window.PromotionAudit={supported,paidIds,locations,limitText,card:at,
-    requiresPublisher(goal,platform,method){return platform?.id==='bloggers'&&paidIds[goal]===method?.id;},
+    requiresPublisher(goal,platform,method){return platform?.id==='bloggers'&&(paidIds[goal]===method?.id||(goal==='course'&&method?.id==='c-bl-partner'));},
     publisherFor(S){return (S.blogPublisherByGoal||{})[S.goal]||'';},
     publisherStatus(id){
       if(!id)return {blocked:true,risk:'y',message:'Фактическая площадка блогера не выбрана. Сначала укажите ресурс публикации.'};
