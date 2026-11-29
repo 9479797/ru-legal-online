@@ -29,6 +29,7 @@ assert(P.publisherStatus('instagram').blocked && P.publisherStatus('instagram').
 assert(!P.publisherStatus('vk').blocked);
 assert(!P.publisherStatus('youtube').blocked && P.publisherStatus('youtube').risk==='r');
 assert(P.publisherStatus('other').blocked);
+assert(P.requiresPublisher('course',{id:'bloggers'},P.card('course','bloggers','c-bl-partner')),'Commission-based blogger route must check actual placement');
 const course=D.start.course.flatMap(p=>p.children||[]);
 assert.equal(course.length,41);
 assert.equal(course.reduce((n,m)=>n+(m.dest?.length||0),0),53);
