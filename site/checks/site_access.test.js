@@ -52,5 +52,29 @@ assert(!marketplace.blocks.some(x=>x[0]==='Путь до оформления з
 S.scope='promotion';S.path=['instagram','word'];
 assert.equal(c.window.InstagramCodewordFlow.active(S,'all'),false,
  'Сценарий с отправкой PDF не должен применяться к доступу на сайт');
-console.log(JSON.stringify({model:'site_access',siteRoute:true,summary:true,sale:true,
- sample:'HTML',marketplace:'conditional',codewordPdfTutorial:'not-applicable'}));
+// HTML export and printable review are independent of delivery of the paid content.
+const exportStart=page.indexOf('/* Скачивание файла:',sumEnd);
+const exportEnd=page.indexOf('/* Календарь обязанностей',exportStart);
+assert(exportStart>=0&&exportEnd>exportStart,'Не найден экспорт итогов');
+S.scope='sale';S.salePlace='site';S.path=['site',b.id,'site'];
+const saved=[],prints=[],printNode={innerHTML:''},message={textContent:''};
+c.window.claude={use:async()=>({save:async x=>saved.push(x)})};
+c.window.print=()=>prints.push(printNode.innerHTML);
+c.document={querySelector:()=>message};
+c.$=()=>printNode;
+vm.runInNewContext(page.slice(exportStart,exportEnd),c);
+async function checkExport(){
+ await c.saveResult('file');
+ c.saveResult('print');
+ assert.equal(saved.at(-1).filename,'itog-skhemy.html');
+ for(const exported of [saved.at(-1).data,prints.at(-1)]){
+   assert(exported.includes('Гигиена беременности')&&exported.includes('содержимому сайта'),
+     'Экспорт теряет модель доступа');
+   assert(exported.includes('Модель продукта'),'Экспорт потерял описание продукта');
+   assert(!exported.includes('Памятка PDF'),'Экспорт подменяет доступ файлом');
+ }
+ assert.equal(message.textContent,'Файл сохранён.');
+ console.log(JSON.stringify({model:'site_access',siteRoute:true,summary:true,sale:true,
+   sample:'HTML',marketplace:'conditional',codewordPdfTutorial:'not-applicable',exports:2}));
+}
+checkExport().catch(e=>{console.error(e);process.exitCode=1;});
