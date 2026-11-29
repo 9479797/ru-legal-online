@@ -24,6 +24,8 @@ jobs:
         run: node site/checks/presale_legal.test.js
       - name: Verify targeted promotion legal review (goals 3–10)
         run: node site/checks/promotion_audit.test.cjs
+      - name: Verify legal audit for goal 4 marathon
+        run: node site/checks/marathon_legal.test.cjs
       - name: Run real Chromium browser smoke test
         run: |
           npm install --no-save --no-package-lock playwright@1.57.0
@@ -59,7 +61,7 @@ jobs:
           test -f site/youtube-funnels.js
           test -f site/data.js
           cd site
-          zip -q -r ../reklama-site-goal3-promotion-audit-DRAFT-2026-11-29.zip . -x '*.DS_Store'
+          zip -q -r ../reklama-site-goal4-marathon-legal-DRAFT-2026-11-29.zip . -x '*.DS_Store'
       - name: Upload legal audit work package
         uses: actions/upload-artifact@v4
         with:
@@ -70,7 +72,7 @@ jobs:
       - name: Upload site package
         uses: actions/upload-artifact@v4
         with:
-          name: reklama-site-goal3-promotion-audit-DRAFT-2026-11-29
+          name: reklama-site-goal4-marathon-legal-DRAFT-2026-11-29
           path: site/
           if-no-files-found: error
           retention-days: 30
