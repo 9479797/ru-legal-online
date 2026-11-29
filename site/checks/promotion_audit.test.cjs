@@ -58,4 +58,12 @@ for(const token of ['actual-blog-publisher','sourceNotice(S.goal','blogPublisher
   assert(page.includes(token),'Missing live UI '+token);
 assert(fs.readFileSync(path.join(root,'desktop-board.js'),'utf8').includes('data-route-blocked'), 'Desktop board lost visible legal block reason');
 new vm.Script(page.split('<script>')[1].split('</script>')[0]);
+const crypto=require('node:crypto');
+for(const registryPath of ['version.json','sync-manifest.json']){
+  const registry=JSON.parse(fs.readFileSync(path.join(root,registryPath),'utf8'));
+  for(const [sourceName,expectedHash] of Object.entries(registry.files)){
+    const actualHash=crypto.createHash('sha256').update(fs.readFileSync(path.join(root,sourceName))).digest('hex');
+    assert.equal(actualHash,expectedHash,registryPath+' has stale SHA-256: '+sourceName);
+  }
+}
 console.log(JSON.stringify({status:'PASS',goals:8,methods:277,destinations:315,terminal:62,paidInfluencerChecks:6,adsellRestrictedMethods:16,courseMethods:41,courseEdges:53,approvedGoalsPreserved:true}));
