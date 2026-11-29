@@ -111,6 +111,16 @@ with sync_playwright() as p:
     assert mobile.locator('[data-sale-place="site"]').get_attribute("aria-pressed") == "true", "Same-route sale choice must persist"
     mobile.locator('[data-step-nav="0"]').evaluate("(el)=>el.click()")
     assert mobile.locator('[data-sale-place="site"]').get_attribute("aria-pressed") == "false", "Sale breadcrumb must reopen choice"
+    # Hosted-content product is a separate offer model, not a downloadable file.
+    mobile.select_option("#product", "site_access")
+    mobile.locator('[data-sale-place="site"]').click()
+    access_text = mobile.locator("#steps").inner_text()
+    assert "Гигиена беременности" in access_text and "содержимому сайта" in access_text
+    assert "PDF" not in access_text, "Hosted-content offer must not promise a file"
+    mobile.reload()
+    assert mobile.locator("#product").input_value() == "site_access", "Selected access product must persist"
+    mobile.select_option("#product", "file")
+    assert mobile.locator("#product").input_value() == "file", "File model must stay available"
     mobile.close()
     b.close()
 print("Ошибок в браузере нет." if not errs else "Ошибки:\n- " + "\n- ".join(errs))
