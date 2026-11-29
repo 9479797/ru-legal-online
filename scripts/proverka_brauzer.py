@@ -40,6 +40,26 @@ with sync_playwright() as p:
             pg.click(f'[data-tool="{tool}"]'); pg.click("dialog .x")
     for x in pg.eval_on_selector_all("[data-explain]", "e=>e.map(x=>x.dataset.explain)"):
         pg.click(f'[data-explain="{x}"]'); pg.click("dialog .x")
+    # Regression: hosted-content offer is distinct from file/print and persists.
+    pg.goto((SITE / "index.html").as_uri())
+    pg.select_option("#goal", "book")
+    pg.select_option("#format", "site_access")
+    pg.locator('[data-pick="0"][data-id="site"]').click()
+    pg.locator('[data-pick="1"][data-id="book-site-page"]').click()
+    pg.locator('[data-pick="2"][data-id="site"]').click()
+    assert pg.locator("#step-4").count() == 1, "Hosted-site advertising route must reach result"
+    assert "Гигиена беременности" in pg.locator("#step-4").inner_text(), "Hosted-site result missing"
+    pg.reload()
+    assert pg.locator("#format").input_value() == "site_access", "Hosted-site selection was not restored"
+    pg.select_option("#scope", "sale")
+    pg.locator('[data-sale-place="site"]').click()
+    text = pg.locator("#steps").inner_text()
+    assert "Гигиена беременности" in text and "содержимому сайта" in text
+    assert "Памятка PDF" not in text, "Hosted-site offer must not promise a file"
+    pg.select_option("#format", "file")
+    assert pg.locator("#format").input_value() == "file", "Original file option broken"
+    pg.select_option("#format", "print")
+    assert pg.locator("#format").input_value() == "print", "Approved printed materials option broken"
     pg.goto((SITE / "markirovka.html").as_uri()); pg.wait_for_timeout(200)
     for form in pg.eval_on_selector_all("#form option", "e=>e.map(x=>x.value)"):
         pg.select_option("#form", form)
