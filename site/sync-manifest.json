@@ -1,5 +1,5 @@
 {
-  "site_version": "v20.7 + site_access (draft 2026-11-29)",
+  "site_version": "v20.7 + site_access (approved 2026-11-29)",
   "published_url": null,
   "synchronized_at": "2026-11-29",
   "files": {
@@ -51,14 +51,14 @@
     "TASKS.md": "81ad8e47f6f4e1b66cf1e586e54eb3700e6a7f6eaf57ba6c5f6182dd8a3fd238",
     "telegram-funnels.js": "a7062e7dce716dfedf719486ba9667a52d9affe75dd5069ad92f08f7a87312d0",
     "youtube-funnels.js": "7b08f5fa66254135dcf5dab9bc833ec255ddf8307211117009e1ad82789ec9da",
-    "version.json": "c5b7acb71a3bea6054de7ed90d09761affaaadf53e07823631c639dd2e1784e1",
+    "version.json": "641dcfdab5c1f2028a5c75cd21d2aae35bfcb357eb1901294aab0267a4754064",
     "checks/legal_corrections_2026-11-29.test.js": "e8a8b5670f2b8ec30ed773d3747d28f810b56e0eea0a0ac2e86c41bcb0151e38",
     "checks/site_access_v20_7.test.js": "d526ac40e4366b3d925b7bb43f93702c52c24d80b3c2b90e23dd32a6e615b1a4"
   },
-  "source_ref": "feat/site-access-v20-7-2026-11-29",
-  "source_commit_before_manifest": "649dba4b990d8f769ca1518e4c5f316cb46554e3",
+  "source_ref": "main",
+  "source_commit_before_manifest": "4ea7f753a099c2a59f216eece1210709e90b6018",
   "previous_published_url_unverified": "https://reklama-frontend.gulfopt.chatgpt.site",
-  "publish_status": "Рабочая надстройка над утверждённой v20.7. Не опубликована и не утверждена; main не изменён.",
+  "publish_status": "Изменения утверждены и включены в GitHub main через PR № 45. Отдельная публикация на публичный хостинг и новая резервная копия на Google Drive ещё не подтверждены.",
   "drive_site_folder": "https://drive.google.com/drive/folders/10BkTBIjl9sIcI2GvyHU4arxgByXkQ8gp",
   "drive_archive_file": null,
   "drive_preview_file": null,
@@ -66,11 +66,11 @@
   "file_count": 51,
   "qa_status": {
     "technical_regressions": "CI source and registry checks completed before approval; release checks rerun on the approval commit",
-    "browser": "Chromium smoke passed, including mobile controls 320/390/430 px, run 46200748916",
+    "browser": "Проверены desktop 1024/1280/1440 px и mobile 320/390 px; геометрическая регрессия добавлена в scripts/proverka_brauzer.py; PR № 45 принят пользователем 29.11.2026.",
     "file_checksums": "SHA-256 hashes verified in source manifest",
-    "site_access": "Node/Python and Chromium success at https://github.com/9479797/ru-legal-online/actions/runs/46242209583; packaging checksum verification pending"
+    "site_access": "GitHub Actions #46243074005 (Python/Node/Chromium) и #46243074019 (сборка, SHA-256, Chromium) прошли успешно на утверждённом коммите PR № 45 cfcb1dcef651d35375ab821edbd5a990a0832a8a."
   },
-  "note": "Контрольные суммы обновлены для отдельной черновой ветки PR #45. Добавлена модель проверки продажи доступа к сайту; система оплаты и выдачи доступа не создавалась. Прежняя утверждённая v20.7 в main не затронута. PR #45 visual QA: fixed desktop header setting clipping; draft site-access model remains unapproved.",
+  "note": "Утверждена 29.11.2026 версия v20.7 с отдельной моделью доступа к содержимому сайта «Гигиена беременности» (PR № 45). Исправлено обрезание верхней панели; исходники слиты в GitHub main. Реальная авторизация/оплата/выдача доступа не реализованы, юридическая приёмка конкретных креативов отсутствует. Новая публикация и копия Google Drive не подтверждены.",
   "drive_previous_archive": "https://drive.google.com/file/d/17A8Q78osn34RJsBQIoNvstFRIxKsbGWL/view?usp=drivesdk",
   "drive_previous_preview": null,
   "drive_backup_status": "Синхронизация резервной копии v20.7 ожидает проверки CI",
