@@ -90,7 +90,8 @@
         ['Чего избегать',(n.here?.cannot||[]).concat(p.cannot||[])],
         ['Возможная рекламная ответственность (только при установленном нарушении)',(n.fines||[]).filter(k=>D.fines[k]).map(k=>D.fines[k].title+': '+D.fines[k].law)]
       ];
-      return {title:'Предпродажа курса · '+formName,path:origin.name+' → '+n.name+' → '+p.name,blocks};
+      return {title:'Предпродажа курса · '+formName,path:origin.name+' → '+n.name+' → '+p.name,blocks,
+        legal:sources+' Эта проверка маршрута не является юридическим заключением и не подтверждает оплату.'};
     }
     return {kind,destination,hint,out,summary};
   }
