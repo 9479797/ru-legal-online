@@ -119,7 +119,7 @@ window.BookUI = {
       const method=origin?.children?.find(n=>n.id===S.path?.[1]);
       const context=box(chosen?'Вы проверяете предложение: '+selected()[1]:'Выберите, где размещено предложение', '<p>'+esc(origin&&method?'Вы перешли из связки: '+origin.name+' → '+method.name+'.':'Вы открыли раздел проверки предложения в месте продажи.')+'</p><p>Здесь разбираем описание материала, цену и условия, которые увидит покупатель.</p><button type="button" class="wbtn" data-book-scope="promotion">Вернуться к собранной связке</button>', 'sale-context');
       const cards = channels.map(([id, title, desc]) => '<button type="button" class="sale-choice' + (chosen && selected()[0] === id ? ' chosen' : '') + '" data-sale-place="' + id + '" aria-pressed="' + (chosen && selected()[0] === id) + '"><b>' + esc(title) + '</b><span>' + esc(desc) + '</span></button>').join('');
-      const choices=box('Где покупатель увидит ваше предложение?', '<p>Выберите сайт, каталог, подписку или бота. После выбора ниже появятся пояснение и пример для этого места.</p><div class="sale-choices">' + cards + '</div>');
+      const choices=box('Где покупатель увидит ваше предложение?', (siteAccess() ? '<p>Для доступа к «Гигиене беременности» основное место предложения — собственный сайт. Другие сервисы требуют отдельного подтверждения.</p>' : '<p>Выберите сайт, каталог, подписку или бота. После выбора ниже появятся пояснение и пример для этого места.</p>') + '<div class="sale-choices">' + cards + '</div>');
       if(!chosen) return context + choices;
       return context + choices +
         (incompatible() ? box('Подписка и печатный экземпляр — разные продукты', '<p>Донат открывает доступ к материалам. Для продажи и доставки печатных материалов выберите сайт, карточку VK, маркетплейс или отдельно проверяемую модель бота.</p>') : verification() ? verificationBox(verification()) + exampleBox() + (S.sample ? box('Бесплатный фрагмент', list(sampleItems())) : '') :
@@ -131,7 +131,7 @@ window.BookUI = {
         boundaryNote() + navigation() + saveBar();
     }
     function summaryBlocks(b, p, a) {
-      const blocks = [['Раздел и формат', [scopes[S.scope] + ' · ' + fmt()]]];
+      const blocks = [[siteAccess() ? 'Раздел и продукт' : 'Раздел и формат', [scopes[S.scope] + ' · ' + fmt()]]];
       if(siteAccess()) blocks.push(['Модель продукта', ['Приобретается доступ к содержимому сайта «Гигиена беременности». Срок доступа и механизм входа пока не определены. Доступ не считается предоставленным только из-за перехода на публичную страницу или начала оплаты.']]);
       if (b?.uncommitted) { blocks.push(['Результат', ['Книга передана без обязательства обзора. Публикация и переходы покупателей не гарантированы. Если обзор появится — оцените его отдельно.']]); return blocks; }
       const publication = publicationInfo(a, b);
