@@ -228,6 +228,35 @@ async function checkPromotionAudit(page){
   assert.equal(await page.locator('#steps [data-pick="0"]').count()>0,true,'Approved presale goal lost');
 }
 
+
+async function checkMarathonLegal(page){
+  await page.evaluate(()=>localStorage.clear());
+  await page.reload({waitUntil:'domcontentloaded'});
+  await page.locator('#goal').selectOption('marathon');
+  await selectCard(page,0,'bloggers');
+  assert.equal(await page.locator('#actual-blog-publisher').count(),1,'Marathon influencer publication selector absent');
+  await selectCard(page,1,'marathon-bl-barter');
+  assert.equal(await page.locator('#step-4').count(),0,'Unspecified barter publication unexpectedly completed');
+  await page.locator('#actual-blog-publisher').selectOption('instagram');
+  assert.equal(await page.locator('#step-4').count(),0,'Instagram barter advertisement unexpectedly completed');
+  assert((await page.locator('#step-3').innerText()).includes('Instagram запрещено'),'Instagram barter ban not explained');
+  await page.locator('#actual-blog-publisher').selectOption('vk');
+  await selectCard(page,2,'marpage');
+  assert((await page.locator('#step-4').innerText()).includes('Фактическая площадка блогера: VK'),'VK barter source not retained');
+  await page.locator('#actual-blog-publisher').selectOption('youtube');
+  await selectCard(page,2,'marpage');
+  assert((await page.locator('#step-4').innerText()).includes('25.03.2026'),'YouTube barter restrictions omitted');
+  await page.reload({waitUntil:'domcontentloaded'});
+  assert.equal(await page.locator('#actual-blog-publisher').inputValue(),'youtube','Marathon influencer source not persisted');
+  await selectCard(page,1,'marathon-bl-partner');
+  await selectCard(page,2,'marpage');
+  assert((await page.locator('#step-4').innerText()).includes('Фактическая площадка блогера: YouTube'),'Partner source not included in final result');
+  await page.locator('#goal').selectOption('book');
+  assert.equal(await page.locator('#product option[value="site_access"]').count(),1,'Site access product lost while adding goal4');
+  await page.locator('#goal').selectOption('presale');
+  assert(await page.locator('#steps button[data-pick="0"]').count()>0,'Goal2 disappeared after marathon changes');
+}
+
 async function main(){
   const server=serverForSite();
   await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve);});
@@ -247,6 +276,7 @@ async function main(){
     await checkCriticalTerminals(page);
     await checkPresaleDraft(page);
     await checkPromotionAudit(page);
+    await checkMarathonLegal(page);
     await page.evaluate(()=>localStorage.clear());
     for (const width of [320,390,430]) {
       await page.setViewportSize({width,height:844});
