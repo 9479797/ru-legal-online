@@ -407,6 +407,7 @@ function finalPanel(link, p, from) {
     return warning + actions + bookUI.outcome(link, p) + liability;
   }
   const audienceOnly = S.goal === 'book' && link && (link.transfer || link.republish);
+  const restrictedOrigin = !!routeNotice && routeNotice.risk === 'r';
   const who = D.formWho[S.form];
   const h1 = link ? '<h4>01–02 · ' + esc(from) + ': ' + esc(link.name) + '</h4>' : '';
   const h3 = link ? '<h4>03 · ' + esc(p.name) + '</h4>' : '';
@@ -417,7 +418,7 @@ function finalPanel(link, p, from) {
     ? 'Здесь собраны правила для всего пути, который вы выбрали выше: сначала для площадки «' + from + '» и способа «' + link.name + '», затем для места «' + p.name + '». В карточке «Ответственность» — что грозит, если нарушить правила из карточки «Нельзя».'
     : 'Правила для продаж на площадке «' + p.name + '» и что грозит, если нарушить правила из карточки «Нельзя».';
   return warning + '<p class="intro">' + esc(intro) + '</p><div class="row" style="align-items:stretch">' +
-    '<div class="big" style="background:var(--g)"><h3>Можно</h3>' + can + '</div>' +
+    '<div class="big" style="background:var(--g)"><h3>' + (restrictedOrigin ? 'Условные действия — не разрешение на рекламу' : 'Можно') + '</h3>' + can + '</div>' +
     '<div class="big" style="background:var(--r)"><h3>Нельзя</h3>' + cannot + '</div>' +
     '<div class="big" style="background:var(--brand)"><h3>Ответственность ' + esc(who) + '</h3><p class="sub">Штрафы по КоАП для статуса «' + esc(curForm().name) + '». Сменить статус можно в поле «Как вы оформлены».</p>' + ('<p class="sub">Рекламные составы ниже применяются только при установленном рекламном характере конкретного материала и соответствующем нарушении.' + (audienceOnly ? ' Публикация копии или перенос аудитории сами по себе не означают нарушения.' : '') + '</p>') + formNote() + (fines.length ? fineRows(fines) : '<p class="sub">Для этого информационного сценария суммы автоматически не назначаются. Обязанности и последствия зависят от фактических действий.</p>') + '</div></div>' +
     (audienceOnly ? '' : checkList(p)) + (S.goal === 'book' ? bookUI.outcome(link, p) + (platform?.id === 'instagram' ? '<p class="intro">Если исходное сообщение признано рекламой, его нельзя размещать в Instagram: маркировка запрет не отменяет.</p>' : '<p><a class="winbtn" href="markirovka.html#publish-example">Пример рекламного поста и маркировки</a></p>') : '');
@@ -443,7 +444,7 @@ function syncRouteLayout() {
 
 function render() {
   const goal = D.goals.find((g) => g.id === S.goal);
-  $('#legal-review-status').textContent = goal.legal_review_state === 'partial' ? 'Юридическая проверка цели выполнена частично. Это не разрешение на размещение рекламы.' : 'Юридическая проверка цели ещё не завершена. Схема доступна как рабочий черновик.';
+  $('#legal-review-status').textContent = S.goal === 'course' ? 'Учебные маршруты цели № 3 утверждены 29.11.2026. Конкретные рекламные кампании юридически не проверены.' : goal.legal_review_state === 'partial' ? 'Юридическая проверка цели выполнена частично. Это не разрешение на размещение рекламы.' : 'Юридическая проверка цели ещё не завершена. Схема доступна как рабочий черновик.';
   if (S.goal !== 'book') S.scope = 'promotion';
   $('#scope').value = S.scope;
   $('#form').value = S.form;
@@ -511,7 +512,7 @@ function render() {
   window.SettingsLayout.fit();
   if(S.scope === 'promotion') window.DesktopBoard.decorate($('#steps'),{goal:S.goal,platform:S.path[0]});
   requestAnimationFrame(syncRouteLayout);
-  $('#legal').textContent = (S.goal === 'presale' ? 'Версия сайта v20.8: схема предпродажи курса утверждена 29.11.2026; модель доступа к сайту сохранена. ' : 'Версия сайта v20.7 утверждена 29.11.2026. ') + 'Статус юридической проверки цели: ' + (goal.legal_review_state === 'partial' ? 'частичная юридическая проверка' : 'юридическая проверка не завершена') + '. Техническая готовность маршрута не означает юридического разрешения. Статус конкретного материала определяется по его содержанию, площадке, дате и участникам. Это разбор, а не юридическое заключение.';
+  $('#legal').textContent = (S.goal === 'presale' ? 'Версия сайта v20.8: схема предпродажи курса утверждена 29.11.2026; модель доступа к сайту сохранена. ' : S.goal === 'course' ? 'Схема v20.8 с утверждённой целью № 3 «Готовый курс» (29.11.2026). ' : 'Версия сайта v20.7 утверждена 29.11.2026. ') + 'Статус юридической проверки цели: ' + (goal.legal_review_state === 'partial' ? 'частичная юридическая проверка' : 'юридическая проверка не завершена') + '. Техническая готовность маршрута не означает юридического разрешения. Статус конкретного материала определяется по его содержанию, площадке, дате и участникам. Это разбор, а не юридическое заключение.';
 }
 
 /* Итог для печати, PDF или текстового файла */
@@ -530,6 +531,7 @@ function summaryParts() {
   if (curForm().note) out.blocks.push(['Ваш статус', [curForm().note]]);
   const sourceNotice = !['book','presale'].includes(S.goal) ? window.PromotionAudit?.sourceNotice(S.goal, a, b, S) : null;
   if (sourceNotice) out.blocks.push(['Фактическая площадка и правовые ограничения', [sourceNotice.title, sourceNotice.message]]);
+  if (sourceNotice?.risk === 'r') out.blocks.push(['Не является юридическим разрешением', ['Итог учебного маршрута не подтверждает право размещать рекламу на ограниченном ресурсе. Проверяйте статус площадки и обстоятельства конкретной публикации до запуска.']]);
   const publicationIssue = S.goal === 'book' ? bookUI.publicationIssue(a, b) : null;
   if (S.goal === 'book' && (b?.uncommitted || publicationIssue || (b?.dest && !d))) {
     out.blocks.push(['Действия выбранного маршрута', b.here?.can || []], ['Ограничения', b.here?.cannot || []]);
@@ -545,7 +547,7 @@ function summaryParts() {
   }
   if (S.goal === 'book') out.blocks = out.blocks.concat(bookUI.summaryBlocks(b, d, a));
   out.blocks = out.blocks.filter((x) => x[1].length);
-  out.legal = 'Схема v20.8; изменения продвижения целей 3–10 находятся на согласовании. Юридический статус цели: ' + (goal.legal_review_state === 'partial' ? 'проверена частично' : 'проверка не завершена') + '. Технический путь и цвет карточки не являются разрешением размещения; проверьте конкретный креатив, площадку и дату.';
+  out.legal = 'Схема v20.8. ' + (S.goal === 'course' ? 'Учебные маршруты цели № 3 утверждены 29.11.2026; реальная рекламная кампания требует отдельной юридической проверки. ' : 'Общие поправки целей № 4–10 остаются рабочими до отдельного утверждения. ') + 'Юридический статус конкретной кампании: не проверен. Технический путь и цвет карточки не являются разрешением размещения; проверьте креатив, площадку, дату и участников.';
   return out;
 }
 

@@ -42,4 +42,8 @@ assert(D.start.marathon.find(x=>x.id==='tg').details.includes('ограниче�
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
 assert(html.includes('<script src="promotion-audit.js"></script>\n<script src="marathon-legal.js"></script>'));
 assert(post.MarathonLegal.fixed.length===14);
+const approval=JSON.parse(fs.readFileSync(path.join(root,'version.json'),'utf8'));
+assert.equal(approval.goal3_approved,true,'Approved goal #3 lost');
+assert.equal(approval.goal4_approved,false,'Goal #4 prematurely approved');
+assert(html.includes('Учебные маршруты цели № 3 утверждены'),'Goal #3 notice lost');
 console.log(JSON.stringify({status:'PASS',goal:'marathon',methods:35,edges:31,terminals:8,allMethods:277,allEdges:315,allTerminals:62,otherGoalsUntouched:9,reviewedCorrections:14}));

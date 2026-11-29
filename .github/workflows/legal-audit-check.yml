@@ -17,7 +17,6 @@ on:
   pull_request:
     branches:
       - main
-      - 'work/promotion-goal3-legal-fixes-2026-11-29'
   workflow_dispatch:
 
 permissions:
