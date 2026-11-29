@@ -60,7 +60,10 @@ for(const b of a.children)for(const k of D.routeMatrix.targets)for(const format 
   const blocks=summary.blocks.map(x=>x[0]);
   if(!b.dest.includes(k))assert(!blocks.includes('Путь до оформления заказа'),b.id+'/'+k+' — недопустимый результат');
   if(['none','vk','tg'].includes(k)&&b.dest.includes(k)){
-    assert(blocks.includes('Результат'),b.id+'/'+k+' — нет результата перехода');
+    if(b.routeFormatCheck?.includes(k))
+      assert(blocks.includes('Подтвердите ссылку выбранного рекламного формата'),b.id+'/'+k+' — нет проверки допустимости ссылки');
+    else
+      assert(blocks.includes('Результат'),b.id+'/'+k+' — нет результата перехода');
     assert(!blocks.includes('Путь до оформления заказа'),b.id+'/'+k+' — переход ошибочно стал покупкой');
   }
   if(k==='market'&&format==='file'&&b.dest.includes(k)){
