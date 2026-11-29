@@ -60,7 +60,7 @@
     "presale-platforms.js": "95489f041212c03d721dd340677edd3eb434ef712ba37dd46938e69ed5c93a1b",
     "presale-ui.js": "1f5448eefb24022aee452fccc7cdf9001a6302878ea32bbd1ef8e2f519ba498d",
     "checks/presale_legal.test.js": "fc9b1d586bf1c6a683cff15d7109d76e8478b55b60524064a69aec142ebbea77",
-    "checks/browser_smoke.cjs": "9d46de5ebb63b66e3c4cba6a272d2eb65b9a5e461028ebabf09f1a7a5713902a"
+    "checks/browser_smoke.cjs": "4ea7ba3a41bb559205ec368d082e1c8899d3ae363820f1f0825151c48b2e7f54"
   },
   "canonical_main_modified": true,
   "backup_location": "reviews/ru-reklama-online/site-audit-2026-11-23/ in pravka/reklama-audit-checkpoint-2026-11",
