@@ -79,10 +79,16 @@ async function checkNewSalesSection(page){
   await page.evaluate(()=>localStorage.clear());
   await page.reload({waitUntil:'domcontentloaded'});
   const goals=['presale','course','marathon','club','doula','consult','event','adsell','partner'];
+  const allGoals=['book',...goals];
+  assert.equal(await page.locator('#goal option').count(),10,'All promotion goals should be present');
+  assert.equal(await page.locator('#goal-label').innerText(),'Цель');
   for(const goal of goals){
     await page.locator('#goal').selectOption(goal);
     await page.locator('#scope').selectOption('sale');
     assert.equal(await page.locator('#scope').inputValue(),'sale','Sales tab not available for '+goal);
+    assert.equal(await page.locator('#goal-label').innerText(),'Что продаём','Sale should show product catalog');
+    assert.deepEqual(await page.locator('#goal option').evaluateAll(opts=>opts.map(x=>x.value)),allGoals,'Product list must match promotion goals');
+    assert.equal(await page.locator('#book-settings').isVisible(),false,'Book-only details must stay hidden: '+goal);
     assert((await page.locator('[data-other-sale-place]').count())>0,'No sales places for '+goal);
     await page.locator('[data-other-sale-place]').first().click();
     await page.locator('[data-other-sale-mode="info"]').click();
@@ -91,6 +97,7 @@ async function checkNewSalesSection(page){
     const state=await page.evaluate(()=>JSON.parse(localStorage.getItem('skhema-state-all')));
     assert(state.saleByGoal[goal].place && state.saleByGoal[goal].mode==='info','Sales choice not saved for '+goal);
     await page.locator('#scope').selectOption('promotion');
+    assert.equal(await page.locator('#goal-label').innerText(),'Цель','Promotion label not restored');
     assert.equal(await page.locator('#steps button[data-pick="0"]').count()>0,true,'Promotion lost for '+goal);
     await page.locator('#scope').selectOption('sale');
     assert.equal(await page.locator('#step-3').count(),1,'Sales selection lost after switching scope for '+goal);
@@ -101,6 +108,9 @@ async function checkNewSalesSection(page){
   assert.equal(await page.locator('#step-3').count(),1,'Sale state not restored on reload');
   await page.locator('#goal').selectOption('book');
   assert.equal(await page.locator('#scope').inputValue(),'sale');
+  assert.equal(await page.locator('#goal-label').innerText(),'Что продаём');
+  assert.equal(await page.locator('#book-settings').isVisible(),true);
+  assert.deepEqual(await page.locator('#product option').evaluateAll(opts=>opts.map(x=>x.value)),['material','site_access']);
   assert((await page.locator('#steps').innerText()).includes('Где покупатель увидит ваше предложение?'),'Approved book sales UI lost');
 }
 

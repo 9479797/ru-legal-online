@@ -17,6 +17,13 @@ assert(!html.includes("o.disabled = S.goal !== 'book' && o.value !== 'promotion'
 assert(html.includes("html = saleUI.renderStage(S.goal)"));
 assert(html.includes("if (S.scope === 'sale') return saleUI.summary(S.goal,curForm().name)"));
 assert(html.includes("const otherPlace=e.target.closest('[data-other-sale-place]')"));
+// One D.goals catalog for both scopes; no second, divergent product list.
+assert(html.includes('id="goal-label"'));
+assert(html.includes("S.scope === 'sale' ? 'Что продаём' : 'Цель'"));
+assert(html.includes("[...$('#goal').options].forEach"));
+assert(html.includes('<b>Вид текстового продукта</b>'));
+assert(html.includes('.book-settings[hidden]{display:none!important}'));
+assert(html.includes("$('#book-settings').hidden = S.goal !== 'book'"));
 const esc=s=>String(s).replace(/[&<>"]/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]));
 const S={saleByGoal:{},scope:'sale',goal:'course',path:['vk','c-vk-post','csite']};
 const u=SaleUI.create({D,S,esc,step:(n,t,h,b)=>`<section id="step-${n}"><h2>${t}</h2>${b}</section>`,saveBar:()=>'<button data-save="file">Экспорт</button>'});

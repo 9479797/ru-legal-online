@@ -135,6 +135,7 @@ dialog::backdrop{background:rgba(20,21,34,.45)}
 .review-banner{border-left:4px solid #8A63DE}
 .review-banner p,.book-settings p{margin:6px 0 0;color:var(--muted);font-size:13px}
 .book-settings{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
+.book-settings[hidden]{display:none!important}
 .book-settings select{display:block;margin-top:6px;min-height:42px;padding:6px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
 .publication-settings{margin-bottom:18px}.publication-settings label{display:block;font-size:16px;font-weight:700}.publication-settings select{display:block;max-width:100%;min-height:44px;margin-top:8px;font-size:16px}.publication-settings p{margin:10px 0 0;font-size:14px;color:var(--muted)}
 .sample-choice{display:flex;align-items:center;gap:10px;font-weight:600}
@@ -188,8 +189,8 @@ dialog::backdrop{background:rgba(20,21,34,.45)}
 <div class="fields">
 <div><div class="label-help"><label for="scope">Что проверяем</label><button type="button" class="help-button" data-help="scope" aria-label="Чем отличаются продвижение и продажа" aria-haspopup="dialog">?</button></div><div class="sw"><select id="scope"><option value="promotion">Продвижение</option><option value="sale">Продажу</option></select></div></div>
 <div><label for="form">Как вы оформлены</label><div class="sw"><select id="form"></select><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4F5BD5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div>
-<div><label for="goal">Цель</label><div class="sw"><select id="goal"></select><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4F5BD5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div>
-<section class="note book-settings" id="book-settings" aria-label="Вид текстового продукта"><div><label for="product"><b>Что продаём</b></label><select id="product"><option value="material">Текстовые материалы</option><option value="site_access">«Гигиена беременности» — доступ к сайту</option></select></div><div id="format-setting"><label for="format"><b>Формат материала</b></label><select id="format"><option value="file">Цифровой файл</option><option value="print">Печатные материалы</option></select></div><div class="sample-with-help"><label class="sample-choice"><input type="checkbox" id="sample" aria-label="Предлагать бесплатный фрагмент перед покупкой">Бесплатный фрагмент</label><button type="button" class="help-button" data-help="sample" aria-label="Что означает бесплатный фрагмент" aria-haspopup="dialog">?</button></div></section>
+<div><label for="goal" id="goal-label">Цель</label><div class="sw"><select id="goal"></select><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4F5BD5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div>
+<section class="note book-settings" id="book-settings" aria-label="Вид текстового продукта"><div><label for="product"><b>Вид текстового продукта</b></label><select id="product"><option value="material">Текстовые материалы</option><option value="site_access">«Гигиена беременности» — доступ к сайту</option></select></div><div id="format-setting"><label for="format"><b>Формат материала</b></label><select id="format"><option value="file">Цифровой файл</option><option value="print">Печатные материалы</option></select></div><div class="sample-with-help"><label class="sample-choice"><input type="checkbox" id="sample" aria-label="Предлагать бесплатный фрагмент перед покупкой">Бесплатный фрагмент</label><button type="button" class="help-button" data-help="sample" aria-label="Что означает бесплатный фрагмент" aria-haspopup="dialog">?</button></div></section>
 </div>
 </section>
 
@@ -449,6 +450,9 @@ function render() {
   $('#legal-review-status').textContent = S.scope === 'sale' && S.goal !== 'book' ? 'Раздел «Продажа»: рабочая структура для девяти целей. Не означает разрешение конкретной рекламы.' : S.goal === 'course' ? 'Учебные маршруты цели № 3 утверждены 29.11.2026. Конкретные рекламные кампании юридически не проверены.' : goal.legal_review_state === 'partial' ? 'Юридическая проверка цели выполнена частично. Это не разрешение на размещение рекламы.' : 'Юридическая проверка цели ещё не завершена. Схема доступна как рабочий черновик.';
   $('#scope').value = S.scope;
   $('#form').value = S.form;
+  // Общие десять целей D.goals для продвижения и продажи; отдельные маршруты не копируем.
+  $('#goal-label').textContent = S.scope === 'sale' ? 'Что продаём' : 'Цель';
+  [...$('#goal').options].forEach((o,i)=>{ const g=D.goals[i]; if(!g)return; o.textContent = S.scope === 'sale' ? (g.id === 'presale' ? g.name : g.obj || g.short || g.name) : g.name; });
   $('#goal').value = S.goal;
   $('#book-settings').hidden = S.goal !== 'book';
   if(S.product === 'site_access') S.format = 'file';
