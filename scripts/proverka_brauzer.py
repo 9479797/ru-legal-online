@@ -56,7 +56,7 @@ with sync_playwright() as p:
         assert values == sorted(values), f"Incorrect risk order at stage {level}: {values}"
     sorted_risk(1)
     pg.select_option("#goal", "book")
-    pg.select_option("#format", "file")
+    assert pg.locator("#format").input_value() == "file", "Only the digital file format is currently available"
     pg.check("#sample")
     pg.select_option("#scope", "promotion")
     pg.locator('[data-pick="0"][data-id="instagram"]').click()
