@@ -77,6 +77,41 @@ with sync_playwright() as p:
     pg.locator('#step-3 [data-save="print"]').click()
     assert "Telegram" in pg.locator("#print").inner_text(), "Export must retain chosen destination"
     assert "Instagram" in pg.locator("#print").inner_text(), "Export must retain originating platform"
+    # Mobile viewport: actual clicks, persistence, stage back-navigation and sale mode.
+    mobile = b.new_page(viewport={"width": 390, "height": 844}, device_scale_factor=1)
+    mobile.route("**/fonts.g*/**", lambda r: r.abort())
+    mobile.on("pageerror", lambda e: errs.append("mobile: " + str(e)))
+    mobile.goto((SITE / "index.html").as_uri())
+    mobile.evaluate("localStorage.clear()")
+    mobile.reload()
+    mobile.locator('[data-pick="0"][data-id="site"]').click()
+    mobile.locator('[data-pick="1"][data-id="book-site-page"]').click()
+    mobile.locator('[data-pick="2"][data-id="site"]').click()
+    assert mobile.locator("#step-4").count() == 1, "Mobile route must reach its result"
+    expected = ["site", "book-site-page", "site"]
+    assert mobile.evaluate("JSON.parse(localStorage.getItem('skhema-state-all')).path") == expected
+    mobile.reload()
+    assert mobile.evaluate("JSON.parse(localStorage.getItem('skhema-state-all')).path") == expected, "Mobile route must persist"
+    # Invoke the actual breadcrumb handler without Playwright first auto-scrolling the target.
+    mobile.evaluate("window.scrollTo(0, Math.min(220, document.documentElement.scrollHeight-innerHeight))")
+    before = mobile.evaluate("window.scrollY")
+    mobile.locator('[data-step-nav="2"]').evaluate("(el)=>el.click()")
+    mobile.wait_for_timeout(120)
+    assert mobile.evaluate("JSON.parse(localStorage.getItem('skhema-state-all')).path") == expected[:2], "Back must remove only later selections"
+    assert abs(mobile.evaluate("window.scrollY") - before) <= 5, "Stage back must preserve viewport"
+    mobile.locator('[data-help="scope"]').click()
+    assert mobile.locator("dialog[open]").count() == 1, "Scope explanation must open"
+    mobile.keyboard.press("Escape")
+    assert mobile.locator("dialog[open]").count() == 0, "Escape must close explanation"
+    mobile.select_option("#scope", "sale")
+    mobile.locator('[data-sale-place="site"]').click()
+    assert mobile.locator('[data-sale-place="site"]').get_attribute("aria-pressed") == "true"
+    mobile.select_option("#scope", "promotion")
+    mobile.select_option("#scope", "sale")
+    assert mobile.locator('[data-sale-place="site"]').get_attribute("aria-pressed") == "true", "Same-route sale choice must persist"
+    mobile.locator('[data-step-nav="0"]').evaluate("(el)=>el.click()")
+    assert mobile.locator('[data-sale-place="site"]').get_attribute("aria-pressed") == "false", "Sale breadcrumb must reopen choice"
+    mobile.close()
     b.close()
 print("Ошибок в браузере нет." if not errs else "Ошибки:\n- " + "\n- ".join(errs))
 sys.exit(1 if errs else 0)
