@@ -1,5 +1,5 @@
 {
-  "site_version": "v20.8 approved base + goal3 promotion approved 2026-11-29",
+  "site_version": "v20.8 approved goals 1–3 + goal4 marathon legal review DRAFT",
   "published_url": null,
   "synchronized_at": "2026-11-29",
   "files": {
@@ -37,7 +37,7 @@
     "frontend-motion.js": "0c335a2b8709541b5bd92fb2a8f69b2da72ab4ad5a2faed8637c1f8a2561ee32",
     "frontend.css": "52aabf1be16ca8908779a1ecba833ece7ab241d7fe292b489926874921503ad1",
     "goal1-copy.js": "38bb98a421e998bc1f161add0d8827a418dc25fb3af228624a4a1d593c3465cc",
-    "index.html": "1a5d7c580d537ece740ad9931a0468f74d4fb4749c4578f9e54b3d1b2fb4503a",
+    "index.html": "25dc0ff0777665eeb970226f16d941b631440362f249203d35fdebdd1889ab33",
     "instagram-legal.js": "d716c7a39994c53a0f06d81551973255e88ec0e06560f06f7c260e72af282014",
     "LEGAL_REVIEW_2026-11-24.md": "e81dd87e65e24cb0aab677593ac2e2b739a6382c4921900c64505903cba9b9fa",
     "markirovka.html": "9c00877e973f1ac02ad4e005a35ae40a8ca7fcc445482701bcf2a62db00256fa",
@@ -51,38 +51,41 @@
     "TASKS.md": "a88c330df8e38403c70e50d764ee3f7fefe7189fd12f32349458bfc751261249",
     "telegram-funnels.js": "a7062e7dce716dfedf719486ba9667a52d9affe75dd5069ad92f08f7a87312d0",
     "youtube-funnels.js": "7b08f5fa66254135dcf5dab9bc833ec255ddf8307211117009e1ad82789ec9da",
-    "version.json": "b6079902950cc3676b56fd2e9233706aeee65e95702f6dcb176519f68d55b3c9",
+    "version.json": "b7d6f9d83c39c9ada88400e64e9052ee89daab9217f8db10cc84d22671149215",
     "checks/legal_corrections_2026-11-29.test.js": "f33ea876dad691d7b23e0d2ce2a4722cb7d59b6d73f159e5d04d0e16a3623ba0",
     "checks/site_access_v20_7.test.js": "d526ac40e4366b3d925b7bb43f93702c52c24d80b3c2b90e23dd32a6e615b1a4",
     "presale-legal.js": "83cb8b695eab1cfc78663270bcfda9d6c84c42de768cb620d70ad656016bcc6c",
     "presale-platforms.js": "95489f041212c03d721dd340677edd3eb434ef712ba37dd46938e69ed5c93a1b",
     "presale-ui.js": "1f5448eefb24022aee452fccc7cdf9001a6302878ea32bbd1ef8e2f519ba498d",
     "checks/presale_legal.test.js": "8c017e53ec156bed57eb0640e24a2755268a773cde08cb1dbe4bf11a2ee094ae",
-    "checks/browser_smoke.cjs": "92337b66c5a2bd2e1edfae5de1f8ec5e05e01f4b641a7b29f023eb7f11c2ba85",
+    "checks/browser_smoke.cjs": "4d320917ab7aa3d81d7c93f2066a368f2e6151c7b60c340e9a88bea8fd89550d",
     "promotion-audit.js": "71757e60b9f59f177c2691b2fab565b827f2581a3e6c3dfb2774a76dc1ba1342",
-    "checks/promotion_audit.test.cjs": "db32e4c48ae367d9e8dac7ef1e461cc4164098448a82348bec5d18cd5e0d5bf5"
+    "checks/promotion_audit.test.cjs": "db32e4c48ae367d9e8dac7ef1e461cc4164098448a82348bec5d18cd5e0d5bf5",
+    "marathon-legal.js": "381bf1a7e38bd3eab29bdeb9c81d4aa7f94f194cb860d6d2b8ff9165bb6fce86",
+    "checks/marathon_legal.test.cjs": "1c15e01856e0f22b827210847ccddffc9574ef691c24ec69613b76f9aecd2539"
   },
-  "source_ref": "main",
-  "source_commit_before_manifest": "780dd64573aea0701116078921a78e37cb3ee82f",
+  "source_ref": "work/promotion-goal4-marathon-legal-2026-11-29",
+  "source_commit_before_manifest": "a3736bf6c170ae758578dcff0c0c90bd1fd443d0",
   "previous_published_url_unverified": "https://reklama-frontend.gulfopt.chatgpt.site",
-  "publish_status": "Учебные маршруты цели № 3 утверждены пользователем 29.11.2026, включаются в main через PR № 51. Внешнее размещение сайта не подтверждено.",
+  "publish_status": "Цели № 1–3 утверждены в main. Цель № 4 — только черновик на согласовании; конкретная реклама не разрешена.",
   "drive_site_folder": "https://drive.google.com/drive/folders/10BkTBIjl9sIcI2GvyHU4arxgByXkQ8gp",
   "drive_archive_file": "https://drive.google.com/file/d/1wj8ZOuR3gQXj6l0GB7iBGcxM_LvKuLtF/view",
   "drive_preview_file": null,
   "file_hash_algorithm": "SHA-256",
-  "file_count": 58,
+  "file_count": 60,
   "qa_status": {
     "technical_regressions": "CI source and registry checks completed before approval; release checks rerun on the approval commit",
     "browser": "Проверены desktop 1024/1280/1440 px и mobile 320/390 px; геометрическая регрессия добавлена в scripts/proverka_brauzer.py; PR № 45 принят пользователем 29.11.2026.",
     "file_checksums": "SHA-256 hashes verified in source manifest",
     "site_access": "GitHub Actions #46243074005 (Python/Node/Chromium) и #46243074019 (сборка, SHA-256, Chromium) прошли успешно на утверждённом коммите PR № 45 cfcb1dcef651d35375ab821edbd5a990a0832a8a.",
     "presale": "На PR № 48 успешно завершены проверки №46245693753 и №46245693780: Chromium, Python/Node, маршруты и SHA-256. Финальная метка v20.8 подтверждается отдельными CI проверками служебного PR.",
-    "goal3": "Перед утверждением успешно прошли Chromium, Node и технические юридические проверки в PR № 51 (Github Actions #46254999433 и #46254999483); проверки повторяются на метаданных утверждённого выпуска."
+    "goal3": "Перед утверждением успешно прошли Chromium, Node и технические юридические проверки в PR № 51 (Github Actions #46254999433 и #46254999483); проверки повторяются на метаданных утверждённого выпуска.",
+    "goal4": "Добавлены регрессии по недопустимым абсолютным запретам/разрешениям; повторить CI на новом SHA перед приёмкой."
   },
-  "note": "Пользователь утвердил адресный юридический аудит цели № 3 (41 способ, 53 перехода, 7 терминалов) и PR № 51. Цели № 4–10 требуют отдельной приёмки, как и все реальные рекламные кампании. Утверждённые цели № 1–2 и дизайн не изменены.",
+  "note": "Цель № 4 (Draft): 35 способов, 31 переход, 8 терминалов, 19 карточек юридически уточнены (14 исходных + 5 после сквозной приёмки), ещё в 3 согласованы краткие поля. Цели 1–3 и основа main не изменены.",
   "drive_previous_archive": "https://drive.google.com/file/d/17A8Q78osn34RJsBQIoNvstFRIxKsbGWL/view?usp=drivesdk",
   "drive_previous_preview": null,
   "drive_backup_status": "Синхронизация резервной копии v20.7 ожидает проверки CI",
   "drive_markirovka_preview": "https://drive.google.com/file/d/1EJepG1pNllOfIpQWD7x9gD3T6a292GQq/view?usp=drivesdk",
-  "working_archive": "reklama_site_v20.8_goal3_promotion_APPROVED_2026-11-29.zip"
+  "working_archive": "reklama-site-goal4-marathon-legal-DRAFT-2026-11-29.zip"
 }
