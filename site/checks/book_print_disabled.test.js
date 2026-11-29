@@ -1,5 +1,5 @@
 /* В цели book бумажные товары временно исключены.
- * Сохраняем PDF/файл и будущий отдельный GAP доступа к сайту.
+ * Сохраняем PDF/файл и отдельную модель проверки доступа к содержимому сайта.
  * Кнопка «печать итога» не является форматом продаваемого продукта. */
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const root=__dirname+'/../',page=fs.readFileSync(root+'index.html','utf8');
@@ -62,9 +62,11 @@ for(const id of Object.keys(D.bookPlaces)){
  for(const t of [help.explanation,...help.examples.flatMap(x=>[x.text,x.why])])
    assert(!re.test(t||''),'Печатный продукт остался в справке места назначения '+id+': '+t);
 }
-// Состав путей не меняется, модель доступа к сайту пока только в плане разработки.
+// Состав путей не меняется; отдельная модель сайта — анализ предложения,
+// а не действующая система оплаты, авторизации и выдачи доступа.
 assert.equal(D.routeMatrix.rows.length,65);
 assert.equal(D.routeMatrix.rows.reduce((n,r)=>n+r.destinations.length,0),585);
-assert(!/value=["']site_access["']/.test(page),
-  'Доступ к содержимому сайта не должен объявляться реализованным без согласования');
+assert(/value=["']site_access["']/.test(page),'Нет выбора отдельной модели доступа к сайту');
+assert(page.includes('S.saleChosen = false; S.salePlace = \'site\''),
+  'Смена продукта должна сбрасывать прежнюю модель покупки');
 console.log('Book mode: print option absent; legacy print reset; 65 methods/585 route cells preserved.');
