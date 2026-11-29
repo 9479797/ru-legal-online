@@ -51,7 +51,7 @@
     "TASKS.md": "a88c330df8e38403c70e50d764ee3f7fefe7189fd12f32349458bfc751261249",
     "telegram-funnels.js": "a7062e7dce716dfedf719486ba9667a52d9affe75dd5069ad92f08f7a87312d0",
     "youtube-funnels.js": "7b08f5fa66254135dcf5dab9bc833ec255ddf8307211117009e1ad82789ec9da",
-    "version.json": "ba082987ec8f274212bdf7b9cc862babb1bb7eb9f35f7fe029dcde0022e84b53",
+    "version.json": "ab482acbb78a2b943437a287fda4ca4f63081621ef3bff227659ba6f097610c5",
     "checks/legal_corrections_2026-11-29.test.js": "f33ea876dad691d7b23e0d2ce2a4722cb7d59b6d73f159e5d04d0e16a3623ba0",
     "checks/site_access_v20_7.test.js": "d526ac40e4366b3d925b7bb43f93702c52c24d80b3c2b90e23dd32a6e615b1a4",
     "presale-legal.js": "83cb8b695eab1cfc78663270bcfda9d6c84c42de768cb620d70ad656016bcc6c",
@@ -61,8 +61,8 @@
     "checks/browser_smoke.cjs": "4d320917ab7aa3d81d7c93f2066a368f2e6151c7b60c340e9a88bea8fd89550d",
     "promotion-audit.js": "71757e60b9f59f177c2691b2fab565b827f2581a3e6c3dfb2774a76dc1ba1342",
     "checks/promotion_audit.test.cjs": "db32e4c48ae367d9e8dac7ef1e461cc4164098448a82348bec5d18cd5e0d5bf5",
-    "marathon-legal.js": "a243cc1f469249e8a08d4f72f732f07d55ab93b35901e9cc10942e1ce1505173",
-    "checks/marathon_legal.test.cjs": "c348826f0f01de9d2a5682794544031b18554dc53e08fc7350f1f96afaab71f0"
+    "marathon-legal.js": "381bf1a7e38bd3eab29bdeb9c81d4aa7f94f194cb860d6d2b8ff9165bb6fce86",
+    "checks/marathon_legal.test.cjs": "f0d6a2a7086d380d7fc357e6781762e62b13d94eec3d2597cfe0a4bb11679213"
   },
   "source_ref": "work/promotion-goal4-marathon-legal-2026-11-29",
   "source_commit_before_manifest": "a3736bf6c170ae758578dcff0c0c90bd1fd443d0",
@@ -80,9 +80,9 @@
     "site_access": "GitHub Actions #46243074005 (Python/Node/Chromium) и #46243074019 (сборка, SHA-256, Chromium) прошли успешно на утверждённом коммите PR № 45 cfcb1dcef651d35375ab821edbd5a990a0832a8a.",
     "presale": "На PR № 48 успешно завершены проверки №46245693753 и №46245693780: Chromium, Python/Node, маршруты и SHA-256. Финальная метка v20.8 подтверждается отдельными CI проверками служебного PR.",
     "goal3": "Перед утверждением успешно прошли Chromium, Node и технические юридические проверки в PR № 51 (Github Actions #46254999433 и #46254999483); проверки повторяются на метаданных утверждённого выпуска.",
-    "goal4": "Node/Chromium-регрессии добавлены; GitHub Actions должны пройти на новом SHA."
+    "goal4": "Добавлены регрессии по недопустимым абсолютным запретам/разрешениям; повторить CI на новом SHA перед приёмкой."
   },
-  "note": "Цель № 4: 35 способов, 31 переход, 8 терминалов, 14 поправок. Основа — утверждённая main 29.11.2026 fc22788e. Цель № 3 не менялась, PR № 52 остаётся Draft.",
+  "note": "Цель № 4 (Draft): 35 способов, 31 переход, 8 терминалов, 19 карточек юридически уточнены (14 исходных + 5 после сквозной приёмки), ещё в 3 согласованы краткие поля. Цели 1–3 и основа main не изменены.",
   "drive_previous_archive": "https://drive.google.com/file/d/17A8Q78osn34RJsBQIoNvstFRIxKsbGWL/view?usp=drivesdk",
   "drive_previous_preview": null,
   "drive_backup_status": "Синхронизация резервной копии v20.7 ожидает проверки CI",

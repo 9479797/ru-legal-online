@@ -41,7 +41,16 @@ assert(D.start.marathon.find(x=>x.id==='vk').details.includes('не автома
 assert(D.start.marathon.find(x=>x.id==='tg').details.includes('ограничения ресурса'));
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
 assert(html.includes('<script src="promotion-audit.js"></script>\n<script src="marathon-legal.js"></script>'));
-assert(post.MarathonLegal.fixed.length===14);
+assert.equal(post.MarathonLegal.fixed.length,19);
+assert.equal(method('tg','marathon-tg-move').risk,'y');
+assert(method('tg','marathon-tg-move').here.cannot.every(x=>!x.includes('Советовать подписчикам VPN')),'Unconditional VPN speech ban remains');
+assert(method('youtube','marathon-yt-blogger').here.cannot.every(x=>!x.includes('Договор с выходом после')),'Future contract blanket ban remains');
+assert(method('youtube','marathon-yt-blogger').details.includes('31.12.2026'),'YouTube transition recheck lost');
+assert(method('youtube','marathon-yt-desc').here.can.some(x=>x.includes('информационном')),'Own-content qualification missing in YouTube video');
+assert.equal(method('youtube','marathon-yt-move').risk,'y');
+assert.equal(method('tiktok','marathon-tt-move').risk,'y');
+assert(method('tiktok','marathon-tt-video').here.cannot.some(x=>x.includes('единственным критерием')),'TikTok ad status must be contextual');
+assert(method('tiktok','marathon-tt-tg').here.cannot.some(x=>x.includes('автоматически рекламой')),'Neutral VPN mention must be distinguished');
 const approval=JSON.parse(fs.readFileSync(path.join(root,'version.json'),'utf8'));
 assert.equal(approval.goal3_approved,true,'Approved goal #3 lost');
 assert.equal(approval.goal4_approved,false,'Goal #4 prematurely approved');
