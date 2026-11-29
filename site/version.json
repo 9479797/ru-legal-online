@@ -1,11 +1,11 @@
 {
-  "version": "2026-11-29-v20.8-presale-approved",
-  "status": "Утверждённая редакция схемы v20.8: цели № 1 «Продажа текстовых материалов» и № 2 «Предпродажа курса». Предпродажа курса принята пользователем 29.11.2026 и включена в main через PR № 48. Не означает юридического разрешения конкретных объявлений; система оплаты/выдачи платного доступа не реализована.",
+  "version": "2026-11-29-v20.8-goal3-promotion-approved",
+  "status": "Утверждены учебные схемы продвижения целей № 1 «Продажа текстовых материалов», № 2 «Предпродажа курса» и № 3 «Готовый онлайн-курс» по состоянию на 29.11.2026. Утверждение цели № 3 касается маршрутов и юридических формулировок PR № 51, но не означает разрешения конкретной рекламы или завершения проверки реальных кампаний. Техническая реализация платного доступа и продаж не подтверждена.",
   "base_repository": "9479797/ru-legal-online",
   "base_commit": "60bf80361bd757522656631eb45ddb19cc1cee88",
   "old_book_links_preserved": 56,
   "added_book_links": 30,
-  "remaining_goals_not_audited": 8,
+  "remaining_goals_not_audited": 7,
   "files": {
     "book-ui.js": "2ca66f213517ec0b2214c02972556f9f27930f97f7abef5c18126ba7796f11ac",
     "card-help.js": "259add8eb7e56392064eb575625b9a7a83e19744cfabd7d8b54b8cd7994961ac",
@@ -41,7 +41,7 @@
     "frontend-motion.js": "0c335a2b8709541b5bd92fb2a8f69b2da72ab4ad5a2faed8637c1f8a2561ee32",
     "frontend.css": "52aabf1be16ca8908779a1ecba833ece7ab241d7fe292b489926874921503ad1",
     "goal1-copy.js": "38bb98a421e998bc1f161add0d8827a418dc25fb3af228624a4a1d593c3465cc",
-    "index.html": "5474075cb828878ec402a47ddae54f3b61689d94d5c6633cbf5d21f60f613f30",
+    "index.html": "1a5d7c580d537ece740ad9931a0468f74d4fb4749c4578f9e54b3d1b2fb4503a",
     "instagram-legal.js": "d716c7a39994c53a0f06d81551973255e88ec0e06560f06f7c260e72af282014",
     "LEGAL_REVIEW_2026-11-24.md": "e81dd87e65e24cb0aab677593ac2e2b739a6382c4921900c64505903cba9b9fa",
     "markirovka.html": "9c00877e973f1ac02ad4e005a35ae40a8ca7fcc445482701bcf2a62db00256fa",
@@ -61,7 +61,7 @@
     "presale-ui.js": "1f5448eefb24022aee452fccc7cdf9001a6302878ea32bbd1ef8e2f519ba498d",
     "checks/presale_legal.test.js": "8c017e53ec156bed57eb0640e24a2755268a773cde08cb1dbe4bf11a2ee094ae",
     "checks/browser_smoke.cjs": "92337b66c5a2bd2e1edfae5de1f8ec5e05e01f4b641a7b29f023eb7f11c2ba85",
-    "promotion-audit.js": "2539f7691bd03f6abe269536e3ac79632301df241494d344dbc861be2c20418c",
+    "promotion-audit.js": "71757e60b9f59f177c2691b2fab565b827f2581a3e6c3dfb2774a76dc1ba1342",
     "checks/promotion_audit.test.cjs": "db32e4c48ae367d9e8dac7ef1e461cc4164098448a82348bec5d18cd5e0d5bf5"
   },
   "canonical_main_modified": true,
@@ -191,7 +191,7 @@
   "last_checked": "2026-11-29",
   "site_backup_drive_folder": "https://drive.google.com/drive/folders/10BkTBIjl9sIcI2GvyHU4arxgByXkQ8gp",
   "working_preview_file": "reklama-site-v20.7-2026-11-28-preview.html",
-  "working_archive": "reklama-site-goal3-promotion-audit-DRAFT-2026-11-29.zip",
+  "working_archive": "reklama_site_v20.8_goal3_promotion_APPROVED_2026-11-29.zip",
   "sync_state": "Основа v20.8 утверждена и находится в main. Черновые правовые поправки цели №3 и сквозных P0 находятся только в рабочей ветке work/promotion-goal3-legal-fixes-2026-11-29; не объединены и не опубликованы.",
   "youtube_methods": 14,
   "tiktok_methods": 15,
@@ -221,7 +221,7 @@
   },
   "site_approved": true,
   "site_approval_date": "2026-11-29",
-  "site_approval_scope": "Утверждены учебные схемы целей № 1 и № 2 (включая site_access и исправление панели), но не конкретные рекламные креативы. Остальные восемь целей ещё не приняты.",
+  "site_approval_scope": "Пользователем 29.11.2026 утверждены учебные схемы целей № 1, № 2 и № 3 (только Продвижение), включая общие поправки PR № 51. Цели № 4–10, реальные креативы/кампании, раздел «Продажа» не утверждены.",
   "merged_pull_requests": [
     42,
     43,
@@ -262,14 +262,16 @@
   "goal2_site_package_checks": "https://github.com/9479797/ru-legal-online/actions/runs/46245693780",
   "goal3_working_branch": "work/promotion-goal3-legal-fixes-2026-11-29",
   "goal3_review_date": "2026-11-29",
-  "goal3_review_status": "DRAFT — правовые приёмочные замечания устранены адресно; CI и утверждение пользователя требуются; 41 способ / 53 перехода, схема не является разрешением рекламы",
+  "goal3_review_status": "APPROVED 29.11.2026 — юридические учебные маршруты 41 способов / 53 перехода / 7 терминалов; отдельные реальные кампании остаются pending",
   "goal3_review_report": "reviews/ru-reklama-online/site-route-audit/2026-11-29/goal3-course-legal-audit-v1.md",
   "goal3_method_count": 41,
   "goal3_edges": 53,
-  "goal3_approved": false,
-  "goal3_main_merged": false,
+  "goal3_approved": true,
+  "goal3_main_merged": true,
   "cross_goal_p0_fixes": {
     "blogger_paid_six": "Реальная площадка обязательна; источник Instagram блокируется",
     "adsell_restricted_sixteen": "Telegram/YouTube не отображаются безусловно зелёным"
-  }
+  },
+  "goal3_approval_date": "2026-11-29",
+  "goal3_approval_scope": "Учебные маршруты и исправления PR № 51; правовой статус конкретной рекламной публикации, аудитории, договора, лицензии, ОРД/ЕРИР проверяется отдельно"
 }
