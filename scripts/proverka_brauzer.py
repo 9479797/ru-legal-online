@@ -40,6 +40,70 @@ with sync_playwright() as p:
             pg.click(f'[data-tool="{tool}"]'); pg.click("dialog .x")
     for x in pg.eval_on_selector_all("[data-explain]", "e=>e.map(x=>x.dataset.explain)"):
         pg.click(f'[data-explain="{x}"]'); pg.click("dialog .x")
+    # Approved v20.7 keeps file/print options. Hosted access is a separate product.
+    pg.select_option("#goal", "book")
+    pg.select_option("#product", "site_access")
+    assert pg.locator("#format-setting").is_hidden(), "File/print selector must not appear for website access"
+    pg.locator('[data-pick="0"][data-id="site"]').click()
+    pg.locator('[data-pick="1"][data-id="book-site-page"]').click()
+    pg.locator('[data-pick="2"][data-id="site"]').click()
+    assert pg.locator("#step-4").count() == 1, "Access route should reach the third result step"
+    pg.select_option("#scope", "sale")
+    assert "Гигиена беременности" in pg.locator("#steps").inner_text()
+    assert pg.locator('[data-sale-place="site"]').get_attribute("aria-pressed") == "true"
+    pg.reload()
+    assert pg.locator("#product").input_value() == "site_access", "Hosted access selection must persist"
+    pg.select_option("#product", "material")
+    assert pg.locator("#format-setting").is_visible(), "Approved material format selector disappeared"
+    pg.select_option("#format", "print")
+    pg.select_option("#product", "site_access")
+    pg.select_option("#product", "material")
+    assert pg.locator("#format").input_value() == "print", "Approved print choice must be restored"
+    pg.select_option("#format", "file")
+    # In a mobile viewport, verify product access offer, persistence and printable result.
+    mob = b.new_page(viewport={"width": 390, "height": 844}, device_scale_factor=1)
+    mob.route("**/fonts.g*/**", lambda r: r.abort())
+    mob.on("pageerror", lambda e: errs.append("mobile: " + str(e)))
+    mob.goto((SITE / "index.html").as_uri())
+    mob.evaluate("localStorage.clear()")
+    mob.reload()
+    mob.select_option("#product", "site_access")
+    mob.select_option("#scope", "sale")
+    mob.locator('[data-sale-place="site"]').click()
+    assert "Гигиена беременности" in mob.locator("#steps").inner_text()
+    assert mob.evaluate("document.documentElement.scrollWidth <= window.innerWidth+2"), "Mobile settings overflow the viewport"
+    mob.evaluate("window.__printCount=0;window.print=()=>{window.__printCount++}")
+    mob.locator('#steps [data-save="print"]').click()
+    mob.wait_for_function("window.__printCount > 0")
+    assert "Гигиена беременности" in mob.locator("#print").inner_text(), "Mobile printed report lost the product"
+    mob.reload()
+    assert mob.locator("#product").input_value() == "site_access", "Mobile product selection was not restored"
+    mob.close()
+    # Desktop visual regression: main selectors stay in one row; product/excerpt
+    # remain fully visible, never hidden behind horizontal scrolling.
+    for width in (1024, 1280, 1440):
+        pg.set_viewport_size({"width": width, "height": 900})
+        pg.select_option("#goal", "book")
+        for product in ("material", "site_access"):
+            pg.select_option("#product", product)
+            geometry = pg.evaluate("""() => {
+              const fields = document.querySelector('.hero .fields');
+              const bounds = fields.getBoundingClientRect();
+              const ids = ['#scope','#form','#goal','#product'];
+              const visible = ids.every(id => {
+                const r = document.querySelector(id).getBoundingClientRect();
+                return r.width > 0 && r.left >= bounds.left - 2 && r.right <= bounds.right + 2;
+              });
+              const excerpt = document.querySelector('#book-settings .sample-with-help').getBoundingClientRect();
+              const main = ['#scope','#form','#goal'].map(id => document.querySelector(id).getBoundingClientRect());
+              return {
+                noHorizontalClip: fields.scrollWidth <= fields.clientWidth + 2,
+                visibleControls: visible,
+                excerptVisible: excerpt.right <= bounds.right + 2,
+                primarySingleRow: Math.max(...main.map(r => r.y)) - Math.min(...main.map(r => r.y)) <= 2
+              };
+            }""")
+            assert all(geometry.values()), f"Header controls clipped or reordered at {width}px / {product}: {geometry}"
     pg.goto((SITE / "markirovka.html").as_uri()); pg.wait_for_timeout(200)
     for form in pg.eval_on_selector_all("#form option", "e=>e.map(x=>x.value)"):
         pg.select_option("#form", form)

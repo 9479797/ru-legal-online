@@ -1,6 +1,6 @@
 {
-  "version": "2026-11-29-v20.7-approved",
-  "status": "Сайт v20.7 утверждён пользователем 29.11.2026; первая цель технически принята. Это не юридическое разрешение конкретных рекламных размещений. Остальные цели требуют отдельной проверки.",
+  "version": "2026-11-29-v20.7-site-access-draft",
+  "status": "Черновая добавка к утверждённой v20.7: отдельная модель проверки предложения доступа к содержимому сайта «Гигиена беременности». Сама v20.7 в main не изменена. Новая модель ещё не утверждена.",
   "base_repository": "9479797/ru-legal-online",
   "base_commit": "60bf80361bd757522656631eb45ddb19cc1cee88",
   "old_book_links_preserved": 56,
@@ -39,7 +39,7 @@
     "docs/AUDIT_YOUTUBE_TIKTOK_BOOK_2026-11-24.md": "9f50009de772dfb32b0b3f591011d6592feb4d455bd058ab8972aaf54ff887e4",
     "docs/plan-skhemy.md": "c663b96e6309b7802bc19e5264fb2d4c1240f9bad135209f9294a23ec753a784",
     "frontend-motion.js": "0c335a2b8709541b5bd92fb2a8f69b2da72ab4ad5a2faed8637c1f8a2561ee32",
-    "frontend.css": "f4b0cfbbe875403c33ffb758870353b7f4575d8bf821b4f3463fe3ad32875a61",
+    "frontend.css": "52aabf1be16ca8908779a1ecba833ece7ab241d7fe292b489926874921503ad1",
     "goal1-copy.js": "38bb98a421e998bc1f161add0d8827a418dc25fb3af228624a4a1d593c3465cc",
     "index.html": "44efa567f3bef414f5e54e44f3e425bfa8eee411b6de14f7de189e197f882984",
     "instagram-legal.js": "d716c7a39994c53a0f06d81551973255e88ec0e06560f06f7c260e72af282014",
@@ -162,7 +162,7 @@
   "vk_risk_examples_labeled": "Риск отдельного объявления, не запрет VK",
   "saved_main_base": "62d6ed5e4540f338bcb8dd6e874b6e5c6b6eb470",
   "files_hashes_baseline_only": false,
-  "checksums_need_refresh_before_final": false,
+  "checksums_need_refresh_before_final": true,
   "consultation_goal_review": {
     "date": "2026-11-28",
     "goal": "consult",
@@ -218,5 +218,14 @@
   "merged_pull_requests": [
     42,
     43
-  ]
+  ],
+  "site_access_base_approved_version": "2026-11-29-v20.7-approved",
+  "site_access_model": "Доступ к содержимому сайта, без скачивания и печати; не подписка",
+  "site_access_offer_place": "own-site",
+  "site_access_external_sales": "not_verified",
+  "site_access_payment_and_delivery_backend": false,
+  "site_access_approved": false,
+  "site_access_in_main": false,
+  "site_access_ci_run": "https://github.com/9479797/ru-legal-online/actions/runs/46242209583",
+  "site_access_visual_qa": "2026-11-29: desktop controls unclip with responsive wrap; mobile retains original layout. Review remains draft."
 }
