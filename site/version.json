@@ -1,6 +1,6 @@
 {
-  "version": "2026-11-29-v20.7-approved",
-  "status": "Сайт v20.7 утверждён пользователем 29.11.2026; первая цель технически принята. Это не юридическое разрешение конкретных рекламных размещений. Остальные цели требуют отдельной проверки.",
+  "version": "2026-11-29-v20.7-site-access-draft",
+  "status": "Черновая добавка к утверждённой v20.7: отдельная модель проверки предложения доступа к содержимому сайта «Гигиена беременности». Сама v20.7 в main не изменена. Новая модель ещё не утверждена.",
   "base_repository": "9479797/ru-legal-online",
   "base_commit": "60bf80361bd757522656631eb45ddb19cc1cee88",
   "old_book_links_preserved": 56,
@@ -162,7 +162,7 @@
   "vk_risk_examples_labeled": "Риск отдельного объявления, не запрет VK",
   "saved_main_base": "62d6ed5e4540f338bcb8dd6e874b6e5c6b6eb470",
   "files_hashes_baseline_only": false,
-  "checksums_need_refresh_before_final": false,
+  "checksums_need_refresh_before_final": true,
   "consultation_goal_review": {
     "date": "2026-11-28",
     "goal": "consult",
@@ -218,5 +218,13 @@
   "merged_pull_requests": [
     42,
     43
-  ]
+  ],
+  "site_access_base_approved_version": "2026-11-29-v20.7-approved",
+  "site_access_model": "Доступ к содержимому сайта, без скачивания и печати; не подписка",
+  "site_access_offer_place": "own-site",
+  "site_access_external_sales": "not_verified",
+  "site_access_payment_and_delivery_backend": false,
+  "site_access_approved": false,
+  "site_access_in_main": false,
+  "site_access_ci_run": "https://github.com/9479797/ru-legal-online/actions/runs/46242209583"
 }
