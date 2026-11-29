@@ -218,7 +218,7 @@ async function checkPromotionAudit(page){
   await page.locator('#goal').selectOption('adsell');
   await selectCard(page,0,'tg');
   const paid=page.locator('#steps button[data-pick="1"][data-id="a-direct"]');
-  assert((await paid.innerText()).includes('Есть условия'),'Telegram adsell route remains misleadingly green');
+  assert(await paid.evaluate(el=>el.closest('.opt')?.classList.contains('y')),'Telegram adsell route remains misleadingly green');
   await paid.click();
   await selectCard(page,2,'adcontract');
   assert((await page.locator('#step-4').innerText()).includes('25.03.2026'),'Restricted-source warning omitted from adsell result');
