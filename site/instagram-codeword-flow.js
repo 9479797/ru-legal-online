@@ -19,7 +19,7 @@
   };
   function active(S,mode){
     return !!S && (mode==='all'||mode==='risk') && S.scope==='promotion' && S.goal==='book'
-      && S.format==='file' && S.sample===true
+      && S.product!=='site_access' && S.format==='file' && S.sample===true
       && S.path?.[0]==='instagram' && S.path?.[1]==='word';
   }
   function destination(id){return choices[id] ? id : 'site';}
