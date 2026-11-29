@@ -60,7 +60,7 @@
     "presale-platforms.js": "95489f041212c03d721dd340677edd3eb434ef712ba37dd46938e69ed5c93a1b",
     "presale-ui.js": "1f5448eefb24022aee452fccc7cdf9001a6302878ea32bbd1ef8e2f519ba498d",
     "checks/presale_legal.test.js": "fc9b1d586bf1c6a683cff15d7109d76e8478b55b60524064a69aec142ebbea77",
-    "checks/browser_smoke.cjs": "33fdd857dd37041048b200b16aff6a507d3ff2149e32f989ce012e079f209971"
+    "checks/browser_smoke.cjs": "9d46de5ebb63b66e3c4cba6a272d2eb65b9a5e461028ebabf09f1a7a5713902a"
   },
   "canonical_main_modified": true,
   "backup_location": "reviews/ru-reklama-online/site-audit-2026-11-23/ in pravka/reklama-audit-checkpoint-2026-11",
@@ -251,5 +251,6 @@
   },
   "presale_origin_in_results": true,
   "presale_origin_in_export": true,
-  "site_access_preserved_in_draft": true
+  "site_access_preserved_in_draft": true,
+  "goal2_browser_export_test": "В режиме DesktopBoard итог открывается кнопкой «Посмотреть итог»; регрессионный тест повторяет фактический сценарий."
 }
