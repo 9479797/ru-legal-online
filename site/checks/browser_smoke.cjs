@@ -116,6 +116,7 @@ async function checkPresaleDraft(page){
   assert((await page.locator('#steps').innerText()).includes('собственном') || (await page.locator('#steps').innerText()).includes('курсе'),'Goal2 legal text not rendered');
   await selectCard(page,2,'plsite');
   assert.equal(await page.locator('#step-4').count(),1,'Goal2 destination not rendered');
+  assert((await page.locator('#step-4').innerText()).includes('оплата не подтверждена'),'Offer step must not be presented as completed payment');
   await selectCard(page,0,'bloggers');
   const paid=page.locator('#step-2 button[data-pick="1"][data-id="presale-bl-paid"]').first();
   assert.equal(await paid.count(),1,'Paid blogger route button must exist');
@@ -134,6 +135,23 @@ async function checkPresaleDraft(page){
   await selectCard(page,1,'p-wl-mail');
   await selectCard(page,2,'plsite');
   assert.equal(await page.locator('#step-4').count(),1,'Consented email route should still reach the offer preview');
+  assert((await page.locator('#step-4').innerText()).includes('не подтверждена'),'Email offer must not become completed purchase');
+  await selectCard(page,0,'list');
+  await selectCard(page,1,'p-wl-form');
+  await selectCard(page,2,'gc');
+  assert((await page.locator('#step-4').innerText()).includes('не покупка'),'Waiting-list signup must not count as purchase');
+  await selectCard(page,0,'youtube');
+  await selectCard(page,1,'presale-yt-tg');
+  await selectCard(page,2,'tg');
+  assert((await page.locator('#step-4').innerText()).includes('не оформление заказа'),'Cross-channel link must not count as sale');
+  await selectCard(page,0,'tiktok');
+  await selectCard(page,1,'presale-tt-move');
+  await selectCard(page,2,'vk');
+  assert((await page.locator('#step-4').innerText()).includes('не оформление заказа'),'Republished clip must not become sale');
+  await selectCard(page,0,'rutube');
+  await selectCard(page,1,'presale-rt-expert');
+  await selectCard(page,2,'plsite');
+  assert((await page.locator('#step-4').innerText()).includes('не покупка'),'Information page must not become sale');
   await page.screenshot({path:path.join(output,'presale-goal2-draft.png'),fullPage:false});
 }
 
