@@ -75,6 +75,35 @@ async function checkSaleMode(page){
   await page.locator('#scope').selectOption('promotion');
   assert.equal(await page.locator('#step-4').count(),1,'Switching back to promotion lost the route');
 }
+async function checkNewSalesSection(page){
+  await page.evaluate(()=>localStorage.clear());
+  await page.reload({waitUntil:'domcontentloaded'});
+  const goals=['presale','course','marathon','club','doula','consult','event','adsell','partner'];
+  for(const goal of goals){
+    await page.locator('#goal').selectOption(goal);
+    await page.locator('#scope').selectOption('sale');
+    assert.equal(await page.locator('#scope').inputValue(),'sale','Sales tab not available for '+goal);
+    assert((await page.locator('[data-other-sale-place]').count())>0,'No sales places for '+goal);
+    await page.locator('[data-other-sale-place]').first().click();
+    await page.locator('[data-other-sale-mode="info"]').click();
+    assert.equal(await page.locator('#step-3').count(),1,'Sales result not shown for '+goal);
+    assert((await page.locator('#step-3').innerText()).includes('Граница проверки'),'Scope boundary absent for '+goal);
+    const state=await page.evaluate(()=>JSON.parse(localStorage.getItem('skhema-state-all')));
+    assert(state.saleByGoal[goal].place && state.saleByGoal[goal].mode==='info','Sales choice not saved for '+goal);
+    await page.locator('#scope').selectOption('promotion');
+    assert.equal(await page.locator('#steps button[data-pick="0"]').count()>0,true,'Promotion lost for '+goal);
+    await page.locator('#scope').selectOption('sale');
+    assert.equal(await page.locator('#step-3').count(),1,'Sales selection lost after switching scope for '+goal);
+  }
+  await page.reload({waitUntil:'domcontentloaded'});
+  assert.equal(await page.locator('#scope').inputValue(),'sale','Sale scope persistence lost');
+  assert.equal(await page.locator('#goal').inputValue(),'partner','Sale goal persistence lost');
+  assert.equal(await page.locator('#step-3').count(),1,'Sale state not restored on reload');
+  await page.locator('#goal').selectOption('book');
+  assert.equal(await page.locator('#scope').inputValue(),'sale');
+  assert((await page.locator('#steps').innerText()).includes('Где покупатель увидит ваше предложение?'),'Approved book sales UI lost');
+}
+
 async function checkInfluencerPlatforms(page){
   await page.evaluate(()=>localStorage.clear());
   await page.reload({waitUntil:'domcontentloaded'});
@@ -244,6 +273,7 @@ async function main(){
     await checkMainRoute(page);
     await checkBackAndPersistence(page);
     await checkSaleMode(page);
+    await checkNewSalesSection(page);
     await checkInfluencerPlatforms(page);
     await checkCriticalTerminals(page);
     await checkPresaleDraft(page);

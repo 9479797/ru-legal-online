@@ -236,6 +236,7 @@ dialog::backdrop{background:rgba(20,21,34,.45)}
 <script src="promotion-audit.js"></script>
 <script src="route-matrix.js"></script>
 <script src="book-ui.js"></script>
+<script src="sale-ui.js"></script>
 <script src="card-help.js"></script>
 <script src="goal1-copy.js"></script>
 <script src="frontend-motion.js"></script>
@@ -273,6 +274,7 @@ let S = Object.assign({ form: 'ip', goal: 'book', path: [], scope: 'promotion', 
   currentState || oldState || {});
 if (!currentState && !oldState?.goal) Object.assign(S, store.get('skhema-settings', {}));
 if(typeof S.saleChosen !== 'boolean') S.saleChosen=false;
+if(!S.saleByGoal || typeof S.saleByGoal !== 'object' || Array.isArray(S.saleByGoal)) S.saleByGoal={};
 if (!D.forms.some((f) => f.id === S.form)) S.form = 'ip';
 if (!D.goals.some((g) => g.id === S.goal)) S.goal = 'book';
 if (!Array.isArray(S.path)) S.path = [];
@@ -288,6 +290,7 @@ if (!(D.bookPublishers || []).some(p => p.id === S.publisher)) S.publisher = '';
 if (!S.blogPublisherByGoal || typeof S.blogPublisherByGoal !== 'object' || Array.isArray(S.blogPublisherByGoal)) S.blogPublisherByGoal = {};
 const bookUI = window.BookUI.create({ D, S, esc, curForm, saveBar });
 const presaleUI = window.PresaleUI.create({ D, S, esc, formNote, fineRows });
+const saleUI = window.SaleUI.create({ D, S, esc, step, saveBar });
 
 const place = (k, id) => Object.assign({ id: id || k }, S.goal === 'book' && D.bookPlaces[k] ? D.bookPlaces[k] : D.places[k]);
 const routePlace = (n, k) => {
@@ -443,12 +446,10 @@ function syncRouteLayout() {
 
 function render() {
   const goal = D.goals.find((g) => g.id === S.goal);
-  $('#legal-review-status').textContent = S.goal === 'course' ? 'Учебные маршруты цели № 3 утверждены 29.11.2026. Конкретные рекламные кампании юридически не проверены.' : goal.legal_review_state === 'partial' ? 'Юридическая проверка цели выполнена частично. Это не разрешение на размещение рекламы.' : 'Юридическая проверка цели ещё не завершена. Схема доступна как рабочий черновик.';
-  if (S.goal !== 'book') S.scope = 'promotion';
+  $('#legal-review-status').textContent = S.scope === 'sale' && S.goal !== 'book' ? 'Раздел «Продажа»: рабочая структура для девяти целей. Не означает разрешение конкретной рекламы.' : S.goal === 'course' ? 'Учебные маршруты цели № 3 утверждены 29.11.2026. Конкретные рекламные кампании юридически не проверены.' : goal.legal_review_state === 'partial' ? 'Юридическая проверка цели выполнена частично. Это не разрешение на размещение рекламы.' : 'Юридическая проверка цели ещё не завершена. Схема доступна как рабочий черновик.';
   $('#scope').value = S.scope;
   $('#form').value = S.form;
   $('#goal').value = S.goal;
-  [...$('#scope').options].forEach(o => o.disabled = S.goal !== 'book' && o.value !== 'promotion');
   $('#book-settings').hidden = S.goal !== 'book';
   if(S.product === 'site_access') S.format = 'file';
   $('#product').value = S.product;
@@ -471,11 +472,18 @@ function render() {
     const orderName = S.saleChosen===false ? 'Выберите место предложения' : S.salePlace === 'tgbot' ? 'Telegram-бот' : (D.bookPlaces[S.salePlace]?.name || S.salePlace);
     crumbs = ['<li><button type="button" class="crumb" data-step-nav="0" aria-current="step"><span><small>Продажа · ' + (S.product === 'site_access' ? 'доступ к содержимому сайта' : S.format === 'print' ? 'печатные материалы' : S.salePlace === 'donut' ? 'подписка' : 'цифровой файл') + '</small><b>' + esc(orderName) + '</b></span></button></li>'];
   }
+  if (S.scope === 'sale' && S.goal !== 'book') {
+    const sel=saleUI.selection(S.goal);
+    const chosen=saleUI.options(S.goal).find(x=>x[0]===sel.place);
+    crumbs=['<li><span><small>Продажа · место предложения</small><b>'+esc(chosen?chosen[1]:'Выберите место продажи')+'</b></span></li>'];
+  }
   $('#crumbs').innerHTML = crumbs.join('');
 
   let html = '';
   if (S.goal === 'book' && S.scope !== 'promotion') {
     html = bookUI.renderStage();
+  } else if (S.scope === 'sale') {
+    html = saleUI.renderStage(S.goal);
   } else if (!goal.ready) {
     html = step(1, 'Где вы начинаете', '', '<div class="note"><p style="margin:0 0 12px">Схема для цели «' + esc(goal.name) + '» пока наполняется. Готовые ветки: ' + D.goals.filter((g) => g.ready).map((g) => '«' + esc(g.name) + '»').join(', ') + '.</p><button type="button" class="cta" data-goal="book">Открыть ветку «Продать текстовые материалы»</button></div>');
   } else {
@@ -521,6 +529,7 @@ function saveBar() {
 
 function summaryParts() {
   if (S.goal === 'book' && S.scope !== 'promotion') return bookUI.summary();
+  if (S.scope === 'sale') return saleUI.summary(S.goal,curForm().name);
   const goal = D.goals.find((g) => g.id === S.goal);
   const [a, b, d] = chain();
   if (S.goal === 'presale' && b && d) return presaleUI.summary(b, d, curForm().name, a);
@@ -640,6 +649,10 @@ function changeScope(next) {
       S.saleChoiceRoute=context;
     }
   }
+  if(next==='sale' && S.goal!=='book' && !saleUI.selection(S.goal).place) {
+    const candidate=S.path?.[2];
+    if(saleUI.options(S.goal).some(x=>x[0]===candidate))saleUI.set(S.goal,'place',candidate);
+  }
   S.scope=next;render();
 }
 
@@ -689,6 +702,10 @@ document.addEventListener('click', (e) => {
   }
   const bs = e.target.closest('[data-book-scope]');
   if (bs) { if(dlg.open) dlg.close(); changeScope(bs.dataset.bookScope); return; }
+  const otherPlace=e.target.closest('[data-other-sale-place]');
+  if(otherPlace && S.scope==='sale' && S.goal!=='book'){if(saleUI.set(S.goal,'place',otherPlace.dataset.otherSalePlace))render();return;}
+  const otherMode=e.target.closest('[data-other-sale-mode]');
+  if(otherMode && S.scope==='sale' && S.goal!=='book'){if(saleUI.set(S.goal,'mode',otherMode.dataset.otherSaleMode))render();return;}
   const sp = e.target.closest('[data-sale-place]');
   if (sp) { if(dlg.open) dlg.close(); S.salePlace = sp.dataset.salePlace; S.saleChosen=true; S.saleChoiceRoute=(S.path||[]).join('/'); render(); return; }
   const tl = e.target.closest('[data-tool]');

@@ -41,7 +41,7 @@
     "frontend-motion.js": "0c335a2b8709541b5bd92fb2a8f69b2da72ab4ad5a2faed8637c1f8a2561ee32",
     "frontend.css": "52aabf1be16ca8908779a1ecba833ece7ab241d7fe292b489926874921503ad1",
     "goal1-copy.js": "38bb98a421e998bc1f161add0d8827a418dc25fb3af228624a4a1d593c3465cc",
-    "index.html": "1a5d7c580d537ece740ad9931a0468f74d4fb4749c4578f9e54b3d1b2fb4503a",
+    "index.html": "32fe8a3479e666aa606399938b082df15471ae3c99e1fc48fa9cb68b944d319c",
     "instagram-legal.js": "d716c7a39994c53a0f06d81551973255e88ec0e06560f06f7c260e72af282014",
     "LEGAL_REVIEW_2026-11-24.md": "e81dd87e65e24cb0aab677593ac2e2b739a6382c4921900c64505903cba9b9fa",
     "markirovka.html": "9c00877e973f1ac02ad4e005a35ae40a8ca7fcc445482701bcf2a62db00256fa",
@@ -60,9 +60,11 @@
     "presale-platforms.js": "95489f041212c03d721dd340677edd3eb434ef712ba37dd46938e69ed5c93a1b",
     "presale-ui.js": "1f5448eefb24022aee452fccc7cdf9001a6302878ea32bbd1ef8e2f519ba498d",
     "checks/presale_legal.test.js": "8c017e53ec156bed57eb0640e24a2755268a773cde08cb1dbe4bf11a2ee094ae",
-    "checks/browser_smoke.cjs": "92337b66c5a2bd2e1edfae5de1f8ec5e05e01f4b641a7b29f023eb7f11c2ba85",
+    "checks/browser_smoke.cjs": "cbb666038d3fc531c5684e229821ac35da3c7639c7487306511b750c5699b357",
     "promotion-audit.js": "71757e60b9f59f177c2691b2fab565b827f2581a3e6c3dfb2774a76dc1ba1342",
-    "checks/promotion_audit.test.cjs": "db32e4c48ae367d9e8dac7ef1e461cc4164098448a82348bec5d18cd5e0d5bf5"
+    "checks/promotion_audit.test.cjs": "db32e4c48ae367d9e8dac7ef1e461cc4164098448a82348bec5d18cd5e0d5bf5",
+    "sale-ui.js": "3a36f59abced3406b9835f5030d65d9bff105a5f8a20f981f687376bb8896215",
+    "checks/sale_section.test.cjs": "2f1514e63a7f066d1b95facbbdfb0e83b50c2c609b8d08f5c6e57ee3c637d589"
   },
   "canonical_main_modified": true,
   "backup_location": "reviews/ru-reklama-online/site-audit-2026-11-23/ in pravka/reklama-audit-checkpoint-2026-11",
@@ -191,7 +193,7 @@
   "last_checked": "2026-11-29",
   "site_backup_drive_folder": "https://drive.google.com/drive/folders/10BkTBIjl9sIcI2GvyHU4arxgByXkQ8gp",
   "working_preview_file": "reklama-site-v20.7-2026-11-28-preview.html",
-  "working_archive": "reklama_site_v20.8_goal3_promotion_APPROVED_2026-11-29.zip",
+  "working_archive": "reklama-site-sale-nine-goals-DRAFT-2026-11-29.zip",
   "sync_state": "Основа v20.8 утверждена и находится в main. Черновые правовые поправки цели №3 и сквозных P0 находятся только в рабочей ветке work/promotion-goal3-legal-fixes-2026-11-29; не объединены и не опубликованы.",
   "youtube_methods": 14,
   "tiktok_methods": 15,
@@ -273,5 +275,11 @@
     "adsell_restricted_sixteen": "Telegram/YouTube не отображаются безусловно зелёным"
   },
   "goal3_approval_date": "2026-11-29",
-  "goal3_approval_scope": "Учебные маршруты и исправления PR № 51; правовой статус конкретной рекламной публикации, аудитории, договора, лицензии, ОРД/ЕРИР проверяется отдельно"
+  "goal3_approval_scope": "Учебные маршруты и исправления PR № 51; правовой статус конкретной рекламной публикации, аудитории, договора, лицензии, ОРД/ЕРИР проверяется отдельно",
+  "sale_working_branch": "work/sale-nine-goals-foundation-2026-11-29",
+  "sale_review_status": "DRAFT — раздел «Продажа» включён для девяти целей на базе существующих мест предложения; не утверждён, тексты рекламной квалификации требуют приёмки",
+  "sale_goal_count": 9,
+  "sale_approved": false,
+  "sale_review_date": "2026-11-29",
+  "sale_scope": "Место предложения, квалификация материалов и рекламные роли. Не договоры, платежи и исполнение."
 }
