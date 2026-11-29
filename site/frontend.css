@@ -191,3 +191,9 @@ footer{max-width:1680px;padding:0 24px}.version-note{padding:10px 16px;margin-bo
 .route-board .lnk{display:inline-flex;align-items:center;justify-content:center;gap:0;line-height:1;flex-shrink:0;text-align:center}
 .route-board .lnk[data-more]::after{display:block;line-height:1}
 .route-board .lnk[data-fines] svg{display:block;flex:none;margin:0}
+
+/* PR #45 visual QA: preserve one row for primary selectors and prevent
+   the product/excerpt controls from being clipped at desktop widths. */
+@media (min-width:900px) {
+  .hero .fields { flex-wrap:wrap; overflow-x:visible; }
+}
