@@ -9,6 +9,8 @@ const D=ctx.window.SCHEMA;
 const bookBefore=JSON.stringify(D.start.book);
 const bookGoalBefore=D.goals.find(x=>x.id==='book').legal_review_state;
 vm.runInNewContext(fs.readFileSync(base+'presale-legal.js','utf8'),ctx,{filename:'presale-legal.js'});
+vm.runInNewContext(fs.readFileSync(base+'presale-platforms.js','utf8'),ctx,{filename:'presale-platforms.js'});
+vm.runInNewContext(fs.readFileSync(base+'presale-ui.js','utf8'),ctx,{filename:'presale-ui.js'});
 const rows=D.start.presale.flatMap(p=>p.children||[]);
 const get=(group,id)=>D.start.presale.find(x=>x.id===group)?.children?.find(x=>x.id===id);
 assert.equal(D.start.presale.length,10);
@@ -35,4 +37,40 @@ const order=index.indexOf('src="presale-legal.js"');
 assert(order>index.indexOf('src="p0-legal-review.js"'));
 assert(order<index.indexOf('src="route-matrix.js"'));
 assert(index.includes('Рабочая v20.8'),'Draft must not impersonate approved v20.7');
-console.log('Presale legal draft: 10 platforms, 37 methods, 47 destinations, 8 terminals unchanged; goal1 unmodified, 14 targeted legal assertions pass.');
+assert.equal(get('rutube','presale-dzen-promo').risk,'y','Paid Dzen promotion needs format verification');
+assert(get('youtube','presale-yt-desc').details.includes('Shorts'),'Shorts unclickable link caveat not present');
+assert(get('youtube','presale-yt-blogger').details.includes('самой платформы'),'YouTube native paid-promotion disclosure missing');
+assert(get('tiktok','presale-tt-video').details.includes('по содержанию') || get('tiktok','presale-tt-video').details.includes('Если конкретный материал'),'TikTok video must be classified case by case');
+assert(!D.start.presale.find(x=>x.id==='tiktok').short.includes('не видят'),'Outdated blanket TikTok availability claim remains');
+assert(get('bloggers','presale-bl-barter').details.includes('не гарантирован'),'Unrequested gift must not promise post');
+assert(get('bloggers','presale-bl-partner').details.includes('нельзя автоматически'),'Invalid automatic tax agent conclusion remains');
+assert(get('direct','presale-dir-search').details.includes('не означает'),'Ad click not automatically purchase');
+const UI=ctx.window.PresaleUI;
+assert(UI && typeof UI.create==='function','PresaleUI not loaded');
+const ui=UI.create({D,S:{goal:'presale'},esc:x=>x,formNote:()=>'',fineRows:()=>''});
+const count={transfer:0,signup:0,information:0,offer:0};
+for(const m of rows.filter(x=>x.dest)){
+ const kind=ui.kind(m);
+ assert(Object.prototype.hasOwnProperty.call(count,kind),'Unknown kind '+kind+' for '+m.id);
+ count[kind]++;
+ for(const id of m.dest){
+  const p=ui.destination(m,id);
+  assert.equal(p.id,id,'Destination ID changed');
+  assert(!p.details.includes('Чек «полный расчёт»'),'Contract claims must not enter presale outcome');
+  assert(!p.short.includes('Деньги получены'),'Route must not imply payment');
+  const output=ui.out(m,p);
+  assert(output.includes('не ') || output.includes('не подтверждена'),'No nonpurchase/offer warning for '+m.id+'/'+id);
+ }
+}
+assert.equal(Object.values(count).reduce((s,n)=>s+n,0),29,'Unexpected nonterminal method count');
+assert(count.transfer>0 && count.signup>0 && count.information>0 && count.offer>0);
+assert.equal(ui.kind(get('tg','presale-tg-move')),'transfer');
+assert.equal(ui.kind(get('list','p-wl-form')),'signup');
+assert.equal(ui.kind(get('youtube','presale-yt-expert')),'information');
+assert.equal(ui.kind(get('direct','presale-dir-search')),'offer');
+assert(index.includes('presaleUI.out(link, p)'),'Route outcomes not connected to UI');
+assert(index.includes('presaleUI.summary(b, d'),'Exported summaries not connected to UI');
+assert(index.indexOf('presale-platforms.js')>index.indexOf('presale-legal.js'));
+assert(index.indexOf('presale-ui.js')>index.indexOf('presale-platforms.js'));
+
+console.log('Presale legal draft: 10 platforms, 37 methods, 47 destinations, 8 terminals unchanged; conditional platform content and four route outcomes verified; goal1 unmodified.');
