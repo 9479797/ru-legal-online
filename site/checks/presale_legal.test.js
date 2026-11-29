@@ -36,7 +36,7 @@ const index=fs.readFileSync(base+'index.html','utf8');
 const order=index.indexOf('src="presale-legal.js"');
 assert(order>index.indexOf('src="p0-legal-review.js"'));
 assert(order<index.indexOf('src="route-matrix.js"'));
-assert(index.includes('Рабочая v20.8'),'Draft must not impersonate approved v20.7');
+assert(index.includes('Версия v20.8 · схема цели № 2 утверждена') && index.includes('проверка кампаний отдельно'),'Release label must distinguish accepted educational routes from actual campaign clearance');
 assert.equal(get('rutube','presale-dzen-promo').risk,'y','Paid Dzen promotion needs format verification');
 assert(get('youtube','presale-yt-desc').details.includes('Shorts'),'Shorts unclickable link caveat not present');
 assert(get('youtube','presale-yt-blogger').details.includes('самой платформы'),'YouTube native paid-promotion disclosure missing');
