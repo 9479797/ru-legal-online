@@ -1,6 +1,6 @@
 {
-  "version": "2026-11-29-v20.7-site-access-draft",
-  "status": "Черновая добавка к утверждённой v20.7: отдельная модель проверки предложения доступа к содержимому сайта «Гигиена беременности». Сама v20.7 в main не изменена. Новая модель ещё не утверждена.",
+  "version": "2026-11-29-v20.7-site-access-approved",
+  "status": "Утверждённая редакция сайта v20.7 с отдельной моделью предложения доступа к содержимому сайта «Гигиена беременности». Одобрена пользователем 29.11.2026, включена в GitHub main через PR № 45. Это не подтверждение законности конкретных объявлений и не реализация платёжной системы или выдачи платного доступа.",
   "base_repository": "9479797/ru-legal-online",
   "base_commit": "60bf80361bd757522656631eb45ddb19cc1cee88",
   "old_book_links_preserved": 56,
@@ -57,7 +57,7 @@
     "youtube-funnels.js": "7b08f5fa66254135dcf5dab9bc833ec255ddf8307211117009e1ad82789ec9da",
     "checks/legal_corrections_2026-11-29.test.js": "e8a8b5670f2b8ec30ed773d3747d28f810b56e0eea0a0ac2e86c41bcb0151e38"
   },
-  "canonical_main_modified": false,
+  "canonical_main_modified": true,
   "backup_location": "reviews/ru-reklama-online/site-audit-2026-11-23/ in pravka/reklama-audit-checkpoint-2026-11",
   "observed_main_at_save": "ba831ada323a7fa7f712d24db6f5115df1aad4e3",
   "approved_route_refinements": [
@@ -162,7 +162,7 @@
   "vk_risk_examples_labeled": "Риск отдельного объявления, не запрет VK",
   "saved_main_base": "62d6ed5e4540f338bcb8dd6e874b6e5c6b6eb470",
   "files_hashes_baseline_only": false,
-  "checksums_need_refresh_before_final": true,
+  "checksums_need_refresh_before_final": false,
   "consultation_goal_review": {
     "date": "2026-11-28",
     "goal": "consult",
@@ -185,7 +185,7 @@
   "site_backup_drive_folder": "https://drive.google.com/drive/folders/10BkTBIjl9sIcI2GvyHU4arxgByXkQ8gp",
   "working_preview_file": "reklama-site-v20.7-2026-11-28-preview.html",
   "working_archive": "reklama-site-v20.7-2026-11-28-full.zip",
-  "sync_state": "Утверждённая редакция: исходники GitHub main после PR № 42 и № 43; финальный ZIP помещается в Google Drive ru-reklama-online вручную. Автоматического двустороннего обмена нет.",
+  "sync_state": "Исходники утверждённой модели включены в GitHub main через PR № 45. Автоматическая синхронизация с Google Drive не подтверждена; статус нового архивного файла проверяется отдельно.",
   "youtube_methods": 14,
   "tiktok_methods": 15,
   "checksum_scheme": "SHA-256 UTF-8 source files in working branch (excluding version.json and sync-manifest.json to avoid self-reference)",
@@ -214,18 +214,20 @@
   },
   "site_approved": true,
   "site_approval_date": "2026-11-29",
-  "site_approval_scope": "Редакция сайта v20.7, её интерфейс и сценарии первой цели. Статус реальных кампаний не проверен; legal_review_states не изменяются.",
+  "site_approval_scope": "Утверждённая v20.7 и отдельно утверждённое 29.11.2026 расширение предложения доступа к содержимому сайта «Гигиена беременности» (PR № 45). Это не юридическая приёмка конкретных объявлений, не рабочая оплата и не фактическая выдача доступа.",
   "merged_pull_requests": [
     42,
-    43
+    43,
+    45
   ],
   "site_access_base_approved_version": "2026-11-29-v20.7-approved",
   "site_access_model": "Доступ к содержимому сайта, без скачивания и печати; не подписка",
   "site_access_offer_place": "own-site",
   "site_access_external_sales": "not_verified",
   "site_access_payment_and_delivery_backend": false,
-  "site_access_approved": false,
-  "site_access_in_main": false,
-  "site_access_ci_run": "https://github.com/9479797/ru-legal-online/actions/runs/46242209583",
-  "site_access_visual_qa": "2026-11-29: desktop controls unclip with responsive wrap; mobile retains original layout. Review remains draft."
+  "site_access_approved": true,
+  "site_access_in_main": true,
+  "site_access_ci_run": "https://github.com/9479797/ru-legal-online/actions/runs/46243074005",
+  "site_access_visual_qa": "Принята пользователем 29.11.2026; проверены изображения desktop/mobile. Исправлено обрезание панели при 1024–1440 px. Автоматические проверки GitHub Actions #46243074005 и #46243074019 успешны.",
+  "site_access_merge_commit": "4ea7f753a099c2a59f216eece1210709e90b6018"
 }
