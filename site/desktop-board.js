@@ -72,7 +72,13 @@
        [...stage.children].filter(x=>!x.classList.contains('sh')).forEach(x=>original.append(x));
        const titleText=title?.getAttribute('aria-label')||'Разбор выбранного действия';
        stage.insertAdjacentHTML('beforeend','<div class="board-terminal-label"><b></b><p>Для этого действия нет обычного продолжения к покупке. Откройте объяснение и возможную альтернативу.</p><button type="button" class="cta" data-open-terminal>Открыть разбор</button></div>');
-       stage.querySelector('.board-terminal-label b').textContent=titleText;stage.append(original);
+       stage.querySelector('.board-terminal-label b').textContent=titleText;
+       const restriction=original.querySelector('[data-route-blocked="true"]');
+       if(restriction){
+         stage.querySelector('.board-terminal-label p').textContent=restriction.textContent.trim();
+         stage.querySelector('.board-terminal-label button').textContent='Подробнее об ограничении';
+       }
+       stage.append(original);
      }
      board.append(stage);
    });

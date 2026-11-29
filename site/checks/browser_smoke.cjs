@@ -189,6 +189,46 @@ async function checkPresaleDraft(page){
   await page.screenshot({path:path.join(output,'presale-goal2-draft.png'),fullPage:false});
 }
 
+
+async function checkPromotionAudit(page){
+  await page.evaluate(()=>localStorage.clear());
+  await page.reload({waitUntil:'domcontentloaded'});
+  await page.locator('#goal').selectOption('course');
+  await selectCard(page,0,'bloggers');
+  assert.equal(await page.locator('#actual-blog-publisher').count(),1,'Actual blogger publication platform not selectable');
+  await selectCard(page,1,'c-bl-paid');
+  assert.equal(await page.locator('#step-4').count(),0,'Unverified blogger platform wrongly produces finished result');
+  await page.locator('#actual-blog-publisher').selectOption('instagram');
+  assert.equal(await page.locator('#step-4').count(),0,'Instagram paid blogger route incorrectly allowed');
+  assert((await page.locator('#step-3').innerText()).includes('Instagram запрещено'),'Instagram restriction absent');
+  await page.locator('#actual-blog-publisher').selectOption('youtube');
+  await selectCard(page,2,'csite');
+  assert((await page.locator('#step-4').innerText()).includes('25.03.2026'),'YouTube warning absent from final outcome');
+  assert((await page.locator('#step-4').innerText()).includes('Условные действия — не разрешение на рекламу'),'Restricted YouTube route still presents an unconditional green permission');
+  await page.locator('#steps [data-open-result]').first().click();
+  assert((await page.locator('dialog[open]').innerText()).includes('Фактическая площадка блогера: YouTube'),'Visible outcome lost source platform');
+  await page.evaluate(()=>{window.print=()=>{};});
+  await page.locator('dialog[open] [data-save="print"]').click();
+  assert((await page.locator('#print').innerText()).includes('Фактическая площадка блогера: YouTube'),'Export lost actual blogger publication platform');
+  await page.locator('dialog[open] .x').click();
+  await page.locator('#actual-blog-publisher').selectOption('vk');
+  await selectCard(page,2,'csite');
+  assert((await page.locator('#step-4').innerText()).includes('Фактическая площадка блогера: VK'),'VK selection not applied');
+  await page.reload({waitUntil:'domcontentloaded'});
+  assert.equal(await page.locator('#actual-blog-publisher').inputValue(),'vk','Blogger publication selection not persisted');
+  await page.locator('#goal').selectOption('adsell');
+  await selectCard(page,0,'tg');
+  const paid=page.locator('#steps button[data-pick="1"][data-id="a-direct"]');
+  assert(await paid.evaluate(el=>el.closest('.opt')?.classList.contains('y')),'Telegram adsell route remains misleadingly green');
+  await paid.click();
+  await selectCard(page,2,'adcontract');
+  assert((await page.locator('#step-4').innerText()).includes('25.03.2026'),'Restricted-source warning omitted from adsell result');
+  await page.locator('#goal').selectOption('book');
+  assert.equal(await page.locator('#product option[value="site_access"]').count(),1,'Approved site-access model lost');
+  await page.locator('#goal').selectOption('presale');
+  assert.equal(await page.locator('#steps [data-pick="0"]').count()>0,true,'Approved presale goal lost');
+}
+
 async function main(){
   const server=serverForSite();
   await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve);});
@@ -207,6 +247,7 @@ async function main(){
     await checkInfluencerPlatforms(page);
     await checkCriticalTerminals(page);
     await checkPresaleDraft(page);
+    await checkPromotionAudit(page);
     await page.evaluate(()=>localStorage.clear());
     for (const width of [320,390,430]) {
       await page.setViewportSize({width,height:844});
