@@ -406,6 +406,7 @@ function finalPanel(link, p, from) {
     return warning + actions + bookUI.outcome(link, p) + liability;
   }
   const audienceOnly = S.goal === 'book' && link && (link.transfer || link.republish);
+  const restrictedOrigin = !!routeNotice && routeNotice.risk === 'r';
   const who = D.formWho[S.form];
   const h1 = link ? '<h4>01–02 · ' + esc(from) + ': ' + esc(link.name) + '</h4>' : '';
   const h3 = link ? '<h4>03 · ' + esc(p.name) + '</h4>' : '';
@@ -416,7 +417,7 @@ function finalPanel(link, p, from) {
     ? 'Здесь собраны правила для всего пути, который вы выбрали выше: сначала для площадки «' + from + '» и способа «' + link.name + '», затем для места «' + p.name + '». В карточке «Ответственность» — что грозит, если нарушить правила из карточки «Нельзя».'
     : 'Правила для продаж на площадке «' + p.name + '» и что грозит, если нарушить правила из карточки «Нельзя».';
   return warning + '<p class="intro">' + esc(intro) + '</p><div class="row" style="align-items:stretch">' +
-    '<div class="big" style="background:var(--g)"><h3>Можно</h3>' + can + '</div>' +
+    '<div class="big" style="background:var(--g)"><h3>' + (restrictedOrigin ? 'Условные действия — не разрешение на рекламу' : 'Можно') + '</h3>' + can + '</div>' +
     '<div class="big" style="background:var(--r)"><h3>Нельзя</h3>' + cannot + '</div>' +
     '<div class="big" style="background:var(--brand)"><h3>Ответственность ' + esc(who) + '</h3><p class="sub">Штрафы по КоАП для статуса «' + esc(curForm().name) + '». Сменить статус можно в поле «Как вы оформлены».</p>' + ('<p class="sub">Рекламные составы ниже применяются только при установленном рекламном характере конкретного материала и соответствующем нарушении.' + (audienceOnly ? ' Публикация копии или перенос аудитории сами по себе не означают нарушения.' : '') + '</p>') + formNote() + (fines.length ? fineRows(fines) : '<p class="sub">Для этого информационного сценария суммы автоматически не назначаются. Обязанности и последствия зависят от фактических действий.</p>') + '</div></div>' +
     (audienceOnly ? '' : checkList(p)) + (S.goal === 'book' ? bookUI.outcome(link, p) + (platform?.id === 'instagram' ? '<p class="intro">Если исходное сообщение признано рекламой, его нельзя размещать в Instagram: маркировка запрет не отменяет.</p>' : '<p><a class="winbtn" href="markirovka.html#publish-example">Пример рекламного поста и маркировки</a></p>') : '');
@@ -529,6 +530,7 @@ function summaryParts() {
   if (curForm().note) out.blocks.push(['Ваш статус', [curForm().note]]);
   const sourceNotice = !['book','presale'].includes(S.goal) ? window.PromotionAudit?.sourceNotice(S.goal, a, b, S) : null;
   if (sourceNotice) out.blocks.push(['Фактическая площадка и правовые ограничения', [sourceNotice.title, sourceNotice.message]]);
+  if (sourceNotice?.risk === 'r') out.blocks.push(['Не является юридическим разрешением', ['Итог учебного маршрута не подтверждает право размещать рекламу на ограниченном ресурсе. Проверяйте статус площадки и обстоятельства конкретной публикации до запуска.']]);
   const publicationIssue = S.goal === 'book' ? bookUI.publicationIssue(a, b) : null;
   if (S.goal === 'book' && (b?.uncommitted || publicationIssue || (b?.dest && !d))) {
     out.blocks.push(['Действия выбранного маршрута', b.here?.can || []], ['Ограничения', b.here?.cannot || []]);
