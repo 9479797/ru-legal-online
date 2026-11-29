@@ -106,6 +106,82 @@ async function checkCriticalTerminals(page){
     assert(result.includes('Почему')||result.includes('Требуется')||result.includes('проверить'),'P0 warning not displayed: '+platform+'/'+method);
   }
 }
+async function checkPresaleDraft(page){
+  await page.evaluate(()=>localStorage.clear());
+  await page.reload({waitUntil:'domcontentloaded'});
+  await page.locator('#goal').selectOption('presale');
+  assert.equal(await page.locator('#goal').inputValue(),'presale');
+  await selectCard(page,0,'vk');
+  await selectCard(page,1,'p-vk-early');
+  assert((await page.locator('#steps').innerText()).includes('собственном') || (await page.locator('#steps').innerText()).includes('курсе'),'Goal2 legal text not rendered');
+  await selectCard(page,2,'plsite');
+  assert.equal(await page.locator('#step-4').count(),1,'Goal2 destination not rendered');
+  assert((await page.locator('#step-4').innerText()).includes('оплата не подтверждена'),'Offer step must not be presented as completed payment');
+  await selectCard(page,0,'bloggers');
+  const paid=page.locator('#step-2 button[data-pick="1"][data-id="presale-bl-paid"]').first();
+  assert.equal(await paid.count(),1,'Paid blogger route button must exist');
+  assert(await paid.evaluate(el=>el.closest('.opt')?.classList.contains('y')),'Unverified paid blogger route must be yellow');
+  await selectCard(page,1,'presale-bl-paid');
+  await page.locator('#step-2 button[data-more="1"][data-id="presale-bl-paid"]').first().click();
+  assert((await page.locator('#dlg').innerText()).includes('URL'),'Actual publication platform warning absent');
+  await page.locator('#dlg .x').click();
+  await selectCard(page,0,'instagram');
+  assert.equal(await page.locator('#step-2 button[data-pick="1"][data-id="p-ig-info"]').count(),1,'Instagram conditional own-product info lost');
+  await selectCard(page,1,'p-ig-ad');
+  assert.equal(await page.locator('#step-4').count(),0,'Instagram advertising terminal must not produce an offer');
+  await selectCard(page,0,'list');
+  await selectCard(page,1,'p-wl-old');
+  assert.equal(await page.locator('#step-4').count(),0,'Old-base without opt-in should warn instead of offering purchase');
+  await selectCard(page,1,'p-wl-mail');
+  await selectCard(page,2,'plsite');
+  assert.equal(await page.locator('#step-4').count(),1,'Consented email route should still reach the offer preview');
+  assert((await page.locator('#step-4').innerText()).includes('не подтверждена'),'Email offer must not become completed purchase');
+  await selectCard(page,0,'list');
+  await selectCard(page,1,'p-wl-form');
+  await selectCard(page,2,'gc');
+  assert((await page.locator('#step-4').innerText()).includes('не покупка'),'Waiting-list signup must not count as purchase');
+  await selectCard(page,0,'youtube');
+  await selectCard(page,1,'presale-yt-tg');
+  await selectCard(page,2,'tg');
+  assert((await page.locator('#step-4').innerText()).includes('не оформление заказа'),'Cross-channel link must not count as sale');
+  await selectCard(page,0,'tiktok');
+  await selectCard(page,1,'presale-tt-move');
+  await selectCard(page,2,'vk');
+  assert((await page.locator('#step-4').innerText()).includes('не оформление заказа'),'Republished clip must not become sale');
+  await selectCard(page,0,'rutube');
+  await selectCard(page,1,'presale-rt-expert');
+  await selectCard(page,2,'plsite');
+  assert((await page.locator('#step-4').innerText()).includes('не покупка'),'Information page must not become sale');
+  assert((await page.locator('#step-4').innerText()).includes('Исходная площадка: Rutube'), 'Origin missing from complete result');
+  await selectCard(page,0,'webinar');
+  await selectCard(page,1,'p-web-program');
+  await selectCard(page,2,'plsite');
+  assert((await page.locator('#step-4').innerText()).includes('Предложение предпродажи'),'Partial course for sale was misclassified as information');
+  await selectCard(page,0,'youtube');
+  await selectCard(page,1,'presale-yt-tg');
+  await selectCard(page,2,'tg');
+  assert((await page.locator('#step-4').innerText()).includes('Исходная площадка: YouTube'), 'YouTube restrictions missing from result');
+  await page.evaluate(()=>{window.__printCount=0;window.print=()=>{window.__printCount++;};});
+  await page.locator('#steps [data-save="print"]').last().click();
+  assert((await page.locator('#print').innerText()).includes('YouTube'), 'Exported summary omitted source platform');
+  assert(!(await page.locator('#print').innerText()).includes('undefined'), 'Exported legal disclaimer is undefined');
+  await page.locator('#goal').selectOption('book');
+  await page.locator('#product').selectOption('site_access');
+  assert(await page.locator('#format-setting').isHidden(), 'Site access must hide material format selector');
+  await page.locator('#scope').selectOption('sale');
+  assert((await page.locator('#steps').innerText()).includes('Гигиена беременности'), 'Approved site access offer lost');
+  await page.reload({waitUntil:'domcontentloaded'});
+  assert.equal(await page.locator('#product').inputValue(),'site_access', 'Approved site-access setting must persist');
+  await page.locator('#product').selectOption('material');
+  await page.locator('#format').selectOption('print');
+  await page.locator('#product').selectOption('site_access');
+  await page.locator('#product').selectOption('material');
+  assert.equal(await page.locator('#format').inputValue(),'print','Approved material format not preserved');
+  await page.locator('#scope').selectOption('promotion');
+  await page.locator('#goal').selectOption('presale');
+  await page.screenshot({path:path.join(output,'presale-goal2-draft.png'),fullPage:false});
+}
+
 async function main(){
   const server=serverForSite();
   await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve);});
@@ -123,6 +199,7 @@ async function main(){
     await checkSaleMode(page);
     await checkInfluencerPlatforms(page);
     await checkCriticalTerminals(page);
+    await checkPresaleDraft(page);
     await page.evaluate(()=>localStorage.clear());
     for (const width of [320,390,430]) {
       await page.setViewportSize({width,height:844});
@@ -144,7 +221,7 @@ async function main(){
       if(width===390) await page.screenshot({path:path.join(output,'mobile-home.png'),fullPage:false});
     }
     assert.deepEqual(errors,[],'Uncaught browser JavaScript errors');
-    console.log(JSON.stringify({status:'PASS',browser:'Chromium',checked:'desktop/main route/back without autoscroll/persistence/sale/mismatched product/influencer platform/8 P0/mobile',screenshots:3}));
+    console.log(JSON.stringify({status:'PASS',browser:'Chromium',checked:'desktop/main route/back without autoscroll/persistence/sale/mismatched product/influencer platform/8 P0/presale port/access/mobile',screenshots:4}));
   } catch(e){
     if(page){try{await page.screenshot({path:path.join(output,'failure.png'),fullPage:true});}catch(_e){}}
     console.error('Browser smoke FAILED:',e.stack||e);process.exitCode=1;
