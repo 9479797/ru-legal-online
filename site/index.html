@@ -203,7 +203,7 @@ dialog::backdrop{background:rgba(20,21,34,.45)}
 <template id="navigation-help"><p>Схема помогает проверить, как вы рассказываете о своём продукте, куда ведёте читателя и какие рекламные требования нужно учесть. Она подходит для материалов, курсов, консультаций и других онлайн-проектов.</p><p>Выберите статус, цель и нужный раздел: «Продвижение» или «Продажу». Для текстовых материалов укажите формат и, при необходимости, бесплатный фрагмент.</p><ol><li><b>Площадка.</b> Выберите, где человек впервые видит материал.</li><li><b>Как вы рассказываете о материале.</b> Выберите конкретный способ: например, ответ на входящий вопрос или публикацию со ссылкой.</li><li><b>Чем заканчивается связка.</b> Выберите место, куда приходит читатель. Кнопка «Посмотреть итог» открывает разбор собранного маршрута.</li></ol><p>На ПК три этапа расположены рядом. Чтобы собрать другой маршрут, выберите площадку в первой колонке: следующие шаги обновятся, а настройки сохранятся.</p><p></p><p>Цветная полоса показывает оценку риска, а фиолетовая рамка с галочкой — выбранную карточку. Кнопка «?» у карточки открывает пояснение с примерами, «Ответственность» — отдельный разбор ответственности.</p><p>Условия конкретной публикации нужно проверить даже для обычных вариантов. Примеры о здоровье требуют отдельной проверки объекта рекламы: книга, услуга, лекарство или БАД. Оформление и выполнение заказа относятся к сопровождению онлайн-бизнеса.</p></template>
 
 <footer>
-<details class="version-note"><summary>Версия сайта v20.7 · утверждена 29.11.2026 · юридические правки 29.11.2026 · проверка кампаний отдельно</summary><p>Сохранён интерфейс сайта v20; обычные и рискованные действия доступны в единой схеме с выбранными этапами. Проверено распределение вариантов по десяти целям; собственные сведения в Instagram отделены от запрещённой рекламы. Дополнительно пересмотрена цель консультаций; для текстовых материалов проверены маршруты TikTok без служебной нумерации. Для YouTube отдельно разобраны собственные публикации, бесплатные фрагменты, независимые обзоры, подарки, платные интеграции, партнёрские ссылки, спонсорство и Shorts. Для Telegram уточнены собственные посты, отзывы блогеров, бартер, партнёрские ссылки и технические ограничения Telegram Ads. Выбранный маршрут сохраняется, автоматическая прокрутка после выбора выключена. Полный правовой аудит остальных целей продолжается. Цвет карточки не является юридическим заключением.</p><p><a href="TASKS.md">Задачи и нерешённые вопросы</a> · <a href="LEGAL_REVIEW_2026-11-24.md">Результаты дополнительной сверки</a></p></details>
+<details class="version-note"><summary>Рабочая v20.8 · цель № 2 на проверке · утверждённая v20.7 с доступом к сайту сохранена</summary><p>Сохранён интерфейс сайта v20; обычные и рискованные действия доступны в единой схеме с выбранными этапами. Проверено распределение вариантов по десяти целям; собственные сведения в Instagram отделены от запрещённой рекламы. Дополнительно пересмотрена цель консультаций; для текстовых материалов проверены маршруты TikTok без служебной нумерации. Для YouTube отдельно разобраны собственные публикации, бесплатные фрагменты, независимые обзоры, подарки, платные интеграции, партнёрские ссылки, спонсорство и Shorts. Для Telegram уточнены собственные посты, отзывы блогеров, бартер, партнёрские ссылки и технические ограничения Telegram Ads. Выбранный маршрут сохраняется, автоматическая прокрутка после выбора выключена. Полный правовой аудит остальных целей продолжается. Цвет карточки не является юридическим заключением.</p><p><a href="TASKS.md">Задачи и нерешённые вопросы</a> · <a href="LEGAL_REVIEW_2026-11-24.md">Результаты дополнительной сверки</a></p></details>
 <div class="foot">
 <div style="flex:1 1 340px;display:flex;flex-direction:column;gap:10px">
 <span class="tag" style="align-self:flex-start">Как пользоваться</span>
@@ -230,6 +230,9 @@ dialog::backdrop{background:rgba(20,21,34,.45)}
 <script src="youtube-funnels.js"></script>
 <script src="telegram-funnels.js"></script>
 <script src="p0-legal-review.js"></script>
+<script src="presale-legal.js"></script>
+<script src="presale-platforms.js"></script>
+<script src="presale-ui.js"></script>
 <script src="route-matrix.js"></script>
 <script src="book-ui.js"></script>
 <script src="card-help.js"></script>
@@ -282,10 +285,12 @@ S.sample = S.sample === true;
 if (!['site','vkshop','market','donut','tgbot'].includes(S.salePlace)) S.salePlace = 'site';
 if (!(D.bookPublishers || []).some(p => p.id === S.publisher)) S.publisher = '';
 const bookUI = window.BookUI.create({ D, S, esc, curForm, saveBar });
+const presaleUI = window.PresaleUI.create({ D, S, esc, formNote, fineRows });
 
 const place = (k, id) => Object.assign({ id: id || k }, S.goal === 'book' && D.bookPlaces[k] ? D.bookPlaces[k] : D.places[k]);
 const routePlace = (n, k) => {
   const p = place(k);
+  if (S.goal === 'presale') return presaleUI.destination(n, k);
   if (S.goal !== 'book') return p;
   if (n.republish) return Object.assign(p, { name: k === 'vk' ? (n.id === 'tt-move' ? 'VK Клипы' : 'VK Видео') : k === 'rutube' ? 'Rutube' : p.name, short: 'Здесь публикуется копия ролика.', details: n.details });
   if (n.transfer) return Object.assign(p, { short: 'Переход в другой канал. Покупка проверяется отдельно.', details: n.details });
@@ -384,11 +389,12 @@ function checkList(p) {
 
 /* Итог пути. link — способ из шага 2, from — площадка шага 1, p — место шага 3 (или площадка шага 1, если пути дальше нет) */
 function finalPanel(link, p, from) {
-  const platform = S.goal === 'book' ? level1().find(n => n.id === S.path[0]) : null;
+  const platform = level1().find(n => n.id === S.path[0]);
   const publication = S.goal === 'book' ? bookUI.publicationInfo(platform, link) : null;
   if (publication && !publication.needsCheck) from = publication.name;
   const publicationWarning = S.goal === 'book' ? bookUI.publicationNotice(platform, link) : '';
   const warning = publicationWarning || (platform && ['instagram','telegram','youtube','tiktok'].includes(platform.id) ? '<div class="note attention"><b>Условия исходной площадки: ' + esc(platform.name) + '</b><p>' + esc(platform.details) + '</p></div>' : '');
+  if (S.goal === 'presale' && link) return presaleUI.out(link, p, platform);
   if (S.goal === 'book' && bookUI.nonPurchase(link, p)) return warning + '<section class="note"><h3>Что проверить в выбранном действии</h3>' + list(link.here.can) + '<h4>Чего избегать</h4>' + list(link.here.cannot) + '</section>' + bookUI.outcome(link, p);
   if (S.goal === 'book' && bookUI.incompatible(p)) return warning + bookUI.outcome(link, p);
   if (S.goal === 'book' && bookUI.verification(p, link)) {
@@ -479,7 +485,7 @@ function render() {
       } else if (publicationIssue) {
         html += step(3, publicationIssue.title, '', bookUI.publicationNotice(a, b) + saveBar());
       } else if (b && b.dest) {
-        const destinationHint = S.goal === 'book' ? (b.republish ? 'где публикуете копию' : b.transfer ? 'куда переводите аудиторию' : b.id === 'tg-bot' ? 'где размещено предложение' : 'какой результат нужен: информация, переход или предложение') : goal.destHint || 'где продаёте';
+        const destinationHint = S.goal === 'book' ? (b.republish ? 'где публикуете копию' : b.transfer ? 'куда переводите аудиторию' : b.id === 'tg-bot' ? 'где размещено предложение' : 'какой результат нужен: информация, переход или предложение') : S.goal === 'presale' ? presaleUI.hint(b) : goal.destHint || 'где продаёте';
         html += step(3, 'Куда ведёт «' + b.name + '»', destinationHint, '<div class="row">' + childrenOf(b).map((n) => card(n, 2, S.path[2])).join('') + '</div>');
         if (d) html += step(4, 'Итог: ' + (S.goal === 'book' ? bookUI.publicationInfo(a, b)?.name || a.name : a.name) + ' → ' + d.name, '', finalPanel(b, d, a.name) + saveBar());
       } else if (b) {
@@ -494,7 +500,7 @@ function render() {
   window.SettingsLayout.fit();
   if(S.scope === 'promotion') window.DesktopBoard.decorate($('#steps'),{goal:S.goal,platform:S.path[0]});
   requestAnimationFrame(syncRouteLayout);
-  $('#legal').textContent = 'Версия сайта v20.7 утверждена 29.11.2026. Статус юридической проверки цели: ' + (goal.legal_review_state === 'partial' ? 'частичная юридическая проверка' : 'юридическая проверка не завершена') + '. Техническая готовность маршрута не означает юридического разрешения. Статус конкретного материала определяется по его содержанию, площадке, дате и участникам. Это разбор, а не юридическое заключение.';
+  $('#legal').textContent = (S.goal === 'presale' ? 'Рабочая v20.8: цель № 2 на проверке; утверждённая v20.7 с моделью доступа к сайту сохранена. ' : 'Версия сайта v20.7 утверждена 29.11.2026. ') + 'Статус юридической проверки цели: ' + (goal.legal_review_state === 'partial' ? 'частичная юридическая проверка' : 'юридическая проверка не завершена') + '. Техническая готовность маршрута не означает юридического разрешения. Статус конкретного материала определяется по его содержанию, площадке, дате и участникам. Это разбор, а не юридическое заключение.';
 }
 
 /* Итог для печати, PDF или текстового файла */
@@ -506,6 +512,7 @@ function summaryParts() {
   if (S.goal === 'book' && S.scope !== 'promotion') return bookUI.summary();
   const goal = D.goals.find((g) => g.id === S.goal);
   const [a, b, d] = chain();
+  if (S.goal === 'presale' && b && d) return presaleUI.summary(b, d, curForm().name, a);
   const F = (keys) => [...new Set(keys)].map((k) => D.fines[k]).filter(Boolean).map((f) => f.title + ': ' + fv(f) + ' (' + f.law + ')' + (f.verify ? ' — сверить' : ''));
   const publication = S.goal === 'book' ? bookUI.publicationInfo(a, b) : null;
   const out = { title: goal.name + ' · ' + curForm().name, path: [a, b, d].filter(Boolean).map((n, i) => n.name + (i === 0 && publication ? ' (' + publication.name + ')' : '')).join(' → '), blocks: [] };
