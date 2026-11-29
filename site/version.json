@@ -41,7 +41,7 @@
     "frontend-motion.js": "0c335a2b8709541b5bd92fb2a8f69b2da72ab4ad5a2faed8637c1f8a2561ee32",
     "frontend.css": "52aabf1be16ca8908779a1ecba833ece7ab241d7fe292b489926874921503ad1",
     "goal1-copy.js": "38bb98a421e998bc1f161add0d8827a418dc25fb3af228624a4a1d593c3465cc",
-    "index.html": "e033a41651ee093b44a202fa0756cba38fdbdff9ebdaa1f446098220aad8280b",
+    "index.html": "1fefec113d9f318d95b9bb3dd56c008fd130d438f90a3fa9c7b3d0d6458528d2",
     "instagram-legal.js": "d716c7a39994c53a0f06d81551973255e88ec0e06560f06f7c260e72af282014",
     "LEGAL_REVIEW_2026-11-24.md": "e81dd87e65e24cb0aab677593ac2e2b739a6382c4921900c64505903cba9b9fa",
     "markirovka.html": "9c00877e973f1ac02ad4e005a35ae40a8ca7fcc445482701bcf2a62db00256fa",
@@ -60,11 +60,13 @@
     "presale-platforms.js": "95489f041212c03d721dd340677edd3eb434ef712ba37dd46938e69ed5c93a1b",
     "presale-ui.js": "1f5448eefb24022aee452fccc7cdf9001a6302878ea32bbd1ef8e2f519ba498d",
     "checks/presale_legal.test.js": "8c017e53ec156bed57eb0640e24a2755268a773cde08cb1dbe4bf11a2ee094ae",
-    "checks/browser_smoke.cjs": "d7898496e5befed3444c31b31d0acc1e6f156c64ecbc9409d6b3607348adaf51",
+    "checks/browser_smoke.cjs": "c44dfcf5e749120de0bb21b79d6cb55a47215fa1b553465a1b1db5f8ac6ad892",
     "promotion-audit.js": "71757e60b9f59f177c2691b2fab565b827f2581a3e6c3dfb2774a76dc1ba1342",
     "checks/promotion_audit.test.cjs": "db32e4c48ae367d9e8dac7ef1e461cc4164098448a82348bec5d18cd5e0d5bf5",
-    "sale-ui.js": "61f597197e3b4236cfc51f430e9636796ddab059707694990ba13df4dbab627a",
-    "checks/sale_section.test.cjs": "36e19befeb9b9e27a2a4129f1f14e5e8ef4f33a56f58afb81838a68b7e852fd1"
+    "sale-ui.js": "0f2ab314de85b6bffcca0473e43edf017adef820bd8d4b4e9fc19b041afec681",
+    "checks/sale_section.test.cjs": "e86b51120a3419c90ded32bce404c03f1366923e164a0afdc94f7ef454ff9165",
+    "checks/sale_full_audit.test.cjs": "0d4738fd90dff63e9376dc453f92ab9c4291e2e34ac501a15e8e748f8e0f3d2a",
+    "sale-audit.js": "5288de8afeb864ce883f2babcfcf798d1eaa65d773f375e80da1a6ece2b402fb"
   },
   "canonical_main_modified": true,
   "backup_location": "reviews/ru-reklama-online/site-audit-2026-11-23/ in pravka/reklama-audit-checkpoint-2026-11",
@@ -286,5 +288,13 @@
   "sale_legal_review_places": 23,
   "sale_legal_review_date": "2026-11-29",
   "sale_legal_review_report": "reviews/ru-reklama-online/site-sale-audit/2026-11-29/sale-nine-goals-foundation-DRAFT.md",
-  "sale_product_selection": "DRAFT: unified D.goals product catalog for both scopes; other nine goals no book-only controls"
+  "sale_product_selection": "DRAFT: unified D.goals product catalog for both scopes; other nine goals no book-only controls",
+  "sale_full_audit_status": "DRAFT — проверены 10 целей, 28 мест/этапов, 69 комбинаций иных целей, 30 книжных сочетаний, 508 направлений из продвижения; не разрешение конкретных размещений",
+  "sale_full_audit_date": "2026-11-29",
+  "sale_full_audit_goals": 10,
+  "sale_full_audit_places": 28,
+  "sale_full_audit_cases": 69,
+  "sale_full_audit_book_cases": 30,
+  "sale_full_audit_handoffs": 508,
+  "sale_full_audit_report": "reviews/ru-reklama-online/site-sale-audit/2026-11-29/sale-full-audit-10-goals-DRAFT.md"
 }

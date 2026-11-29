@@ -26,6 +26,8 @@ jobs:
         run: node site/checks/promotion_audit.test.cjs
       - name: Verify sale section for nine goals
         run: node site/checks/sale_section.test.cjs
+      - name: Full sale audit of all goals and handoffs
+        run: node site/checks/sale_full_audit.test.cjs
       - name: Run real Chromium browser smoke test
         run: |
           npm install --no-save --no-package-lock playwright@1.57.0
@@ -74,6 +76,15 @@ jobs:
         with:
           name: sale-23-legal-review-DRAFT-2026-11-29
           path: reviews/ru-reklama-online/site-sale-audit/2026-11-29/sale-nine-goals-foundation-DRAFT.md
+          if-no-files-found: error
+          retention-days: 30
+      - name: Upload full sale audit report and 508-handoff register
+        uses: actions/upload-artifact@v4
+        with:
+          name: sale-full-10-goals-508-edges-DRAFT-2026-11-29
+          path: |
+            reviews/ru-reklama-online/site-sale-audit/2026-11-29/sale-full-audit-10-goals-DRAFT.md
+            reviews/ru-reklama-online/site-sale-audit/2026-11-29/sale-full-inventory.json
           if-no-files-found: error
           retention-days: 30
       - name: Upload site package

@@ -233,11 +233,13 @@ window.SaleUI = (function(){
     }
   }
 };
-  const distanceAd = 'Если реклама касается дистанционной продажи товаров или услуг, отдельно проверьте применимость ст. 8 № 38-ФЗ и сведения о продавце; сама возможность оплаты онлайн не делает обычную карточку рекламой.';
+  const distanceAd = window.SaleAudit.remote;
   const advert='Рекламный статус и требования установлены не для выбранной кнопки, а для реального сообщения: его текста, дизайна, автора, ресурса, даты и аудитории.';
   const boundary='Выдачу продукта, доступ к урокам, оплату, договорные условия и возвраты эта схема не реализует. Эти вопросы проверяются в проекте юридического сопровождения онлайн-бизнеса.';
   function create({D,S,esc,step,saveBar}){
     const placeLegal=(goal,place)=>saleLegal[goal]?.[place]||null;
+    const contextInfo=(place)=>window.SaleAudit.explanations[window.SaleAudit.kinds[place]]||'Нужно выяснить, где фактически опубликовано предложение.';
+    const routeInfo=(goal)=>S.path?.[2]?window.SaleAudit.handoff(goal,S.path[2],options(goal).map(r=>r[0])):null;
     function options(goal){return (locations[goal]||[]).filter(([id])=>!!D.places[id]);}
     function selection(goal){
       const val=S.saleByGoal?.[goal]||{};
@@ -254,19 +256,23 @@ window.SaleUI = (function(){
     }
     function renderStage(goal){
       const opts=options(goal),sel=selection(goal);
-      let html=step(1,'Где размещено предложение','Раздел «Продажа» · место, куда попадает заинтересованный человек',
-        '<div class="note"><p>Проверьте место предложения, а не рекламный путь привлечения. Предыдущий выбор в разделе «Продвижение» сохраняется.</p></div>'+ 
+      const transfer=routeInfo(goal);
+      const intro=transfer?'<p><b>Связь с «Продвижением»:</b> '+esc(transfer.note)+' ('+esc(transfer.id)+')</p>':'';
+      let html=step(1,'Где и в какой форме представлено предложение','Раздел «Продажа» · площадка, этап либо модель предложения',
+        '<div class="note"><p>Выберите место предложения или связанный с ним этап. Способ оплаты, тип услуги и договор не являются самостоятельными площадками. Путь из «Продвижения» сохраняется.</p>'+intro+'</div>'+ 
         '<div class="sale-choices">'+opts.map(([id,title,hint])=>'<button class="sale-choice'+(sel.place===id?' chosen':'')+'" type="button" data-other-sale-place="'+esc(id)+'" aria-pressed="'+(sel.place===id)+'"><b>'+esc(title)+'</b><span>'+esc(hint)+'</span></button>').join('')+'</div>');
       if(!sel.place)return html;
       const info=opts.find(x=>x[0]===sel.place);
-      html+=step(2,'Что именно опубликовано',esc(info[1]),'<p>Выберите характер материала для предварительного анализа. Кнопка сама по себе не подтверждает рекламный статус и не устанавливает обязанность маркировки.</p><div class="sale-choices">'+
+      html+=step(2,'Какое сообщение сопровождает выбранный этап',esc(info[1]),'<p><b>Тип выбранного элемента:</b> '+esc(window.SaleAudit.title(sel.place))+'. '+esc(contextInfo(sel.place))+'</p><p>Выберите реальный характер сообщения, относящегося к этому месту или этапу. Договор и оплата сами по себе рекламными публикациями не становятся. Кнопка не устанавливает юридический статус.</p><div class="sale-choices">'+
         modes.map(m=>'<button type="button" class="sale-choice'+(sel.mode===m.id?' chosen':'')+'" data-other-sale-mode="'+esc(m.id)+'" aria-pressed="'+(sel.mode===m.id)+'"><b>'+esc(m.name)+'</b><span>'+esc(m.short)+'</span></button>').join('')+'</div>');
       if(!sel.mode)return html;
-      const m=modes.find(x=>x.id===sel.mode);
+      const m=modes.find(x=>x.id===sel.mode),cm=window.SaleAudit.modeCheck(goal,sel.place,sel.mode);
       html+=step(3,'Проверка предложения: '+info[1],'Предварительная юридическая квалификация, не разрешение размещения',
         '<section class="note"><h3>'+esc(m.name)+'</h3><p>'+esc(m.details)+'</p><h4>Что проверить для цели</h4><p>'+esc(goals[goal])+'</p>'+
-        '<h4>Правовая проверка места продажи</h4><p><b>Правовое требование:</b> '+esc(placeLegal(goal,sel.place)?.requirement||'Нет данных')+'</p><p><b>Конкретный риск:</b> '+esc(placeLegal(goal,sel.place)?.risk||'Нет данных')+'</p><p><b>Что исправить:</b> '+esc(placeLegal(goal,sel.place)?.fix||'Нужны факты')+'</p><p><b>Норма и позиция:</b> '+esc(placeLegal(goal,sel.place)?.law||'')+'</p>'+
-        ((sel.mode==='banner'||sel.mode==='partner')?'<p><b>Дистанционная продажа:</b> '+esc(distanceAd)+'</p>':'')+
+        '<h4>Проверка типа материала</h4><p><b>Риск:</b> '+esc(cm.risk)+'</p><p><b>Что проверить:</b> '+esc(cm.fix)+'</p><p><b>Основание:</b> '+esc(cm.law)+'</p>'+cm.differences.map(x=>'<p><b>Особое условие:</b> '+esc(x)+'</p>').join('')+
+        '<h4>Проверка выбранной площадки / этапа</h4><p><b>Что вы выбрали:</b> '+esc(contextInfo(sel.place))+'</p><p><b>Правовое требование:</b> '+esc(placeLegal(goal,sel.place)?.requirement||'Нет данных')+'</p><p><b>Конкретный риск:</b> '+esc(placeLegal(goal,sel.place)?.risk||'Нет данных')+'</p><p><b>Что исправить:</b> '+esc(placeLegal(goal,sel.place)?.fix||'Нужны факты')+'</p><p><b>Норма и позиция:</b> '+esc(placeLegal(goal,sel.place)?.law||'')+'</p>'+
+        '<p><b>Реклама дистанционной продажи (проверить при наличии признаков рекламы):</b> '+esc(distanceAd)+'</p>' +
+        '<p><b>Связь с «Продвижением»:</b> '+esc(window.SaleAudit.source)+'</p>'+ 
         (special[sel.place]?'<p><b>Условие площадки:</b> '+esc(special[sel.place])+'</p>':'')+
         '<h4>Граница проверки</h4><p>'+esc(advert)+'</p><p>'+esc(boundary)+'</p></section>'+saveBar());
       return html;
@@ -276,11 +282,11 @@ window.SaleUI = (function(){
       const choice=options(goal).find(x=>x[0]===sel.place),mode=modes.find(x=>x.id===sel.mode);
       let blocks=[['Раздел',['Продажа · учебная проверка предложения']]];
       if(!choice)blocks.push(['Что выбрать',['Место предложения. Рекламные связки из раздела «Продвижение» не изменяются.']]);
-      else {blocks.push(['Место предложения',[choice[1],choice[2]]]);if(mode)blocks.push(['Классификация материала',[mode.name,mode.details]],['Условия для цели',[goals[goal]]],...(placeLegal(goal,sel.place)?[['Правовое требование места продажи',[placeLegal(goal,sel.place).requirement]],['Риск',[placeLegal(goal,sel.place).risk]],['Исправить',[placeLegal(goal,sel.place).fix]],['Основание',[placeLegal(goal,sel.place).law]]]:[]),...((sel.mode==='banner'||sel.mode==='partner')?[['Реклама дистанционной продажи',[distanceAd]]]:[]),...(special[sel.place]?[['Условия площадки',[special[sel.place]]]]:[]));else blocks.push(['Что выбрать',['Тип размещённого материала: сведения, отдельная реклама либо партнёрская интеграция.']]);}
+      else {blocks.push(['Выбранная площадка / этап',[choice[1],choice[2],contextInfo(sel.place)]]);if(mode)blocks.push(['Классификация материала',[mode.name,mode.details]],['Правила для выбранного сообщения',[window.SaleAudit.modeCheck(goal,sel.place,sel.mode).risk,window.SaleAudit.modeCheck(goal,sel.place,sel.mode).fix,window.SaleAudit.modeCheck(goal,sel.place,sel.mode).law,...window.SaleAudit.modeCheck(goal,sel.place,sel.mode).differences]],['Условия для цели',[goals[goal]]],...(placeLegal(goal,sel.place)?[['Правовое требование места продажи',[placeLegal(goal,sel.place).requirement]],['Риск',[placeLegal(goal,sel.place).risk]],['Исправить',[placeLegal(goal,sel.place).fix]],['Основание',[placeLegal(goal,sel.place).law]]]:[]),...[['Реклама дистанционной продажи (условно)',[distanceAd]],['Связь с маршрутом продвижения',[window.SaleAudit.source]]],...(special[sel.place]?[['Условия площадки',[special[sel.place]]]]:[]));else blocks.push(['Что выбрать',['Тип размещённого материала: сведения, отдельная реклама либо партнёрская интеграция.']]);}
       blocks.push(['Границы модели',[advert,boundary]]);
       return {title:label+' · продажа · '+formName,path:[choice?.[1],mode?.name].filter(Boolean).join(' → ')||'Выбор ещё не завершён',blocks,legal:'Черновая структура раздела «Продажа» от 29.11.2026. Не подтверждает юридический статус конкретной рекламы. Проверить материал, площадку и роли сторон.'};
     }
-    return {renderStage,summary,selection,set,options,placeLegal};
+    return {renderStage,summary,selection,set,options,placeLegal,contextInfo,routeInfo};
   }
   return {create,locations,modes,goals,saleLegal};
 })();

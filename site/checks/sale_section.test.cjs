@@ -3,7 +3,7 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),path=require('node:path');
 const root=path.resolve(__dirname,'..');
 const context={window:{}};
-for(const name of ['data.js','instagram-legal.js','consult-legal.js','youtube-funnels.js','telegram-funnels.js','p0-legal-review.js','presale-legal.js','presale-platforms.js','promotion-audit.js','sale-ui.js'])
+for(const name of ['data.js','instagram-legal.js','consult-legal.js','youtube-funnels.js','telegram-funnels.js','p0-legal-review.js','presale-legal.js','presale-platforms.js','promotion-audit.js','sale-audit.js','sale-ui.js'])
  vm.runInNewContext(fs.readFileSync(path.join(root,name),'utf8'),context,{filename:name});
 const D=context.window.SCHEMA,SaleUI=context.window.SaleUI;
 assert.equal(Object.values(SaleUI.saleLegal).reduce((sum,g)=>sum+Object.keys(g).length,0),23);
@@ -11,7 +11,7 @@ const goalIds=D.goals.map(x=>x.id);
 assert.equal(goalIds.length,10);assert.equal(Object.keys(SaleUI.locations).length,9);
 assert.equal(JSON.stringify(goalIds.filter(x=>x!=='book')),JSON.stringify(Object.keys(SaleUI.locations)));
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
-assert(html.includes('<script src="book-ui.js"></script>\n<script src="sale-ui.js"></script>'));
+assert(html.includes('<script src="book-ui.js"></script>\n<script src="sale-audit.js"></script>\n<script src="sale-ui.js"></script>'));
 assert(!html.includes("if (S.goal !== 'book') S.scope = 'promotion'"));
 assert(!html.includes("o.disabled = S.goal !== 'book' && o.value !== 'promotion'"));
 assert(html.includes("html = saleUI.renderStage(S.goal)"));
@@ -37,7 +37,7 @@ for(const goal of goalIds.filter(x=>x!=='book')) {
     u.set(goal,'place',id);u.set(goal,'mode','banner');
     const view=u.renderStage(goal),out=u.summary(goal,'ИП');
     assert(view.includes(legal.requirement)&&view.includes(legal.fix),'UI audit missing '+goal+'/'+id);
-    assert(view.includes('ст. 8 № 38-ФЗ'),'Art.8 conditional check missing');
+    assert(view.includes('Статья 8 закона № 38-ФЗ'),'Art.8 conditional check missing');
     assert(out.blocks.some(([label])=>label==='Правовое требование места продажи'),'Export missing review');
   }
   assert(u.set(goal,'place',opts[0][0]));

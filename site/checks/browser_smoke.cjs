@@ -114,6 +114,34 @@ async function checkNewSalesSection(page){
   assert((await page.locator('#steps').innerText()).includes('Где покупатель увидит ваше предложение?'),'Approved book sales UI lost');
 }
 
+async function checkSaleStructuralAndLegalContext(page){
+  await page.evaluate(()=>localStorage.clear());
+  await page.reload({waitUntil:'domcontentloaded'});
+  const samples=[
+    ['presale','prepay','Этап расчёта'],
+    ['consult','conslay','Вид услуги'],
+    ['consult','consmed','Вид услуги'],
+    ['partner','pcontract','Договорная модель'],
+    ['partner','cpanet','Посредническая модель'],
+    ['event','evstream','Место и формат предложения']
+  ];
+  for(const [goal,place,kind]of samples){
+    await page.locator('#goal').selectOption(goal);
+    await page.locator('#scope').selectOption('sale');
+    await page.locator('[data-other-sale-place="'+place+'"]').click();
+    assert((await page.locator('#step-2').innerText()).includes(kind),'Wrong sale node type: '+goal+'/'+place);
+    await page.locator('[data-other-sale-mode="partner"]').click();
+    const text=await page.locator('#step-3').innerText();
+    assert(text.includes('Правовая проверка')||text.includes('Проверка выбранной площадки'),'Context review missing: '+goal+'/'+place);
+    assert(text.includes('Статья 8 закона № 38-ФЗ'),'Conditional seller disclosure missing: '+goal+'/'+place);
+    assert(text.includes('Связь с «Продвижением»'),'Source route boundaries missing: '+goal+'/'+place);
+  }
+  // A channel transfer is not the final sale location.
+  await page.locator('#scope').selectOption('promotion');
+  const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('skhema-state-all')));
+  assert(saved.saleByGoal.partner.place==='cpanet','Sale selection lost during mode context audit');
+}
+
 async function checkInfluencerPlatforms(page){
   await page.evaluate(()=>localStorage.clear());
   await page.reload({waitUntil:'domcontentloaded'});
@@ -284,6 +312,7 @@ async function main(){
     await checkBackAndPersistence(page);
     await checkSaleMode(page);
     await checkNewSalesSection(page);
+    await checkSaleStructuralAndLegalContext(page);
     await checkInfluencerPlatforms(page);
     await checkCriticalTerminals(page);
     await checkPresaleDraft(page);
