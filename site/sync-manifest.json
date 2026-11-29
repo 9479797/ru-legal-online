@@ -35,7 +35,7 @@
     "docs/AUDIT_YOUTUBE_TIKTOK_BOOK_2026-11-24.md": "9f50009de772dfb32b0b3f591011d6592feb4d455bd058ab8972aaf54ff887e4",
     "docs/plan-skhemy.md": "c663b96e6309b7802bc19e5264fb2d4c1240f9bad135209f9294a23ec753a784",
     "frontend-motion.js": "0c335a2b8709541b5bd92fb2a8f69b2da72ab4ad5a2faed8637c1f8a2561ee32",
-    "frontend.css": "f4b0cfbbe875403c33ffb758870353b7f4575d8bf821b4f3463fe3ad32875a61",
+    "frontend.css": "52aabf1be16ca8908779a1ecba833ece7ab241d7fe292b489926874921503ad1",
     "goal1-copy.js": "38bb98a421e998bc1f161add0d8827a418dc25fb3af228624a4a1d593c3465cc",
     "index.html": "89c32abc2416b7d14625113164572bd561897acac7e7c31b253b6e4cadb0c444",
     "instagram-legal.js": "d716c7a39994c53a0f06d81551973255e88ec0e06560f06f7c260e72af282014",
@@ -51,7 +51,7 @@
     "TASKS.md": "81ad8e47f6f4e1b66cf1e586e54eb3700e6a7f6eaf57ba6c5f6182dd8a3fd238",
     "telegram-funnels.js": "a7062e7dce716dfedf719486ba9667a52d9affe75dd5069ad92f08f7a87312d0",
     "youtube-funnels.js": "7b08f5fa66254135dcf5dab9bc833ec255ddf8307211117009e1ad82789ec9da",
-    "version.json": "c365af62daeccf4fd93056d3e732458bf74fb485c54b198e0527c87ad5c5c22e",
+    "version.json": "c5b7acb71a3bea6054de7ed90d09761affaaadf53e07823631c639dd2e1784e1",
     "checks/legal_corrections_2026-11-29.test.js": "e8a8b5670f2b8ec30ed773d3747d28f810b56e0eea0a0ac2e86c41bcb0151e38",
     "checks/site_access_v20_7.test.js": "d526ac40e4366b3d925b7bb43f93702c52c24d80b3c2b90e23dd32a6e615b1a4"
   },
@@ -70,7 +70,7 @@
     "file_checksums": "SHA-256 hashes verified in source manifest",
     "site_access": "Node/Python and Chromium success at https://github.com/9479797/ru-legal-online/actions/runs/46242209583; packaging checksum verification pending"
   },
-  "note": "Контрольные суммы обновлены для отдельной черновой ветки PR #45. Добавлена модель проверки продажи доступа к сайту; система оплаты и выдачи доступа не создавалась. Прежняя утверждённая v20.7 в main не затронута.",
+  "note": "Контрольные суммы обновлены для отдельной черновой ветки PR #45. Добавлена модель проверки продажи доступа к сайту; система оплаты и выдачи доступа не создавалась. Прежняя утверждённая v20.7 в main не затронута. PR #45 visual QA: fixed desktop header setting clipping; draft site-access model remains unapproved.",
   "drive_previous_archive": "https://drive.google.com/file/d/17A8Q78osn34RJsBQIoNvstFRIxKsbGWL/view?usp=drivesdk",
   "drive_previous_preview": null,
   "drive_backup_status": "Синхронизация резервной копии v20.7 ожидает проверки CI",
