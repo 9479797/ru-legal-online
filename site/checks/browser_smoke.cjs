@@ -204,6 +204,7 @@ async function checkPromotionAudit(page){
   await page.locator('#actual-blog-publisher').selectOption('youtube');
   await selectCard(page,2,'csite');
   assert((await page.locator('#step-4').innerText()).includes('25.03.2026'),'YouTube warning absent from final outcome');
+  assert((await page.locator('#step-4').innerText()).includes('Условные действия — не разрешение на рекламу'),'Restricted YouTube route still presents an unconditional green permission');
   await page.locator('#steps [data-open-result]').first().click();
   assert((await page.locator('dialog[open]').innerText()).includes('Фактическая площадка блогера: YouTube'),'Visible outcome lost source platform');
   await page.evaluate(()=>{window.print=()=>{};});
