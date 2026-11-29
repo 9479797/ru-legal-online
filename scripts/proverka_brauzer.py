@@ -114,7 +114,7 @@ with sync_playwright() as p:
     # Hosted-content product is a separate offer model, not a downloadable file.
     mobile.select_option("#product", "site_access")
     mobile.locator('[data-sale-place="site"]').click()
-    access_text = mobile.locator("#steps").inner_text()
+    access_text = "\n".join(mobile.locator("#steps .journey").all_inner_text())
     assert "Гигиена беременности" in access_text and "содержимому сайта" in access_text
     assert "PDF" not in access_text, "Hosted-content offer must not promise a file"
     mobile.reload()
