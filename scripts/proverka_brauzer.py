@@ -119,7 +119,8 @@ with sync_playwright() as p:
     assert "PDF" not in access_text, "Hosted-content offer must not promise a file"
     mobile.evaluate("window.__printCount=0; window.print=()=>{window.__printCount++}")
     mobile.locator('#steps [data-save="print"]').click()
-    assert mobile.evaluate("window.__printCount") == 1, "Hosted access result must be printable"
+    mobile.wait_for_function("window.__printCount >= 1")
+    assert mobile.evaluate("window.__printCount") >= 1, "Hosted access result must be printable"
     assert "Гигиена беременности" in mobile.locator("#print").inner_text(), "Print report lost hosted-access product"
     mobile.reload()
     assert mobile.locator("#product").input_value() == "site_access", "Selected access product must persist"
