@@ -160,11 +160,18 @@ async function checkPresaleDraft(page){
   await selectCard(page,0,'youtube');
   await selectCard(page,1,'presale-yt-tg');
   await selectCard(page,2,'tg');
-  assert((await page.locator('#step-4').innerText()).includes('Исходная площадка: YouTube'), 'YouTube restrictions missing from result');
+  // DesktopBoard opens the complete result in a dialog; the underlying
+  // step-4 savebar is intentionally hidden until the dialog is opened.
+  const openResult=page.locator('[data-open-result]:visible').first();
+  assert.equal(await openResult.count(),1,'Visible result-opening button not found');
+  await openResult.click();
+  assert.equal(await page.locator('dialog[open]').count(),1,'Result dialog did not open');
+  assert((await page.locator('dialog[open]').innerText()).includes('Исходная площадка: YouTube'), 'YouTube restrictions missing from visible result');
   await page.evaluate(()=>{window.__printCount=0;window.print=()=>{window.__printCount++;};});
-  await page.locator('#steps [data-save="print"]').last().click();
+  await page.locator('dialog[open] [data-save="print"]').click();
   assert((await page.locator('#print').innerText()).includes('YouTube'), 'Exported summary omitted source platform');
   assert(!(await page.locator('#print').innerText()).includes('undefined'), 'Exported legal disclaimer is undefined');
+  await page.locator('dialog[open] .x').click();
   await page.locator('#goal').selectOption('book');
   await page.locator('#product').selectOption('site_access');
   assert(await page.locator('#format-setting').isHidden(), 'Site access must hide material format selector');
