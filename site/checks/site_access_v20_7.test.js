@@ -3,7 +3,7 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const root=__dirname+'/../',page=fs.readFileSync(root+'index.html','utf8');
 const ctx={window:{}};
-for(const file of ['data.js','instagram-legal.js','route-matrix.js','book-ui.js'])
+for(const file of ['data.js','instagram-legal.js','route-matrix.js','desktop-board.js','book-ui.js'])
   vm.runInNewContext(fs.readFileSync(root+file,'utf8'),ctx,{filename:file});
 const D=ctx.window.SCHEMA;
 assert(page.includes('id="product"')&&page.includes('value="site_access"'),
