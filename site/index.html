@@ -231,6 +231,8 @@ dialog::backdrop{background:rgba(20,21,34,.45)}
 <script src="telegram-funnels.js"></script>
 <script src="p0-legal-review.js"></script>
 <script src="presale-legal.js"></script>
+<script src="presale-platforms.js"></script>
+<script src="presale-ui.js"></script>
 <script src="route-matrix.js"></script>
 <script src="book-ui.js"></script>
 <script src="card-help.js"></script>
@@ -280,10 +282,12 @@ S.sample = S.sample === true;
 if (!['site','vkshop','market','donut','tgbot'].includes(S.salePlace)) S.salePlace = 'site';
 if (!(D.bookPublishers || []).some(p => p.id === S.publisher)) S.publisher = '';
 const bookUI = window.BookUI.create({ D, S, esc, curForm, saveBar });
+const presaleUI = window.PresaleUI.create({ D, S, esc, formNote, fineRows });
 
 const place = (k, id) => Object.assign({ id: id || k }, S.goal === 'book' && D.bookPlaces[k] ? D.bookPlaces[k] : D.places[k]);
 const routePlace = (n, k) => {
   const p = place(k);
+  if (S.goal === 'presale') return presaleUI.destination(n, k);
   if (S.goal !== 'book') return p;
   if (n.republish) return Object.assign(p, { name: k === 'vk' ? (n.id === 'tt-move' ? 'VK Клипы' : 'VK Видео') : k === 'rutube' ? 'Rutube' : p.name, short: 'Здесь публикуется копия ролика.', details: n.details });
   if (n.transfer) return Object.assign(p, { short: 'Переход в другой канал. Покупка проверяется отдельно.', details: n.details });
@@ -387,6 +391,7 @@ function finalPanel(link, p, from) {
   if (publication && !publication.needsCheck) from = publication.name;
   const publicationWarning = S.goal === 'book' ? bookUI.publicationNotice(platform, link) : '';
   const warning = publicationWarning || (platform && ['instagram','telegram','youtube','tiktok'].includes(platform.id) ? '<div class="note attention"><b>Условия исходной площадки: ' + esc(platform.name) + '</b><p>' + esc(platform.details) + '</p></div>' : '');
+  if (S.goal === 'presale' && link) return presaleUI.out(link, p);
   if (S.goal === 'book' && bookUI.nonPurchase(link, p)) return warning + '<section class="note"><h3>Что проверить в выбранном действии</h3>' + list(link.here.can) + '<h4>Чего избегать</h4>' + list(link.here.cannot) + '</section>' + bookUI.outcome(link, p);
   if (S.goal === 'book' && bookUI.incompatible(p)) return warning + bookUI.outcome(link, p);
   if (S.goal === 'book' && bookUI.verification(p, link)) {
@@ -474,7 +479,7 @@ function render() {
       } else if (publicationIssue) {
         html += step(3, publicationIssue.title, '', bookUI.publicationNotice(a, b) + saveBar());
       } else if (b && b.dest) {
-        const destinationHint = S.goal === 'book' ? (b.republish ? 'где публикуете копию' : b.transfer ? 'куда переводите аудиторию' : b.id === 'tg-bot' ? 'где размещено предложение' : 'какой результат нужен: информация, переход или предложение') : goal.destHint || 'где продаёте';
+        const destinationHint = S.goal === 'book' ? (b.republish ? 'где публикуете копию' : b.transfer ? 'куда переводите аудиторию' : b.id === 'tg-bot' ? 'где размещено предложение' : 'какой результат нужен: информация, переход или предложение') : S.goal === 'presale' ? presaleUI.hint(b) : goal.destHint || 'где продаёте';
         html += step(3, 'Куда ведёт «' + b.name + '»', destinationHint, '<div class="row">' + childrenOf(b).map((n) => card(n, 2, S.path[2])).join('') + '</div>');
         if (d) html += step(4, 'Итог: ' + (S.goal === 'book' ? bookUI.publicationInfo(a, b)?.name || a.name : a.name) + ' → ' + d.name, '', finalPanel(b, d, a.name) + saveBar());
       } else if (b) {
@@ -501,6 +506,7 @@ function summaryParts() {
   if (S.goal === 'book' && S.scope !== 'promotion') return bookUI.summary();
   const goal = D.goals.find((g) => g.id === S.goal);
   const [a, b, d] = chain();
+  if (S.goal === 'presale' && b && d) return presaleUI.summary(b, d, curForm().name);
   const F = (keys) => [...new Set(keys)].map((k) => D.fines[k]).filter(Boolean).map((f) => f.title + ': ' + fv(f) + ' (' + f.law + ')' + (f.verify ? ' — сверить' : ''));
   const publication = S.goal === 'book' ? bookUI.publicationInfo(a, b) : null;
   const out = { title: goal.name + ' · ' + curForm().name, path: [a, b, d].filter(Boolean).map((n, i) => n.name + (i === 0 && publication ? ' (' + publication.name + ')' : '')).join(' → '), blocks: [] };
