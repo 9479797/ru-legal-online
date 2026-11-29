@@ -41,7 +41,7 @@
     "frontend-motion.js": "0c335a2b8709541b5bd92fb2a8f69b2da72ab4ad5a2faed8637c1f8a2561ee32",
     "frontend.css": "52aabf1be16ca8908779a1ecba833ece7ab241d7fe292b489926874921503ad1",
     "goal1-copy.js": "38bb98a421e998bc1f161add0d8827a418dc25fb3af228624a4a1d593c3465cc",
-    "index.html": "a2c32e9bb72be67d903ff5e4a59f5ffdc1a5cc38e726b38a99be8342d9dc16f7",
+    "index.html": "3e89947d28bbb4cf7873c2153c2d7198fd07e084c28aabf6515245f2e73fd491",
     "instagram-legal.js": "d716c7a39994c53a0f06d81551973255e88ec0e06560f06f7c260e72af282014",
     "LEGAL_REVIEW_2026-11-24.md": "e81dd87e65e24cb0aab677593ac2e2b739a6382c4921900c64505903cba9b9fa",
     "markirovka.html": "9c00877e973f1ac02ad4e005a35ae40a8ca7fcc445482701bcf2a62db00256fa",
@@ -60,9 +60,11 @@
     "presale-platforms.js": "95489f041212c03d721dd340677edd3eb434ef712ba37dd46938e69ed5c93a1b",
     "presale-ui.js": "1f5448eefb24022aee452fccc7cdf9001a6302878ea32bbd1ef8e2f519ba498d",
     "checks/presale_legal.test.js": "8c017e53ec156bed57eb0640e24a2755268a773cde08cb1dbe4bf11a2ee094ae",
-    "checks/browser_smoke.cjs": "9b2dc5fe1ab6a3b6384562eb8b3ba42e9e15ee6ced1cf9f4bafafbcdde9ada2b",
+    "checks/browser_smoke.cjs": "cb18dbbdf3a19cdfbd85be197bbbc2e26f7517b8878953d3b26bfdbfd34e15c9",
     "promotion-audit.js": "c39f734d03c7b9f438bcfba9c288420c44e3564d20ffd848e95d7a4b4fb559c9",
-    "checks/promotion_audit.test.cjs": "7c0bf98b05c64f4b175cfee3c05b71e68597b2de9b86bc4e1c521cb0b7239056"
+    "checks/promotion_audit.test.cjs": "7c0bf98b05c64f4b175cfee3c05b71e68597b2de9b86bc4e1c521cb0b7239056",
+    "marathon-legal.js": "a243cc1f469249e8a08d4f72f732f07d55ab93b35901e9cc10942e1ce1505173",
+    "checks/marathon_legal.test.cjs": "f9b320a848f1cb70b989389bab137a43622c631d36ae890080d10dff390d4f02"
   },
   "canonical_main_modified": true,
   "backup_location": "reviews/ru-reklama-online/site-audit-2026-11-23/ in pravka/reklama-audit-checkpoint-2026-11",
@@ -191,12 +193,12 @@
   "last_checked": "2026-11-29",
   "site_backup_drive_folder": "https://drive.google.com/drive/folders/10BkTBIjl9sIcI2GvyHU4arxgByXkQ8gp",
   "working_preview_file": "reklama-site-v20.7-2026-11-28-preview.html",
-  "working_archive": "reklama-site-goal3-promotion-audit-DRAFT-2026-11-29.zip",
-  "sync_state": "Основа v20.8 утверждена и находится в main. Черновые правовые поправки цели №3 и сквозных P0 находятся только в рабочей ветке work/promotion-goal3-legal-fixes-2026-11-29; не объединены и не опубликованы.",
+  "working_archive": "reklama-site-goal4-marathon-legal-DRAFT-2026-11-29.zip",
+  "sync_state": "Основная v20.8 утверждена. Goal3 PR51 на согласовании. Goal4 отдельная ветка на базе PR51: юридические поправки лишь как черновик, не опубликованы и не объединены.",
   "youtube_methods": 14,
   "tiktok_methods": 15,
   "checksum_scheme": "SHA-256 UTF-8 source files in working branch (excluding version.json and sync-manifest.json to avoid self-reference)",
-  "working_file_count": 56,
+  "working_file_count": 58,
   "telegram_methods": 16,
   "working_archive_drive_url": null,
   "p0_review": {
@@ -271,5 +273,15 @@
   "cross_goal_p0_fixes": {
     "blogger_paid_six": "Реальная площадка обязательна; источник Instagram блокируется",
     "adsell_restricted_sixteen": "Telegram/YouTube не отображаются безусловно зелёным"
-  }
+  },
+  "goal4_working_branch": "work/promotion-goal4-marathon-legal-2026-11-29",
+  "goal4_review_date": "2026-11-29",
+  "goal4_review_status": "DRAFT — 35 методов и 31 переход, 8 терминальных сценариев, 14 адресных исправлений; пользователь ещё не утвердил",
+  "goal4_approved": false,
+  "goal4_main_merged": false,
+  "goal4_review_report": "reviews/ru-reklama-online/site-route-audit/2026-11-29/goal4-marathon-legal-audit-v1.md",
+  "goal4_method_count": 35,
+  "goal4_edges": 31,
+  "goal4_terminals": 8,
+  "goal4_depends_on": "PR51 — уточнение рекламных маршрутов цели 3 и общие проверки"
 }
