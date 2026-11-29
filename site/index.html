@@ -189,7 +189,7 @@ dialog::backdrop{background:rgba(20,21,34,.45)}
 <div><div class="label-help"><label for="scope">Что проверяем</label><button type="button" class="help-button" data-help="scope" aria-label="Чем отличаются продвижение и продажа" aria-haspopup="dialog">?</button></div><div class="sw"><select id="scope"><option value="promotion">Продвижение</option><option value="sale">Продажу</option></select></div></div>
 <div><label for="form">Как вы оформлены</label><div class="sw"><select id="form"></select><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4F5BD5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div>
 <div><label for="goal">Цель</label><div class="sw"><select id="goal"></select><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4F5BD5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div>
-<section class="note book-settings" id="book-settings" aria-label="Дополнительные параметры текстового материала"><input type="hidden" id="format" value="file"><div class="sample-with-help"><label class="sample-choice"><input type="checkbox" id="sample" aria-label="Предлагать бесплатный фрагмент перед покупкой">Бесплатный фрагмент</label><button type="button" class="help-button" data-help="sample" aria-label="Что означает бесплатный фрагмент" aria-haspopup="dialog">?</button></div></section>
+<section class="note book-settings" id="book-settings" aria-label="Дополнительные параметры текстового материала"><input type="hidden" id="format" value="file"><div><label for="product">Что продаём</label><div class="sw"><select id="product"><option value="file">PDF / электронный документ</option><option value="site_access">«Гигиена беременности» — доступ к сайту</option></select></div></div><div class="sample-with-help"><label class="sample-choice"><input type="checkbox" id="sample" aria-label="Предлагать бесплатный фрагмент перед покупкой">Бесплатный фрагмент</label><button type="button" class="help-button" data-help="sample" aria-label="Что означает бесплатный фрагмент" aria-haspopup="dialog">?</button></div></section>
 </div>
 </section>
 
@@ -263,7 +263,7 @@ const savedAll = store.get(stateKey, null);
 const savedLegacy = store.get('skhema-state-risk', null)
   || store.get('skhema-state-ordinary', null)
   || store.get('skhema-state', null);
-let S = Object.assign({ form: 'ip', goal: 'book', path: [], scope: 'promotion', format: 'file', sample: false, salePlace: 'site', publisher:'', igFlowDest:'site' }, savedAll || savedLegacy || {});
+let S = Object.assign({ form: 'ip', goal: 'book', path: [], scope: 'promotion', format: 'file', product: 'file', sample: false, salePlace: 'site', publisher:'', igFlowDest:'site' }, savedAll || savedLegacy || {});
 if (!savedAll && !savedLegacy) Object.assign(S, store.get('skhema-settings', {}));
 if(typeof S.saleChosen !== 'boolean') S.saleChosen=false;
 if (!D.forms.some((f) => f.id === S.form)) S.form = 'ip';
@@ -273,6 +273,7 @@ if (S.scope === 'delivery') S.scope = 'sale';
 if (!['promotion','sale'].includes(S.scope)) S.scope = 'promotion';
 // Печатный формат временно исключён: даже старый сохранённый выбор print сбрасываем.
 S.format = 'file';
+if (!['file','site_access'].includes(S.product)) S.product = 'file';
 S.sample = S.sample === true;
 if (!['site','vkshop','market','donut','tgbot'].includes(S.salePlace)) S.salePlace = 'site';
 if (!['site','tg'].includes(S.igFlowDest)) S.igFlowDest = 'site';
@@ -430,6 +431,7 @@ function render() {
   $('#book-settings').hidden = S.goal !== 'book';
   S.format = 'file';
   $('#format').value = S.format;
+  $('#product').value = S.product;
   const routeSample = S.scope === 'promotion' && !!chain()[1]?.sample;
   $('#sample').checked = S.sample || routeSample;
   $('#sample').disabled = routeSample;
@@ -437,7 +439,7 @@ function render() {
   const c = chain();
   S.path = c.map((n) => n.id);
   store.set(stateKey, S);
-  store.set('skhema-settings', {form:S.form,goal:S.goal,format:S.format,sample:S.sample});
+  store.set('skhema-settings', {form:S.form,goal:S.goal,format:S.format,product:S.product,sample:S.sample});
 
   $('#path-context').textContent = form.name + ' · ' + (goal.short || goal.name);
   const labels = ['Площадка', 'Способ', 'Результат'];
@@ -445,7 +447,7 @@ function render() {
   if (!c.length) crumbs = ['<li><button type="button" class="crumb empty" data-step-nav="1">Выберите площадку на шаге 1</button></li>'];
   if (S.goal === 'book' && S.scope !== 'promotion') {
     const orderName = S.saleChosen===false ? 'Выберите место предложения' : S.salePlace === 'tgbot' ? 'Telegram-бот' : (D.bookPlaces[S.salePlace]?.name || S.salePlace);
-    crumbs = ['<li><button type="button" class="crumb" data-step-nav="0" aria-current="step"><span><small>Продажа · ' + (S.salePlace === 'donut' ? 'подписка' : 'электронный файл') + '</small><b>' + esc(orderName) + '</b></span></button></li>'];
+    crumbs = ['<li><button type="button" class="crumb" data-step-nav="0" aria-current="step"><span><small>Продажа · ' + (S.product === 'site_access' ? 'доступ к содержимому сайта' : S.salePlace === 'donut' ? 'подписка' : 'электронный файл') + '</small><b>' + esc(orderName) + '</b></span></button></li>'];
   }
   $('#crumbs').innerHTML = crumbs.join('');
 
@@ -468,6 +470,9 @@ function render() {
         const destinationHint = S.goal === 'book' ? (b.republish ? 'где публикуете копию' : b.transfer ? 'куда переводите аудиторию' : b.id === 'tg-bot' ? 'где размещено предложение' : 'какой результат нужен: информация, переход или предложение') : goal.destHint || 'где продаёте';
         html += step(3, 'Куда ведёт «' + b.name + '»', destinationHint, '<div class="row">' + childrenOf(b).map((n) => card(n, 2, S.path[2])).join('') + '</div>');
         if (d) html += step(4, 'Итог: ' + (S.goal === 'book' ? bookUI.publicationInfo(a, b)?.name || a.name : a.name) + ' → ' + d.name, '', finalPanel(b, d, a.name) + saveBar());
+      } else if (b && S.goal === 'book' && S.product === 'site_access' && b.id === 'word') {
+        html += step(3, 'Выберите другой способ для доступа к сайту', '',
+          '<section class="note"><h3>Не переносить сценарий файла на доступ к сайту</h3><p>Этот учебный способ предусматривает выдачу скачиваемого материала. Для «Гигиены беременности» нужен отдельный сценарий с публичной страницей предложения и доступом к закрытому содержимому после выполнения условий покупки.</p></section>' + saveBar());
       } else if (b && window.InstagramCodewordFlow.active(S, routeMode)) {
         html += step(3, 'Цепочка с кодовым словом', 'Instagram → директ → бесплатный фрагмент PDF → сайт или Telegram',
           window.InstagramCodewordFlow.render({dest:S.igFlowDest,esc}) + saveBar());
@@ -502,6 +507,8 @@ function summaryParts() {
   const publicationIssue = S.goal === 'book' ? bookUI.publicationIssue(a, b) : null;
   if (S.goal === 'book' && (b?.uncommitted || publicationIssue || (b?.dest && !d))) {
     out.blocks.push(['Действия выбранного маршрута', b.here?.can || []], ['Ограничения', b.here?.cannot || []]);
+  } else if (b && S.goal === 'book' && S.product === 'site_access' && b.id === 'word') {
+    out.blocks.push(['Нужен другой сценарий', ['Выбран способ выдачи скачиваемого материала. Он не подтверждает приобретение доступа к содержимому сайта «Гигиена беременности». Для этой модели используйте публичную страницу предложения на собственном сайте.']]);
   } else if (b && window.InstagramCodewordFlow.active(S, routeMode)) {
     out.blocks.push(...window.InstagramCodewordFlow.summary({dest:S.igFlowDest}));
     out.blocks.push(['Ответственность, если установлен состав нарушения', F(b.fines || [])]);
@@ -742,6 +749,11 @@ $('#form').addEventListener('change', (e) => { S.form = e.target.value; render()
 $('#goal').addEventListener('change', (e) => { S.goal = e.target.value; S.path = []; render(); });
 $('#scope').addEventListener('change', e => changeScope(e.target.value));
 $('#sample').addEventListener('change', e => { S.sample = e.target.checked; render(); });
+$('#product').addEventListener('change', e => {
+  S.product = e.target.value === 'site_access' ? 'site_access' : 'file';
+  S.saleChosen = false; S.salePlace = 'site'; S.saleChoiceRoute = '';
+  render();
+});
 $('#explain').innerHTML = D.explain.map((x) => '<button type="button" class="wbtn" data-explain="' + x.id + '">' + esc(x.title) + '</button>').join('');
 
 const savedTheme = store.get('skhema-theme', 'auto');
