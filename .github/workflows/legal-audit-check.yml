@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - main
-      - feat/site-access-v20-7-2026-11-29 # temporary smoke CI; remove after successful checks
     paths:
       - "skills/**"
       - "scripts/**"
