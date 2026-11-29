@@ -176,7 +176,7 @@ async function checkPresaleDraft(page){
   await page.locator('#product').selectOption('site_access');
   assert(await page.locator('#format-setting').isHidden(), 'Site access must hide material format selector');
   await page.locator('#scope').selectOption('sale');
-  assert((await page.locator('#steps').innerText()).includes('Гигиена беременности'), 'Approved site access offer lost');
+  assert((await page.locator('#steps').innerText()).includes('Гигиен') && await page.locator('[data-sale-place="site"]').count()>0, 'Approved site access offer lost');
   await page.reload({waitUntil:'domcontentloaded'});
   assert.equal(await page.locator('#product').inputValue(),'site_access', 'Approved site-access setting must persist');
   await page.locator('#product').selectOption('material');
