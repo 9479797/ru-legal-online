@@ -41,9 +41,11 @@ assert(P.card('course','direct','c-dir-search').here.can.every(x=>x!=='16+ дл�
 assert(P.card('course','direct','c-dir-search').here.can.some(x=>x.includes('не ставить «16+» автоматически')));
 assert(P.card('course','tg','c-tg-post').details.includes('не становится рекламой автоматически'));
 assert(P.card('course','tg','c-tg-bot').details.includes('Stars с 2024 года'));
+assert.equal(P.card('course','partners','c-pt-joint').risk,'y','Joint webinar cannot be unconditionally green');
 const page=fs.readFileSync(path.join(root,'index.html'),'utf8');
 assert(page.includes('src="promotion-audit.js"'));
 for(const token of ['actual-blog-publisher','sourceNotice(S.goal','blogPublisherByGoal','requiresPublisher(S.goal'])
   assert(page.includes(token),'Missing live UI '+token);
+assert(fs.readFileSync(path.join(root,'desktop-board.js'),'utf8').includes('data-route-blocked'), 'Desktop board lost visible legal block reason');
 new vm.Script(page.split('<script>')[1].split('</script>')[0]);
 console.log(JSON.stringify({status:'PASS',goals:8,methods:277,destinations:315,terminal:62,paidInfluencerChecks:6,adsellRestrictedMethods:16,courseMethods:41,courseEdges:53,approvedGoalsPreserved:true}));
