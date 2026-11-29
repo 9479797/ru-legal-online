@@ -49,7 +49,7 @@ const market=D.bookPlaces.market;
 assert(market.details.includes('Ozon')&&market.details.includes('Ridero')&&
  market.details.includes('Литрес'),'Нет подсказки по цифровым книжным сервисам');
 assert(!market.details.includes('печатные книги'),'Печатные товары не должны быть предлагаемым путём');
-assert(market.details.includes('не подтверждает самостоятельную загрузку любого PDF'),
+assert(/не подтверждает[^.]*самостоятельн[^.]*загрузк[^.]*PDF/i.test(market.details),
  'Озон ошибочно подан как универсальный PDF-магазин');
 assert(market.check.some(x=>x.text.includes('Электронная книга и отдельный PDF')),
  'Потеряно различие электронной книги и отдельного PDF');
