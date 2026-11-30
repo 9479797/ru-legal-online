@@ -38,7 +38,7 @@ assert.equal(Object.keys(L.rules).length,9);
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8'),css=fs.readFileSync(path.join(root,'frontend.css'),'utf8');
 assert(html.includes('id="scope"')&&html.includes('option value="promotion"')&&html.includes('option value="sale"'));
 assert(html.includes('window.SaleFlow.renderResult')&&html.includes("S.scope === 'sale'"));
-assert(html.includes('n.saleNode ?')&&html.includes('function step('));
+assert(html.includes('saleNode?\'Вариант места или этапа\'')&&html.includes('function step('),'Sale cards must use the shared Promotion card and step renderer');
 assert(css.includes('.route-board.sale-board')&&css.includes('#685ad4')&&css.includes('#8A63DE'));
 assert(!html.includes('sale-choice'),'Old non-matching button grid must not return');
 console.log(JSON.stringify({status:'PASS',goals:10,places,modeCases,promotionHandoffs:edges.length,kinds:{sale:419,intermediate:88,no_purchase:1,unresolved:0}}));
