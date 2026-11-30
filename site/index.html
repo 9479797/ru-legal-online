@@ -275,6 +275,7 @@ const oldState = [oldOrdinary, oldRisk].filter(v => v && typeof v === 'object' &
 const currentState = store.get(stateKey, null);
 let S = Object.assign({ form: 'ip', goal: 'book', path: [], scope: 'promotion', pathByScope:{promotion:{},sale:{}}, format: 'file', product: 'material', sample: false, salePlace: 'site', publisher:'' },
   currentState || oldState || {});
+if (!currentState && !oldState?.goal) Object.assign(S, store.get('skhema-settings', {}));
 S.scope = S.scope === 'sale' ? 'sale' : 'promotion';
 const legacyPath = Array.isArray(S.path) ? S.path.slice() : [];
 if(!S.pathByScope || typeof S.pathByScope!=='object' || Array.isArray(S.pathByScope)) S.pathByScope={promotion:{},sale:{}};
@@ -287,13 +288,11 @@ if(!Array.isArray(S.pathByScope[S.scope][S.goal])) {
 S.path = S.pathByScope[S.scope][S.goal].slice();
 function saveCurrentPath(){S.pathByScope[S.scope] ||= {};S.pathByScope[S.scope][S.goal]=S.path.slice();}
 function restoreCurrentPath(){S.path=Array.isArray(S.pathByScope[S.scope]?.[S.goal])?S.pathByScope[S.scope][S.goal].slice():[];}
-if (!currentState && !oldState?.goal) Object.assign(S, store.get('skhema-settings', {}));
 if(typeof S.saleChosen !== 'boolean') S.saleChosen=false;
 if (!D.forms.some((f) => f.id === S.form)) S.form = 'ip';
 if (!D.goals.some((g) => g.id === S.goal)) S.goal = 'book';
 if (!Array.isArray(S.path)) S.path = [];
-// Старые сохранённые состояния продажи открываются в единой проверке рекламы.
-S.scope = 'promotion';
+// Старые сохранённые состояния без scope остаются в режиме «Продвижение» по умолчанию.
 if (!['file','print'].includes(S.format)) S.format = 'file';
 if (!['material','site_access'].includes(S.product)) S.product = 'material';
 if (!['file','print'].includes(S.materialFormat)) S.materialFormat = S.format;

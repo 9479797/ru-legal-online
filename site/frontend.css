@@ -111,7 +111,9 @@ body[data-route-scope=promotion] #steps{display:block;padding:0}.route-lines{dis
 .route-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
 .route-board .step{padding:14px;gap:10px;border-radius:16px;min-width:0;background:var(--card)}
 .route-board .sh{gap:10px;flex-wrap:nowrap;margin:0;min-height:28px;align-items:center}.route-board .sh h2{font-size:18px;flex:1;text-transform:none;line-height:1.3}.route-board .num{font-size:22px}.route-board .hint{display:none}
-.route-board .restart-hint{font-size:13px;line-height:1.4;margin:0}.route-board .board-choices{display:flex;flex-direction:column;gap:6px;overflow:auto;max-height:max(340px,calc(100dvh - 335px));padding:3px 4px 4px;scrollbar-width:thin;overscroll-behavior:contain}
+.route-board .restart-hint{font-size:13px;line-height:1.4;margin:0}
+/* Keep a single page-level vertical scroller: nested card lists trap wheel and touch scrolling. */
+.route-board .board-choices{display:flex;flex-direction:column;gap:6px;overflow:visible;max-height:none;padding:3px 4px 4px;overscroll-behavior:auto}
 .route-board .board-choices>.opt{display:grid;grid-template-columns:minmax(0,1fr) auto;border:1px solid var(--line);border-left:4px solid #0C8A6B;border-radius:9px;background:var(--bg);width:100%;min-height:40px;box-shadow:none;transform:none}
 .route-board .board-choices>.opt.y{border-left-color:#E7AC25}.route-board .board-choices>.opt.r{border-left-color:#D32660}
 .route-board .board-choices>.opt.sel{border-color:var(--selection);border-left-color:var(--selection);background:var(--selection-bg);box-shadow:0 0 0 1px var(--selection)}
@@ -134,7 +136,7 @@ footer{max-width:1680px;padding:0 24px}.version-note{padding:10px 16px;margin-bo
 .route-board .step>.row>.opt{min-height:40px;border-radius:9px}
 .route-board{grid-template-columns:.85fr 1.2fr 1fr}
 @media(max-width:1049px){.route-board{grid-template-columns:1fr}.route-board .step>.row>.opt>.bd{min-height:40px;padding-block:9px}}
-.route-board .step>.row.board-choices{gap:5px;max-height:max(330px,calc(100dvh - 315px))}
+.route-board .step>.row.board-choices{gap:5px;max-height:none;overflow:visible;overscroll-behavior:auto}
 .route-board .step>.row>.opt{min-height:38px}
 @media(min-width:1050px){.hero{padding:8px 16px}.pathbar{padding-block:6px}.path-heading #path-context{display:none}.fields .sw select{min-height:36px}.fields .sw svg{top:10px}}
 @media(max-width:1049px){.route-board .step>.row.board-choices{max-height:none}}

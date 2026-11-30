@@ -32,6 +32,23 @@ async function selectCard(page, stage, id){
   assert.equal(await el.count(),1,'Missing or duplicate card: '+stage+'/'+id);
   await el.click({timeout:15000});
 }
+async function assertPageScrollsOverCard(page,label){
+  await page.evaluate(()=>window.scrollTo(0,0));
+  const target=page.locator('.route-board .board-choices .opt .bd').first();
+  await target.waitFor({state:'visible'});
+  const box=await target.boundingBox();
+  assert(box&&box.width>0&&box.height>0,label+': first card is not visible');
+  const before=await page.evaluate(()=>window.scrollY);
+  await page.mouse.move(box.x+Math.min(box.width/2,80),box.y+Math.min(box.height/2,12));
+  await page.mouse.wheel(0,520);
+  await page.waitForTimeout(120);
+  const after=await page.evaluate(()=>window.scrollY);
+  assert(after>before,label+': wheel over a card must scroll the document, not trap inside the card list');
+  const style=await target.evaluate(el=>{const list=el.closest('.board-choices');const s=getComputedStyle(list);return {overflowY:s.overflowY,maxHeight:s.maxHeight};});
+  assert.equal(style.overflowY,'visible',label+': card list must not become a nested scroll container');
+  assert.equal(style.maxHeight,'none',label+': card list must not have a fixed height');
+  await page.evaluate(()=>window.scrollTo(0,0));
+}
 async function checkMainRoute(page){
   await selectCard(page,0,'site');
   await selectCard(page,1,'book-site-page');
@@ -67,6 +84,7 @@ async function checkBackAndPersistence(page){
   await page.screenshot({path:path.join(output,'desktop-restored.png'),fullPage:false});
 }
 async function checkTwoModeUI(page){
+  await page.setViewportSize({width:1440,height:620});
   assert.equal(await page.locator('#scope option').count(),2,'Both review modes must be available');
   assert.equal(await page.locator('#goal option').count(),10,'All ten products/goals must remain');
   assert.equal(await page.locator('.landing-review').count(),1,'Destination review missing from promotion result');
@@ -74,6 +92,7 @@ async function checkTwoModeUI(page){
   await page.locator('#goal').selectOption('course');
   await selectCard(page,0,'vk'); await selectCard(page,1,'c-vk-post'); await selectCard(page,2,'csite');
   assert.equal(await page.locator('#step-4').count(),1,'Promotion flow changed');
+  await assertPageScrollsOverCard(page,'Promotion');
   await page.locator('#scope').selectOption('sale');
   assert.equal(await page.locator('#goal-label').innerText(),'Что продаём');
   assert.equal(await page.locator('body').getAttribute('data-route-scope'),'sale');
@@ -83,8 +102,12 @@ async function checkTwoModeUI(page){
   assert.equal(await page.locator('#step-3.sale-result-step').count(),1,'Sale legal result should remain visible below the two choice columns');
   assert((await page.locator('#step-3').innerText()).toLowerCase().includes('правовая квалификация'),'Sale result lacks legal qualification');
   assert((await page.locator('#step-3').innerText()).toLowerCase().includes('что проверить и исправить'),'Sale result lacks practical actions');
+  await assertPageScrollsOverCard(page,'Sale');
   const saleState=await page.evaluate(()=>JSON.parse(localStorage.getItem('skhema-state-all')));
   assert.equal(saleState.scope,'sale'); assert.deepEqual(saleState.path,['csite','info']);
+  await page.reload({waitUntil:'domcontentloaded'});
+  assert.equal(await page.locator('#scope').inputValue(),'sale','Sale mode was not restored after reload');
+  assert.equal(await page.locator('#step-3.sale-result-step').count(),1,'Sale path was not restored after reload');
   await page.locator('#scope').selectOption('promotion');
   assert.equal(await page.locator('#goal-label').innerText(),'Что рекламируем');
   assert.equal(await page.locator('#step-4').count(),1,'Promotion path was lost after switching to Sale');
@@ -289,8 +312,14 @@ async function main(){
         };
       });
       assert(!navigation.overflow && navigation.visible,'Mobile header controls clipped at '+width+'px');
-      if(width===390) await page.screenshot({path:path.join(output,'mobile-home.png'),fullPage:false});
+      if(width===390) {
+        await page.setViewportSize({width,height:620});
+        await assertPageScrollsOverCard(page,'Mobile');
+        await page.setViewportSize({width,height:844});
+        await page.screenshot({path:path.join(output,'mobile-home.png'),fullPage:false});
+      }
     }
+    await page.setViewportSize({width:1440,height:900});
     assert.deepEqual(errors,[],'Uncaught browser JavaScript errors');
     console.log(JSON.stringify({status:'PASS',browser:'Chromium',checked:'desktop/main route/back without autoscroll/persistence/single advertising workflow/landing checks/mismatched product/influencer platform/8 P0/presale port/access/mobile',screenshots:4}));
   } catch(e){

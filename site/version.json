@@ -25,7 +25,7 @@
     "checks/proverka_skhemy.js": "a5e269b276122e8149065fa3e683e1fe2e8b4311a896f62251212d44ea6c268f",
     "checks/route_matrix.test.js": "5dcaf1a836702131e8d79433e43376e26042dfd3b9b49767a190a65568492d42",
     "checks/route_mode.test.js": "697beacec7b621db64d9608f36091aa51cbb11ceb752696f6ebea4b3d4ac634b",
-    "checks/sale_orientation.test.js": "004dbec01bc059d31a321bd2fc66286d93872db133238ebb7a4e0ee760851f4b",
+    "checks/sale_orientation.test.js": "c6107df8bf1388114c0d51b011aaaa1322c30bd5a2d2b7fed69036bedd962d12",
     "checks/stage_navigation.test.js": "fcb2b95e000455086ff419eed59601c7e6262ec09c6def476e00d6e53453900d",
     "consult-legal.js": "365e7c02b18c4dfb10c93f25a4c5da92db86ede881e1e1150e69e3371a9e557f",
     "data.js": "518aae3aed98566768fc5db44ef19cfb5c711382bc08698da6cae0ca89e91934",
@@ -39,9 +39,9 @@
     "docs/AUDIT_YOUTUBE_TIKTOK_BOOK_2026-11-24.md": "9f50009de772dfb32b0b3f591011d6592feb4d455bd058ab8972aaf54ff887e4",
     "docs/plan-skhemy.md": "c663b96e6309b7802bc19e5264fb2d4c1240f9bad135209f9294a23ec753a784",
     "frontend-motion.js": "0c335a2b8709541b5bd92fb2a8f69b2da72ab4ad5a2faed8637c1f8a2561ee32",
-    "frontend.css": "32809a9689500a819a52d70689faa2f47112ff0c2e8a032814ec8f17e3262d01",
+    "frontend.css": "a5282157a964c008dcd86eabbce64375d777e6f8674643ce89ad35fc397698dd",
     "goal1-copy.js": "38bb98a421e998bc1f161add0d8827a418dc25fb3af228624a4a1d593c3465cc",
-    "index.html": "73a301906e9e5a63327087b133ead107cad30ff9915f0176adae90274a0f49c3",
+    "index.html": "3e343398c9ef61ae769dd80c114c20cad1c4d24ba3b8f500e2066145bbd044f8",
     "instagram-legal.js": "d716c7a39994c53a0f06d81551973255e88ec0e06560f06f7c260e72af282014",
     "LEGAL_REVIEW_2026-11-24.md": "e81dd87e65e24cb0aab677593ac2e2b739a6382c4921900c64505903cba9b9fa",
     "markirovka.html": "9c00877e973f1ac02ad4e005a35ae40a8ca7fcc445482701bcf2a62db00256fa",
@@ -60,7 +60,7 @@
     "presale-platforms.js": "95489f041212c03d721dd340677edd3eb434ef712ba37dd46938e69ed5c93a1b",
     "presale-ui.js": "1f5448eefb24022aee452fccc7cdf9001a6302878ea32bbd1ef8e2f519ba498d",
     "checks/presale_legal.test.js": "8c017e53ec156bed57eb0640e24a2755268a773cde08cb1dbe4bf11a2ee094ae",
-    "checks/browser_smoke.cjs": "e3b0f21139ffe8a6d438044f88985b1d7ccc450d3ce3453536186dfdc9f752f5",
+    "checks/browser_smoke.cjs": "c5c96d94939dd03ec3aa8524c47241bf34a04a1cf91cefe163fe7a0ae793f8ae",
     "promotion-audit.js": "71757e60b9f59f177c2691b2fab565b827f2581a3e6c3dfb2774a76dc1ba1342",
     "checks/promotion_audit.test.cjs": "db32e4c48ae367d9e8dac7ef1e461cc4164098448a82348bec5d18cd5e0d5bf5",
     "landing-review.js": "ca751b3383cca7d17bfc10dca56be391555bc1afddf74d091cc579cbb845d0c1",
@@ -159,7 +159,7 @@
   "palette_source_commit": "ce3ae10d2822a8a275c9c89891bba2f0fb435093",
   "risk_top_headers": true,
   "intrinsic_select_widths": true,
-  "browser_qa": "Chromium UI pass 29.11.2026: selected routes, return without autoscroll, localStorage restore, sale mode, influencer platform choice, 8 P0 terminals, 320/390/430 px. CI run 46200748916; release metadata updated without change to route logic.",
+  "browser_qa": "Pending CI: document-level wheel scrolling over Promotion/Sale cards, separate scope persistence after reload, Chromium and Python browser smoke.",
   "desktop_settings_single_row": true,
   "desktop_settings_direction": "row",
   "stage_navigation": "rollback-without-scroll",
@@ -288,6 +288,6 @@
     "legacy_sale_state": "normalized to promotion",
     "pr": 53
   },
-  "ui_review": "Two parallel review modes share Promotion step/card/result renderer; Sale uses existing violet accent palette. Draft UI change 2026-11-30.",
-  "ui_review_status": "DRAFT — user requested Sale to mirror Promotion structure with a separate violet palette; legal-risk colours remain unchanged."
+  "ui_review": "Two parallel review modes share Promotion step/card/result renderer; Sale uses existing violet palette. Nested card-list scrolling removed; scope and paths persist independently. Draft UI change 2026-11-30.",
+  "ui_review_status": "DRAFT — scroll, scope persistence and browser regressions added; CI verification pending. Legal-risk colours and Promotion routes unchanged."
 }
