@@ -709,7 +709,7 @@ document.addEventListener('click', (e) => {
     requestAnimationFrame(() => { const next = document.querySelector('#step-' + (lv + 2) + ' [data-pick]'); next?.focus({preventScroll:true}); });
   } else if (t.dataset.more !== undefined) {
     const n = findAt(+t.dataset.more, t.dataset.id);
-    if (n) openDlg(head(n.name, 'Подробнее', n.risk) + cardDetails(n), false, true);
+    if (n) openDlg(head(n.name, 'Подробнее', n.saleNode?null:n.risk) + cardDetails(n), false, true);
   } else if (t.dataset.fines !== undefined) {
     const n = findAt(+t.dataset.fines, t.dataset.id);
     if (n) openDlg(head(n.saleNode?'Правовые условия':'Ответственность', n.name + (n.saleNode?'':' · '+D.formWho[S.form]), n.saleNode?null:n.risk) + cardLiability(n));

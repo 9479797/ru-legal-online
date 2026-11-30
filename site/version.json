@@ -41,7 +41,7 @@
     "frontend-motion.js": "0c335a2b8709541b5bd92fb2a8f69b2da72ab4ad5a2faed8637c1f8a2561ee32",
     "frontend.css": "32809a9689500a819a52d70689faa2f47112ff0c2e8a032814ec8f17e3262d01",
     "goal1-copy.js": "38bb98a421e998bc1f161add0d8827a418dc25fb3af228624a4a1d593c3465cc",
-    "index.html": "42051644d17649b382acf159590809964ac740a7adde93e12870707469019dfc",
+    "index.html": "73a301906e9e5a63327087b133ead107cad30ff9915f0176adae90274a0f49c3",
     "instagram-legal.js": "d716c7a39994c53a0f06d81551973255e88ec0e06560f06f7c260e72af282014",
     "LEGAL_REVIEW_2026-11-24.md": "e81dd87e65e24cb0aab677593ac2e2b739a6382c4921900c64505903cba9b9fa",
     "markirovka.html": "9c00877e973f1ac02ad4e005a35ae40a8ca7fcc445482701bcf2a62db00256fa",
@@ -67,8 +67,7 @@
     "checks/landing_review.test.cjs": "7a7caab9d2b19b5c7b769cfdf2d94c1c06bf0c4ee76268fe438b009946d73447",
     "sale-audit.js": "5288de8afeb864ce883f2babcfcf798d1eaa65d773f375e80da1a6ece2b402fb",
     "sale-ui.js": "0f2ab314de85b6bffcca0473e43edf017adef820bd8d4b4e9fc19b041afec681",
-    "sale-flow.js": "6f361340bc6d6b572cc7e686dc86757f07c071fee71e96d06ac9839160a5753c",
-    "ts/proverka_brauzer.py": "3b8f3df577445eb38abc410a27e391e3b4eb09b9fc3282f9ec1b7645782f5c98"
+    "sale-flow.js": "6f361340bc6d6b572cc7e686dc86757f07c071fee71e96d06ac9839160a5753c"
   },
   "canonical_main_modified": false,
   "backup_location": "reviews/ru-reklama-online/site-audit-2026-11-23/ in pravka/reklama-audit-checkpoint-2026-11",
