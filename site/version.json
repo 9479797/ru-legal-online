@@ -159,7 +159,7 @@
   "palette_source_commit": "ce3ae10d2822a8a275c9c89891bba2f0fb435093",
   "risk_top_headers": true,
   "intrinsic_select_widths": true,
-  "browser_qa": "PASS on 63cea72: wheel over cards scrolls the document in Promotion/Sale and mobile layout; scope and paths restore after reload; blogger source restrictions and separate HTML/print exports checked. Python/Node CI #46467679316 passed; package browser smoke passed in #46467679289, whose only failure was the missing review-report artifact.",
+  "browser_qa": "PASS on 4cfb6e6140d669e41970f6df72192713ae581746: wheel over cards scrolls the document in Promotion/Sale and mobile layout; scope and paths restore after reload; blogger source restrictions and separate HTML/print exports checked. Legal audit CI #46468268883 and package CI #46468268575 passed.",
   "desktop_settings_single_row": true,
   "desktop_settings_direction": "row",
   "stage_navigation": "rollback-without-scroll",
@@ -289,6 +289,11 @@
     "pr": 53
   },
   "ui_review": "Two parallel review modes share Promotion step/card/result renderer; Sale uses existing violet palette. Nested card-list scrolling removed; scope and paths persist independently. Draft UI change 2026-11-30.",
-  "ui_review_status": "DRAFT — Chromium, Python/Node and 63 source checksums passed on 63cea72; final package rerun after adding the required review report. Legal approval remains separate.",
-  "ui_review_report": "reviews/ru-reklama-online/single-advertising-workflow/2026-11-30/promotion-sale-shared-ui-DRAFT.md"
+  "ui_review_status": "DRAFT — all required CI passed on 4cfb6e6140d669e41970f6df72192713ae581746: Chromium, Python/Node, source checksums and site package. Legal approval remains separate.",
+  "ui_review_report": "reviews/ru-reklama-online/single-advertising-workflow/2026-11-30/promotion-sale-shared-ui-DRAFT.md",
+  "ui_review_ci_runs": {
+    "legal_audit": 46468268883,
+    "site_package": 46468268575,
+    "verified_commit": "4cfb6e6140d669e41970f6df72192713ae581746"
+  }
 }
