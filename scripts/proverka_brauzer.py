@@ -48,9 +48,8 @@ with sync_playwright() as p:
     pg.locator('[data-pick="1"][data-id="book-site-page"]').click()
     pg.locator('[data-pick="2"][data-id="site"]').click()
     assert pg.locator("#step-4").count() == 1, "Access route should reach the third result step"
-    pg.select_option("#scope", "sale")
-    assert "Гигиена беременности" in pg.locator("#steps").inner_text()
-    assert pg.locator('[data-sale-place="site"]').get_attribute("aria-pressed") == "true"
+    assert pg.locator("#scope").count() == 0, "Old Sale selector remains"
+    assert pg.locator("#step-4 .landing-review").count() == 1, "Destination review missing from the chosen ad route"
     pg.reload()
     assert pg.locator("#product").input_value() == "site_access", "Hosted access selection must persist"
     pg.select_option("#product", "material")
@@ -68,14 +67,18 @@ with sync_playwright() as p:
     mob.evaluate("localStorage.clear()")
     mob.reload()
     mob.select_option("#product", "site_access")
-    mob.select_option("#scope", "sale")
-    mob.locator('[data-sale-place="site"]').click()
-    assert "Гигиена беременности" in mob.locator("#steps").inner_text()
+    mob.locator('[data-pick="0"][data-id="site"]').click()
+    mob.locator('[data-pick="1"][data-id="book-site-page"]').click()
+    mob.locator('[data-pick="2"][data-id="site"]').click()
+    assert mob.locator("#step-4 .landing-review").count() == 1, "Mobile destination review missing"
     assert mob.evaluate("document.documentElement.scrollWidth <= window.innerWidth+2"), "Mobile settings overflow the viewport"
     mob.evaluate("window.__printCount=0;window.print=()=>{window.__printCount++}")
-    mob.locator('#steps [data-save="print"]').click()
+    mob.locator("[data-open-result]:visible").first.click()
+    mob.locator('dialog[open] [data-save="print"]').click()
     mob.wait_for_function("window.__printCount > 0")
     assert "Гигиена беременности" in mob.locator("#print").inner_text(), "Mobile printed report lost the product"
+    assert "Что проверить в месте назначения" in mob.locator("#print").inner_text(), "Destination requirements missing in export"
+    mob.locator("dialog[open] .x").click()
     mob.reload()
     assert mob.locator("#product").input_value() == "site_access", "Mobile product selection was not restored"
     mob.close()
@@ -89,13 +92,13 @@ with sync_playwright() as p:
             geometry = pg.evaluate("""() => {
               const fields = document.querySelector('.hero .fields');
               const bounds = fields.getBoundingClientRect();
-              const ids = ['#scope','#form','#goal','#product'];
+              const ids = ['#form','#goal','#product'];
               const visible = ids.every(id => {
                 const r = document.querySelector(id).getBoundingClientRect();
                 return r.width > 0 && r.left >= bounds.left - 2 && r.right <= bounds.right + 2;
               });
               const excerpt = document.querySelector('#book-settings .sample-with-help').getBoundingClientRect();
-              const main = ['#scope','#form','#goal'].map(id => document.querySelector(id).getBoundingClientRect());
+              const main = ['#form','#goal'].map(id => document.querySelector(id).getBoundingClientRect());
               return {
                 noHorizontalClip: fields.scrollWidth <= fields.clientWidth + 2,
                 visibleControls: visible,

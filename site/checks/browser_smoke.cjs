@@ -66,82 +66,35 @@ async function checkBackAndPersistence(page){
   assert.equal(await page.locator('#step-4').count(),1,'Full route not restored after reload');
   await page.screenshot({path:path.join(output,'desktop-restored.png'),fullPage:false});
 }
-async function checkSaleMode(page){
-  await page.locator('#scope').selectOption('sale');
-  assert.equal(await page.locator('#scope').inputValue(),'sale');
-  await page.locator('[data-sale-place="donut"]').first().click();
-  const body = await page.locator('#steps').innerText();
-  assert(body.includes('Подписка и печатный экземпляр'),'Printing/subscription mismatch was not explained');
-  await page.locator('#scope').selectOption('promotion');
-  assert.equal(await page.locator('#step-4').count(),1,'Switching back to promotion lost the route');
-}
-async function checkNewSalesSection(page){
-  await page.evaluate(()=>localStorage.clear());
+async function checkSingleAdvertisingMode(page){
+  assert.equal(await page.locator('#scope').count(),0,'The redundant Sale tab must be removed');
+  assert.equal(await page.locator('#goal option').count(),10,'All ten products/goals must remain');
+  assert.equal(await page.locator('.landing-review').count(),1,'Destination review missing from full advertising result');
+  assert((await page.locator('.landing-review').innerText()).includes('Проверка предложения'),'Product destination review absent');
+  const state=await page.evaluate(()=>JSON.parse(localStorage.getItem('skhema-state-all')));
+  assert.equal(state.scope,'promotion','Only promotion can be the active scope');
+  // Old persisted Sale state should reopen as promotion without losing a saved route.
+  await page.evaluate(()=>{const s=JSON.parse(localStorage.getItem('skhema-state-all'));s.scope='sale';localStorage.setItem('skhema-state-all',JSON.stringify(s));});
   await page.reload({waitUntil:'domcontentloaded'});
-  const goals=['presale','course','marathon','club','doula','consult','event','adsell','partner'];
-  const allGoals=['book',...goals];
-  assert.equal(await page.locator('#goal option').count(),10,'All promotion goals should be present');
-  assert.equal(await page.locator('#goal-label').innerText(),'Цель');
-  for(const goal of goals){
-    await page.locator('#goal').selectOption(goal);
-    await page.locator('#scope').selectOption('sale');
-    assert.equal(await page.locator('#scope').inputValue(),'sale','Sales tab not available for '+goal);
-    assert.equal(await page.locator('#goal-label').innerText(),'Что продаём','Sale should show product catalog');
-    assert.deepEqual(await page.locator('#goal option').evaluateAll(opts=>opts.map(x=>x.value)),allGoals,'Product list must match promotion goals');
-    assert.equal(await page.locator('#book-settings').isVisible(),false,'Book-only details must stay hidden: '+goal);
-    assert((await page.locator('[data-other-sale-place]').count())>0,'No sales places for '+goal);
-    await page.locator('[data-other-sale-place]').first().click();
-    await page.locator('[data-other-sale-mode="info"]').click();
-    assert.equal(await page.locator('#step-3').count(),1,'Sales result not shown for '+goal);
-    assert((await page.locator('#step-3').innerText()).includes('Граница проверки'),'Scope boundary absent for '+goal);
-    const state=await page.evaluate(()=>JSON.parse(localStorage.getItem('skhema-state-all')));
-    assert(state.saleByGoal[goal].place && state.saleByGoal[goal].mode==='info','Sales choice not saved for '+goal);
-    await page.locator('#scope').selectOption('promotion');
-    assert.equal(await page.locator('#goal-label').innerText(),'Цель','Promotion label not restored');
-    assert.equal(await page.locator('#steps button[data-pick="0"]').count()>0,true,'Promotion lost for '+goal);
-    await page.locator('#scope').selectOption('sale');
-    assert.equal(await page.locator('#step-3').count(),1,'Sales selection lost after switching scope for '+goal);
-  }
-  await page.reload({waitUntil:'domcontentloaded'});
-  assert.equal(await page.locator('#scope').inputValue(),'sale','Sale scope persistence lost');
-  assert.equal(await page.locator('#goal').inputValue(),'partner','Sale goal persistence lost');
-  assert.equal(await page.locator('#step-3').count(),1,'Sale state not restored on reload');
+  assert.equal(await page.locator('#scope').count(),0);
+  assert.equal(await page.locator('#step-4').count(),1,'Promotional route lost after migrating old Sale state');
+  assert((await page.locator('.landing-review').innerText()).includes('Что проверить'),'Destination context lost');
+  await page.locator('#goal').selectOption('course');
+  await selectCard(page,0,'vk');
+  await selectCard(page,1,'c-vk-post');
+  await selectCard(page,2,'csite');
+  assert.equal(await page.locator('#step-4 .landing-review[data-landing-kind="offer"]').count(),1,'Course landing check missing');
+  await page.locator('#steps [data-open-result]').first().click();
+  const dialog=page.locator('dialog[open]');
+  assert((await dialog.innerText()).includes('Проверка места назначения'),'Modal lost destination review');
+  await page.evaluate(()=>{window.print=()=>{};});
+  await dialog.locator('[data-save="print"]').click();
+  assert((await page.locator('#print').innerText()).includes('Что проверить в месте назначения'),'Export lost destination requirements');
+  await dialog.locator('.x').click();
+  // Switching goals does not resurrect former Sale mode.
   await page.locator('#goal').selectOption('book');
-  assert.equal(await page.locator('#scope').inputValue(),'sale');
-  assert.equal(await page.locator('#goal-label').innerText(),'Что продаём');
-  assert.equal(await page.locator('#book-settings').isVisible(),true);
-  assert.deepEqual(await page.locator('#product option').evaluateAll(opts=>opts.map(x=>x.value)),['material','site_access']);
-  assert((await page.locator('#steps').innerText()).includes('Где покупатель увидит ваше предложение?'),'Approved book sales UI lost');
+  assert.equal(await page.locator('#scope').count(),0);
 }
-
-async function checkSaleStructuralAndLegalContext(page){
-  await page.evaluate(()=>localStorage.clear());
-  await page.reload({waitUntil:'domcontentloaded'});
-  const samples=[
-    ['presale','prepay','Этап расчёта'],
-    ['consult','conslay','Вид услуги'],
-    ['consult','consmed','Вид услуги'],
-    ['partner','pcontract','Договорная модель'],
-    ['partner','cpanet','Посредническая модель'],
-    ['event','evstream','Место и формат предложения']
-  ];
-  for(const [goal,place,kind]of samples){
-    await page.locator('#goal').selectOption(goal);
-    await page.locator('#scope').selectOption('sale');
-    await page.locator('[data-other-sale-place="'+place+'"]').click();
-    assert((await page.locator('#step-2').innerText()).includes(kind),'Wrong sale node type: '+goal+'/'+place);
-    await page.locator('[data-other-sale-mode="partner"]').click();
-    const text=await page.locator('#step-3').innerText();
-    assert(text.includes('Правовая проверка')||text.includes('Проверка выбранной площадки'),'Context review missing: '+goal+'/'+place);
-    assert(text.includes('Статья 8 закона № 38-ФЗ'),'Conditional seller disclosure missing: '+goal+'/'+place);
-    assert(text.includes('Связь с «Продвижением»'),'Source route boundaries missing: '+goal+'/'+place);
-  }
-  // A channel transfer is not the final sale location.
-  await page.locator('#scope').selectOption('promotion');
-  const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('skhema-state-all')));
-  assert(saved.saleByGoal.partner.place==='cpanet','Sale selection lost during mode context audit');
-}
-
 async function checkInfluencerPlatforms(page){
   await page.evaluate(()=>localStorage.clear());
   await page.reload({waitUntil:'domcontentloaded'});
@@ -242,8 +195,8 @@ async function checkPresaleDraft(page){
   await page.locator('#goal').selectOption('book');
   await page.locator('#product').selectOption('site_access');
   assert(await page.locator('#format-setting').isHidden(), 'Site access must hide material format selector');
-  await page.locator('#scope').selectOption('sale');
-  assert((await page.locator('#steps').innerText()).includes('Гигиен') && await page.locator('[data-sale-place="site"]').count()>0, 'Approved site access offer lost');
+  assert.equal(await page.locator('#scope').count(),0,'Old Sale selector was not removed');
+  assert((await page.locator('#product').inputValue())==='site_access','Product access selector lost');
   await page.reload({waitUntil:'domcontentloaded'});
   assert.equal(await page.locator('#product').inputValue(),'site_access', 'Approved site-access setting must persist');
   await page.locator('#product').selectOption('material');
@@ -251,7 +204,6 @@ async function checkPresaleDraft(page){
   await page.locator('#product').selectOption('site_access');
   await page.locator('#product').selectOption('material');
   assert.equal(await page.locator('#format').inputValue(),'print','Approved material format not preserved');
-  await page.locator('#scope').selectOption('promotion');
   await page.locator('#goal').selectOption('presale');
   await page.screenshot({path:path.join(output,'presale-goal2-draft.png'),fullPage:false});
 }
@@ -310,9 +262,7 @@ async function main(){
     await page.locator('#steps button[data-pick="0"]').first().waitFor();
     await checkMainRoute(page);
     await checkBackAndPersistence(page);
-    await checkSaleMode(page);
-    await checkNewSalesSection(page);
-    await checkSaleStructuralAndLegalContext(page);
+    await checkSingleAdvertisingMode(page);
     await checkInfluencerPlatforms(page);
     await checkCriticalTerminals(page);
     await checkPresaleDraft(page);
@@ -338,7 +288,7 @@ async function main(){
       if(width===390) await page.screenshot({path:path.join(output,'mobile-home.png'),fullPage:false});
     }
     assert.deepEqual(errors,[],'Uncaught browser JavaScript errors');
-    console.log(JSON.stringify({status:'PASS',browser:'Chromium',checked:'desktop/main route/back without autoscroll/persistence/sale/mismatched product/influencer platform/8 P0/presale port/access/mobile',screenshots:4}));
+    console.log(JSON.stringify({status:'PASS',browser:'Chromium',checked:'desktop/main route/back without autoscroll/persistence/single advertising workflow/landing checks/mismatched product/influencer platform/8 P0/presale port/access/mobile',screenshots:4}));
   } catch(e){
     if(page){try{await page.screenshot({path:path.join(output,'failure.png'),fullPage:true});}catch(_e){}}
     console.error('Browser smoke FAILED:',e.stack||e);process.exitCode=1;
