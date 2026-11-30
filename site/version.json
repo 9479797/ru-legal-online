@@ -60,7 +60,7 @@
     "presale-platforms.js": "95489f041212c03d721dd340677edd3eb434ef712ba37dd46938e69ed5c93a1b",
     "presale-ui.js": "1f5448eefb24022aee452fccc7cdf9001a6302878ea32bbd1ef8e2f519ba498d",
     "checks/presale_legal.test.js": "8c017e53ec156bed57eb0640e24a2755268a773cde08cb1dbe4bf11a2ee094ae",
-    "checks/browser_smoke.cjs": "943996e49526a2138599ae5d5a7662ff67135684b119dd9f30ed0321eb4576b7",
+    "checks/browser_smoke.cjs": "3903dcfe524058af4ea21ad4b15dd1ced4d56eac415b3173d3396145aaff02fb",
     "promotion-audit.js": "71757e60b9f59f177c2691b2fab565b827f2581a3e6c3dfb2774a76dc1ba1342",
     "checks/promotion_audit.test.cjs": "db32e4c48ae367d9e8dac7ef1e461cc4164098448a82348bec5d18cd5e0d5bf5",
     "landing-review.js": "ca751b3383cca7d17bfc10dca56be391555bc1afddf74d091cc579cbb845d0c1",

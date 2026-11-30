@@ -231,7 +231,9 @@ async function checkPresaleDraft(page){
   await page.locator('#goal').selectOption('book');
   await page.locator('#product').selectOption('site_access');
   assert(await page.locator('#format-setting').isHidden(), 'Site access must hide material format selector');
-  assert.equal(await page.locator('#scope').count(),0,'Old Sale selector was not removed');
+  assert.equal(await page.locator('#scope').count(),1,'Promotion/Sale selector is missing');
+  assert.equal(await page.locator('#scope option').count(),2,'Both review modes must remain available');
+  assert.equal(await page.locator('#scope').inputValue(),'promotion','Promotion remains the default review mode');
   assert((await page.locator('#product').inputValue())==='site_access','Product access selector lost');
   await page.reload({waitUntil:'domcontentloaded'});
   assert.equal(await page.locator('#product').inputValue(),'site_access', 'Approved site-access setting must persist');
