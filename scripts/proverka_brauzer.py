@@ -48,8 +48,22 @@ with sync_playwright() as p:
     pg.locator('[data-pick="1"][data-id="book-site-page"]').click()
     pg.locator('[data-pick="2"][data-id="site"]').click()
     assert pg.locator("#step-4").count() == 1, "Access route should reach the third result step"
-    assert pg.locator("#scope").count() == 0, "Old Sale selector remains"
+    assert pg.locator("#scope").count() == 1, "Promotion/Sale selector is missing"
     assert pg.locator("#step-4 .landing-review").count() == 1, "Destination review missing from the chosen ad route"
+    pg.select_option("#scope", "sale")
+    assert pg.locator("#goal-label").inner_text() == "Что продаём"
+    pg.select_option("#goal", "course")
+    pg.locator('[data-pick="0"][data-id="csite"]').click()
+    pg.locator('[data-pick="1"][data-id="info"]').click()
+    assert pg.locator("#step-3.sale-result-step").count() == 1, "Sale result missing"
+    assert "Правовая квалификация" in pg.locator("#step-3").inner_text()
+    pg.select_option("#scope", "promotion")
+    assert pg.locator("#goal-label").inner_text() == "Что рекламируем"
+    assert pg.locator("#step-4").count() == 1, "Promotion path was not preserved"
+    pg.select_option("#scope", "sale")
+    assert pg.locator("#step-3.sale-result-step").count() == 1, "Sale path was not preserved"
+    pg.select_option("#goal", "book")
+    assert pg.locator("#step-1 .opt.sale-node").count() == 5, "Book sale destinations missing"
     pg.reload()
     assert pg.locator("#product").input_value() == "site_access", "Hosted access selection must persist"
     pg.select_option("#product", "material")

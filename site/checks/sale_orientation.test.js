@@ -1,25 +1,44 @@
-/* Regression after removing the standalone Sale tab, 30.11.2026.
- * The historical book product selection remains; sale-only navigation is gone.
+/* Two parallel review modes share one card/step renderer; Sale uses a purple accent only.
+ * Legal statuses and the Promotion route graph are not altered by this UI layer.
  */
 'use strict';
-const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
-const root=__dirname+'/../',c={window:{}};
-for(const f of ['data.js','route-matrix.js','book-ui.js','landing-review.js'])vm.runInNewContext(fs.readFileSync(root+f,'utf8'),c);
-const D=c.window.SCHEMA,L=c.window.LandingReview;
-const html=fs.readFileSync(root+'index.html','utf8');
-assert(!html.includes('id="scope"'));
-assert(!html.includes('function changeScope('));
-assert(!html.includes('data-book-scope'));
-assert(html.includes("S.scope = 'promotion'"));
-assert.equal((html.match(/id="book-settings"/g)||[]).length,1);
-assert(html.indexOf('id="book-settings"')<html.indexOf('id="steps"'));
-const S={goal:'book',scope:'promotion',format:'file',product:'site_access',sample:false,salePlace:'donut',saleChosen:true,path:['telegram','tg-reply','site']};
-const ui=c.window.BookUI.create({D,S,esc:String,curForm:()=>D.forms[0],saveBar:()=>''});
-const destination={id:'site',name:'Свой сайт'};
-assert(ui.outcome(null,destination).includes('Гигиена беременности'),'Approved hosted-access description disappeared');
-assert(!ui.outcome(null,destination).includes('data-book-scope'),'Obsolete cross-tab button remains');
-assert.equal(L.details('book','site',{product:'site_access'}).kind,'offer');
-assert.equal(L.details('book','donut',{product:'site_access'}).kind,'offer');
-assert.equal(L.classify('book','tg'),'intermediate');
-assert.equal(L.classify('book','none'),'no_purchase');
-console.log('PASS: legacy Sale UI removed, book formats and hosted-access advertisement paths remain available.');
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),path=require('node:path');
+const root=path.resolve(__dirname,'..'),ctx={window:{}};
+for(const f of ['data.js','sale-audit.js','sale-ui.js','landing-review.js','sale-flow.js'])vm.runInContext(fs.readFileSync(path.join(root,f),'utf8'),ctx,{filename:f});
+const D=ctx.window.SCHEMA,U=ctx.window.SaleUI,A=ctx.window.SaleAudit,L=ctx.window.LandingReview,F=ctx.window.SaleFlow;
+assert.equal(D.goals.length,10);
+let places=0,modeCases=0;
+for(const g of D.goals){
+ const nodes=F.build(D,g.id);assert(nodes.length>0,'No Sale options for '+g.id);places+=nodes.length;
+ for(const p of nodes){
+  assert(p.saleNode&&p.saleKind==='place'&&p.children.length===3,'Shared card structure missing '+g.id+'/'+p.id);
+  assert.equal(p.risk,'g','Sale card style must not mislabel legal risk');
+  for(const m of p.children){
+   modeCases++;
+   const d=F.inspect(D,g.id,p.id,m.id,{product:'material',format:'file'});
+   assert(d.destination?.requirement&&d.destination?.risk&&d.destination?.fix&&d.destination?.law,'Landing legal review incomplete '+g.id+'/'+p.id);
+   assert(d.modeCheck?.risk&&d.modeCheck?.fix&&d.modeCheck?.law,'Message-type review incomplete '+g.id+'/'+p.id+'/'+m.id);
+   const html=F.renderResult(D,g.id,p.id,m.id,s=>String(s),{product:'material',format:'file'});
+   const summary=F.summary(D,g.id,p.id,m.id,'ИП',{product:'material',format:'file'});
+   assert(html.includes('Правовая квалификация')&&html.includes('Что проверить и исправить'));
+   assert(summary.blocks.some(x=>x[0]==='Правовое требование'));
+   assert(summary.blocks.some(x=>x[0]==='Нормативное основание'));
+  }
+ }
+}
+assert.equal(places,28,'Five book destinations plus 23 other goal locations');
+assert.equal(modeCases,84,'Three message modes for every place/step');
+const edges=A.matrix(D,U.locations);
+assert.equal(edges.length,508,'All promotion destination handoffs must stay mapped');
+assert.equal(edges.filter(x=>x.kind==='unresolved').length,0);
+assert.equal(edges.filter(x=>x.kind==='sale').length,419);
+assert.equal(edges.filter(x=>x.kind==='intermediate').length,88);
+assert.equal(edges.filter(x=>x.kind==='no_purchase').length,1);
+assert.equal(Object.keys(L.rules).length,9);
+const html=fs.readFileSync(path.join(root,'index.html'),'utf8'),css=fs.readFileSync(path.join(root,'frontend.css'),'utf8');
+assert(html.includes('id="scope"')&&html.includes('option value="promotion"')&&html.includes('option value="sale"'));
+assert(html.includes('window.SaleFlow.renderResult')&&html.includes("S.scope === 'sale'"));
+assert(html.includes('n.saleNode ?')&&html.includes('function step('));
+assert(css.includes('.route-board.sale-board')&&css.includes('#685ad4')&&css.includes('#8A63DE'));
+assert(!html.includes('sale-choice'),'Old non-matching button grid must not return');
+console.log(JSON.stringify({status:'PASS',goals:10,places,modeCases,promotionHandoffs:edges.length,kinds:{sale:419,intermediate:88,no_purchase:1,unresolved:0}}));

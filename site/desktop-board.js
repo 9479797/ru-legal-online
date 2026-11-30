@@ -56,6 +56,23 @@
    }).filter(p=>p.children?p.children.length:isRisk(p,null,goal)===(mode==='risk'));
  }
  function decorate(host, context={}){
+   if(context.scope==='sale'){
+     const stages=[1,2].map(n=>host.querySelector('#step-'+n));
+     if(!stages[0])return;
+     const board=document.createElement('div');board.className='route-board sale-board';board.setAttribute('aria-label','Два этапа проверки предложения');
+     const titles=['Место предложения','Характер материала'];
+     stages.forEach((stage,i)=>{
+       if(!stage){stage=document.createElement('section');stage.id='step-'+(i+1);stage.className='step board-empty';stage.innerHTML='<div class="sh"><span class="num">0'+(i+1)+'</span><h2>'+titles[i]+'</h2></div><p>Сначала выберите '+(i===0?'место или этап, где представлено предложение.':'вариант места на первом шаге.')+'</p>';}
+       const title=stage.querySelector('h2');
+       if(title){title.setAttribute('aria-label',title.textContent);title.textContent=titles[i];}
+       const choices=stage.querySelector(':scope > .row:has(> .opt)');
+       if(choices){choices.classList.add('board-choices');choices.setAttribute('aria-label','Варианты: '+titles[i]);}
+       board.append(stage);
+     });
+     host.prepend(board);
+     host.querySelector('#step-3')?.classList.add('sale-result-step');
+     return;
+   }
    const stages=[1,2,3].map(n=>host.querySelector('#step-'+n));
    if(!stages[0])return;
    const board=document.createElement('div');board.className='route-board';board.setAttribute('aria-label','Обзор трёх этапов');
@@ -86,5 +103,6 @@
    const outcome=host.querySelector('#step-4');
    if(outcome){outcome.hidden=true;stages[2]?.insertAdjacentHTML('beforeend','<div class="board-result-action"><span>Связка собрана</span><button type="button" class="cta" data-open-result>Посмотреть итог</button></div>');}
  }
+
  root.DesktopBoard={platforms,isRisk,riskFirst,decorate};
 })(window);

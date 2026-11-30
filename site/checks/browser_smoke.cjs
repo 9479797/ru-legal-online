@@ -66,34 +66,38 @@ async function checkBackAndPersistence(page){
   assert.equal(await page.locator('#step-4').count(),1,'Full route not restored after reload');
   await page.screenshot({path:path.join(output,'desktop-restored.png'),fullPage:false});
 }
-async function checkSingleAdvertisingMode(page){
-  assert.equal(await page.locator('#scope').count(),0,'The redundant Sale tab must be removed');
+async function checkTwoModeUI(page){
+  assert.equal(await page.locator('#scope option').count(),2,'Both review modes must be available');
   assert.equal(await page.locator('#goal option').count(),10,'All ten products/goals must remain');
-  assert.equal(await page.locator('.landing-review').count(),1,'Destination review missing from full advertising result');
-  assert((await page.locator('.landing-review').innerText()).includes('Проверка предложения'),'Product destination review absent');
-  const state=await page.evaluate(()=>JSON.parse(localStorage.getItem('skhema-state-all')));
-  assert.equal(state.scope,'promotion','Only promotion can be the active scope');
-  // Old persisted Sale state should reopen as promotion without losing a saved route.
-  await page.evaluate(()=>{const s=JSON.parse(localStorage.getItem('skhema-state-all'));s.scope='sale';localStorage.setItem('skhema-state-all',JSON.stringify(s));});
-  await page.reload({waitUntil:'domcontentloaded'});
-  assert.equal(await page.locator('#scope').count(),0);
-  assert.equal(await page.locator('#step-4').count(),1,'Promotional route lost after migrating old Sale state');
-  assert((await page.locator('.landing-review').innerText()).includes('Что проверить'),'Destination context lost');
+  assert.equal(await page.locator('.landing-review').count(),1,'Destination review missing from promotion result');
+  assert((await page.locator('.landing-review').innerText()).includes('Проверка предложения'),'Promotion destination review absent');
   await page.locator('#goal').selectOption('course');
-  await selectCard(page,0,'vk');
-  await selectCard(page,1,'c-vk-post');
-  await selectCard(page,2,'csite');
-  assert.equal(await page.locator('#step-4 .landing-review[data-landing-kind="offer"]').count(),1,'Course landing check missing');
-  await page.locator('#steps [data-open-result]').first().click();
-  const dialog=page.locator('dialog[open]');
-  assert((await dialog.innerText()).includes('Проверка места назначения'),'Modal lost destination review');
-  await page.evaluate(()=>{window.print=()=>{};});
-  await dialog.locator('[data-save="print"]').click();
-  assert((await page.locator('#print').innerText()).includes('Что проверить в месте назначения'),'Export lost destination requirements');
-  await dialog.locator('.x').click();
-  // Switching goals does not resurrect former Sale mode.
+  await selectCard(page,0,'vk'); await selectCard(page,1,'c-vk-post'); await selectCard(page,2,'csite');
+  assert.equal(await page.locator('#step-4').count(),1,'Promotion flow changed');
+  await page.locator('#scope').selectOption('sale');
+  assert.equal(await page.locator('#goal-label').innerText(),'Что продаём');
+  assert.equal(await page.locator('body').getAttribute('data-route-scope'),'sale');
+  assert.equal(await page.locator('#step-1 .opt.sale-node').count(),2,'Course sale locations should use shared cards');
+  assert.equal(await page.locator('.route-board.sale-board').count(),1,'Sale board should use the same board renderer');
+  await selectCard(page,0,'csite'); await selectCard(page,1,'info');
+  assert.equal(await page.locator('#step-3.sale-result-step').count(),1,'Sale legal result should remain visible below the two choice columns');
+  assert((await page.locator('#step-3').innerText()).includes('Правовая квалификация'),'Sale result lacks legal qualification');
+  assert((await page.locator('#step-3').innerText()).includes('Что проверить и исправить'),'Sale result lacks practical actions');
+  const saleState=await page.evaluate(()=>JSON.parse(localStorage.getItem('skhema-state-all')));
+  assert.equal(saleState.scope,'sale'); assert.deepEqual(saleState.path,['csite','info']);
+  await page.locator('#scope').selectOption('promotion');
+  assert.equal(await page.locator('#goal-label').innerText(),'Что рекламируем');
+  assert.equal(await page.locator('#step-4').count(),1,'Promotion path was lost after switching to Sale');
+  assert.deepEqual((await page.evaluate(()=>JSON.parse(localStorage.getItem('skhema-state-all')))).path,['vk','c-vk-post','csite']);
+  await page.locator('#scope').selectOption('sale');
+  assert.equal(await page.locator('#step-3.sale-result-step').count(),1,'Sale path was not restored');
+  await page.locator('#step-3 [data-save="file"]').click();
+  assert((await page.locator('#print').innerText()).includes('Правовое требование'),'Sale export lost legal requirement');
   await page.locator('#goal').selectOption('book');
-  assert.equal(await page.locator('#scope').count(),0);
+  assert.equal(await page.locator('#book-settings').isVisible(),true);
+  assert.equal(await page.locator('#step-1 .opt.sale-node').count(),5,'Book destinations should remain five');
+  await page.locator('#scope').selectOption('promotion');
+  assert.equal(await page.locator('#step-4').count(),1,'Switching back to Promotion must preserve its independent book route');
 }
 async function checkInfluencerPlatforms(page){
   await page.evaluate(()=>localStorage.clear());
@@ -262,7 +266,7 @@ async function main(){
     await page.locator('#steps button[data-pick="0"]').first().waitFor();
     await checkMainRoute(page);
     await checkBackAndPersistence(page);
-    await checkSingleAdvertisingMode(page);
+    await checkTwoModeUI(page);
     await checkInfluencerPlatforms(page);
     await checkCriticalTerminals(page);
     await checkPresaleDraft(page);

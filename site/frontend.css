@@ -1,5 +1,5 @@
 /* Selection uses violet; legal risk retains its own stripe and label. */
-:root{--selection:light-dark(#4C43BF,#BDB7FF);--selection-bg:light-dark(#F0EEFF,#292640);--route-height:120px}
+:root{--selection:light-dark(#4C43BF,#BDB7FF);--selection-bg:light-dark(#F0EEFF,#292640);--route-height:120px;--sale-accent:#685ad4;--sale-accent-2:#8A63DE;--sale-panel:linear-gradient(120deg,#685ad4 0%,#8A63DE 100%);--sale-panel-2:linear-gradient(120deg,#5747B7 0%,#7657C9 100%);--sale-panel-3:linear-gradient(120deg,#7C54C7 0%,#A05CCB 100%)}
 body{font-size:16px}
 .geo{opacity:.35}
 .top{position:relative;z-index:6}
@@ -39,6 +39,16 @@ body{font-size:16px}
 .opt{flex:1 1 200px;max-width:260px;border:1px solid var(--line);box-shadow:none;overflow:visible}
 .opt .hd{border-radius:17px 17px 0 0;font-size:12px;letter-spacing:.03em}
 .opt.sel{border:2px solid var(--selection);background:var(--selection-bg);box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--selection);transform:none}
+body[data-route-scope="sale"] .hero{background:var(--sale-panel);box-shadow:0 16px 40px rgba(104,90,212,.25)}
+body[data-route-scope="sale"] .top::before{background:var(--sale-panel)}
+body[data-route-scope="sale"] .num{background:var(--sale-panel);-webkit-background-clip:text;background-clip:text;color:transparent}
+body[data-route-scope="sale"] .opt.sel{border-color:var(--sale-accent-2);box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--sale-accent-2)}
+body[data-route-scope="sale"] .opt.sale-node .hd{background:var(--sale-accent);color:#fff}
+body[data-route-scope="sale"] .route-board .board-choices>.opt.sale-node{border-left-color:var(--sale-accent)}
+body[data-route-scope="sale"] .crumb-index{background:var(--sale-accent)}
+.route-board.sale-board{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sale-result-step{margin-top:22px}
+.sale-result-grid .big{min-width:min(100%,300px)}
 .opt.sel .hd{border-radius:0}
 .selection-label{padding:8px 12px;border-radius:15px 15px 0 0;background:var(--selection);color:var(--bg);font-size:14px;font-weight:800}
 .bd{flex:1;gap:9px;padding:14px;box-sizing:border-box}

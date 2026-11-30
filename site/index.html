@@ -187,8 +187,9 @@ dialog::backdrop{background:rgba(20,21,34,.45)}
 
 </div>
 <div class="fields">
+<div><div class="label-help"><label for="scope">Что проверяем</label><button type="button" class="help-button" data-help="scope" aria-label="Чем отличаются продвижение и продажа" aria-haspopup="dialog">?</button></div><div class="sw"><select id="scope"><option value="promotion">Продвижение</option><option value="sale">Продажа</option></select></div></div>
 <div><label for="form">Как вы оформлены</label><div class="sw"><select id="form"></select><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4F5BD5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div>
-<div><label for="goal">Что рекламируем</label><div class="sw"><select id="goal"></select><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4F5BD5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div>
+<div><label for="goal" id="goal-label">Что рекламируем</label><div class="sw"><select id="goal"></select><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4F5BD5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div>
 <section class="note book-settings" id="book-settings" aria-label="Вид текстового продукта"><div><label for="product"><b>Вид текстового продукта</b></label><select id="product"><option value="material">Текстовые материалы</option><option value="site_access">«Гигиена беременности» — доступ к сайту</option></select></div><div id="format-setting"><label for="format"><b>Формат материала</b></label><select id="format"><option value="file">Цифровой файл</option><option value="print">Печатные материалы</option></select></div><div class="sample-with-help"><label class="sample-choice"><input type="checkbox" id="sample" aria-label="Предлагать бесплатный фрагмент перед покупкой">Бесплатный фрагмент</label><button type="button" class="help-button" data-help="sample" aria-label="Что означает бесплатный фрагмент" aria-haspopup="dialog">?</button></div></section>
 </div>
 </section>
@@ -197,6 +198,7 @@ dialog::backdrop{background:rgba(20,21,34,.45)}
 </main>
 <div id="print" aria-hidden="true"></div>
 
+<template id="scope-help"><p><b>Продвижение</b> — проверяем, как человек узнаёт о предложении: площадку, публикацию, рекламу, интеграцию и переходы.</p><p><b>Продажа</b> — проверяем место, где представлено само предложение, и характер размещённого материала: обычные сведения, отдельную рекламу или партнёрскую интеграцию.</p><p>В обоих разделах одинаковые шаги, карточки и итог. Различаются предмет проверки и цветовая тема. Оплата, возвраты и исполнение заказа сюда не входят.</p></template>
 <template id="sample-help"><p>Это часть материала, с которой человек может ознакомиться до покупки: например, две страницы памятки или одна таблица из гайда.</p><p>Включите флажок, если предлагаете такой фрагмент в выбранной связке. Если сразу предлагаете полную версию, оставьте его выключенным. В маршрутах, где фрагмент уже выбран как способ знакомства, флажок включается автоматически.</p><p>Получение фрагмента и согласие на рекламную рассылку — отдельные действия.</p></template>
 <template id="navigation-help"><p>Схема помогает проверить, как вы рассказываете о своём продукте, куда ведёте читателя и какие рекламные требования нужно учесть. Она подходит для материалов, курсов, консультаций и других онлайн-проектов.</p><p>Выберите свой статус и то, что рекламируете. Затем соберите путь: исходная площадка, способ распространения и место назначения. Для текстовых материалов отдельно уточните формат и бесплатный фрагмент.</p><ol><li><b>Площадка.</b> Выберите, где человек впервые видит материал.</li><li><b>Как вы рассказываете о материале.</b> Выберите конкретный способ: например, ответ на входящий вопрос или публикацию со ссылкой.</li><li><b>Чем заканчивается связка.</b> Выберите место, куда приходит читатель. В итоговом блоке проверяются рекламные обязанности и то, что человек увидит по выбранному переходу.</li></ol><p>На ПК три этапа расположены рядом. Чтобы собрать другой маршрут, выберите площадку в первой колонке: следующие шаги обновятся, а настройки сохранятся.</p><p></p><p>Цветная полоса показывает оценку риска, а фиолетовая рамка с галочкой — выбранную карточку. Кнопка «?» у карточки открывает пояснение с примерами, «Ответственность» — отдельный разбор ответственности.</p><p>Условия конкретной публикации нужно проверить даже для обычных вариантов. Примеры о здоровье требуют отдельной проверки объекта рекламы: книга, услуга, лекарство или БАД. Оформление и выполнение заказа относятся к сопровождению онлайн-бизнеса.</p></template>
 
@@ -232,7 +234,10 @@ dialog::backdrop{background:rgba(20,21,34,.45)}
 <script src="presale-platforms.js"></script>
 <script src="presale-ui.js"></script>
 <script src="promotion-audit.js"></script>
+<script src="sale-audit.js"></script>
+<script src="sale-ui.js"></script>
 <script src="landing-review.js"></script>
+<script src="sale-flow.js"></script>
 <script src="route-matrix.js"></script>
 <script src="book-ui.js"></script>
 <script src="card-help.js"></script>
@@ -268,8 +273,20 @@ const oldRisk = store.get('skhema-state-risk', null);
 const oldState = [oldOrdinary, oldRisk].filter(v => v && typeof v === 'object' && !Array.isArray(v))
   .sort((a,b) => (b.path?.length || 0) - (a.path?.length || 0))[0] || store.get('skhema-state', {});
 const currentState = store.get(stateKey, null);
-let S = Object.assign({ form: 'ip', goal: 'book', path: [], scope: 'promotion', format: 'file', product: 'material', sample: false, salePlace: 'site', publisher:'' },
+let S = Object.assign({ form: 'ip', goal: 'book', path: [], scope: 'promotion', pathByScope:{promotion:{},sale:{}}, format: 'file', product: 'material', sample: false, salePlace: 'site', publisher:'' },
   currentState || oldState || {});
+S.scope = S.scope === 'sale' ? 'sale' : 'promotion';
+const legacyPath = Array.isArray(S.path) ? S.path.slice() : [];
+if(!S.pathByScope || typeof S.pathByScope!=='object' || Array.isArray(S.pathByScope)) S.pathByScope={promotion:{},sale:{}};
+if(!S.pathByScope.promotion || typeof S.pathByScope.promotion!=='object') S.pathByScope.promotion={};
+if(!S.pathByScope.sale || typeof S.pathByScope.sale!=='object') S.pathByScope.sale={};
+if(!Array.isArray(S.pathByScope[S.scope][S.goal])) {
+  const savedSale=S.saleByGoal?.[S.goal];
+  S.pathByScope[S.scope][S.goal] = S.scope==='sale' && savedSale?.place && savedSale?.mode ? [savedSale.place,savedSale.mode] : legacyPath;
+}
+S.path = S.pathByScope[S.scope][S.goal].slice();
+function saveCurrentPath(){S.pathByScope[S.scope] ||= {};S.pathByScope[S.scope][S.goal]=S.path.slice();}
+function restoreCurrentPath(){S.path=Array.isArray(S.pathByScope[S.scope]?.[S.goal])?S.pathByScope[S.scope][S.goal].slice():[];}
 if (!currentState && !oldState?.goal) Object.assign(S, store.get('skhema-settings', {}));
 if(typeof S.saleChosen !== 'boolean') S.saleChosen=false;
 if (!D.forms.some((f) => f.id === S.form)) S.form = 'ip';
@@ -305,7 +322,7 @@ const routePlace = (n, k) => {
   return p;
 };
 const resolve = (n) => (n.place ? place(n.place, n.id) : n);
-const level1 = () => window.DesktopBoard?.platforms((D.start[S.goal] || []).map(resolve), 'all', S.goal) || (D.start[S.goal] || []).map(resolve);
+const level1 = () => S.scope === 'sale' ? window.SaleFlow.build(D,S.goal) : (window.DesktopBoard?.platforms((D.start[S.goal] || []).map(resolve), 'all', S.goal) || (D.start[S.goal] || []).map(resolve));
 const childrenOf = (n) => {
   if (S.goal === 'book' && n.dest && (n.uncommitted || bookUI.publicationIssue(level1().find(a => a.id === S.path[0]), n))) return null;
   return n.children ? n.children : n.dest ? window.DesktopBoard.riskFirst(n.dest.map((k) => routePlace(n, k))) : null;
@@ -324,16 +341,22 @@ function chain() {
 }
 
 function card(n, level, selected) {
-  const sel = selected === n.id;
-  return '<div class="opt ' + n.risk + (sel ? ' sel' : '') + '"' + (level===0?' data-brand="'+esc(n.id)+'"':'') + '>' +
+  const sel = selected === n.id, saleNode=!!n.saleNode;
+  const header = saleNode ? (n.saleKind==='place'?'Вариант места или этапа':'Характер материала') : (n.scenarioOnly ? (['vk','direct','rutube','site'].includes(n.id) ? 'Площадка разрешена · риск отдельного объявления' : 'Риск отдельных действий') : RL[n.risk]);
+  const footer = saleNode ? 'Правовые условия' : 'Ответственность';
+  return '<div class="opt ' + n.risk + (saleNode?' sale-node':'') + (sel ? ' sel' : '') + '"' + (level===0&&!saleNode?' data-brand="'+esc(n.id)+'"':'') + '>' +
     (sel ? '<div class="selection-label">✓ Шаг ' + (level + 1) + ' · Ваш выбор</div>' : '') +
-    '<div class="hd">' + ico(n.risk) + (n.scenarioOnly ? (['vk','direct','rutube','site'].includes(n.id) ? 'Площадка разрешена · риск отдельного объявления' : 'Риск отдельных действий') : RL[n.risk]) + '</div>' +
-    '<button class="bd" type="button" data-pick="' + level + '" data-id="' + esc(n.id) + '" aria-pressed="' + sel + '"><span class="t">' + esc(n.name) + (n.risk!=='g' ? '<span class="platform-risk '+n.risk+'">'+(n.risk==='r'?'Высокий риск':'Есть условия')+'</span>' : '') + '</span><span class="d">' + esc(n.short) + '</span></button>' +
+    '<div class="hd">' + (saleNode?'<span class="sale-card-mark" aria-hidden="true">●</span>':ico(n.risk)) + header + '</div>' +
+    '<button class="bd" type="button" data-pick="' + level + '" data-id="' + esc(n.id) + '" aria-pressed="' + sel + '"><span class="t">' + esc(n.name) + (n.risk!=='g'&&!saleNode ? '<span class="platform-risk '+n.risk+'">'+(n.risk==='r'?'Высокий риск':'Есть условия')+'</span>' : '') + '</span><span class="d">' + esc(n.short) + '</span></button>' +
     '<div class="ft"><button class="lnk" type="button" title="Подробнее: ' + esc(n.name) + '" data-more="' + level + '" data-id="' + esc(n.id) + '" aria-haspopup="dialog" aria-controls="dlg">Подробнее</button>' +
-    '<button class="lnk" type="button" title="Ответственность: ' + esc(n.name) + '" data-fines="' + level + '" data-id="' + esc(n.id) + '">' + scale + 'Ответственность</button></div></div>';
+    '<button class="lnk" type="button" title="' + footer + ': ' + esc(n.name) + '" data-fines="' + level + '" data-id="' + esc(n.id) + '">' + scale + footer + '</button></div></div>';
 }
 
 function cardDetails(n) {
+  if(n.saleNode){
+    const d=window.SaleFlow.nodeDetails(D,S.goal,n,{product:S.product,format:S.format,sample:S.sample});
+    return '<div class="guide-copy"><h4>'+esc(d.title)+'</h4>'+d.paragraphs.map(x=>'<p>'+esc(x)+'</p>').join('')+'</div>';
+  }
   const g=n.guide, h=n.instagramInfo && g ? Object.assign({editorial:true},g) : window.CardHelp.get(n);
   const paragraphs=(h.editorial ? [h.explanation] : [h.explanation,n.details]).filter((x,i,a)=>x&&a.indexOf(x)===i);
   let html='<div class="guide-copy"><h4>Что означает этот вариант</h4>'+paragraphs.map(x=>'<p>'+esc(x)+'</p>').join('');
@@ -341,16 +364,12 @@ function cardDetails(n) {
   const yes=n.here?.can||n.can, no=n.here?.cannot||n.cannot||n.why;
   if(yes?.length)html+='<h4>Что сделать</h4>'+list(yes);
   if(no?.length)html+='<h4>Чего избегать</h4>'+list(no);
-  if(n.check?.length)html+='<h4>Проверка перед размещением</h4>'+list(n.check.map(c=>c.text));
-  if(n.safer)html+='<h4>Другой вариант</h4><p>'+esc(n.safer)+'</p>';
-  if(g?.note)html+='<p class="guide-note">'+esc(g.note)+'</p>';
-  else if(h.examples?.length)html+='<p class="guide-note">Примеры показывают различие действий. Они не заменяют проверку всей публикации, площадки и условий размещения.</p>';
-  if(h.editorial && n.details && n.details!==h.explanation) html+='<details><summary>Правовые условия этого варианта</summary><p>'+esc(n.details)+'</p></details>';
-  if(g?.sources?.length)html+='<p class="guide-sources">Источники исходной карточки · сверка '+esc(g.checked)+': '+g.sources.map(x=>'<a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">'+esc(x.name)+'</a>').join(' · ')+'</p>';
+  if(h.links?.length)html+='<p>'+h.links.map(x=>'<a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">'+esc(x.name)+'</a>').join(' · ')+'</p>';
   return html+'</div>';
 }
 
 function cardLiability(n) {
+  if(n.saleNode) return '<div class="guide-copy"><p><b>Суммы штрафов не определяются по названию места или типа сообщения.</b></p><p>Сначала устанавливается, является ли конкретный материал рекламой, где он фактически размещён и кто участвует в распространении. Для рекламы отдельно проверяются содержание, допустимость ресурса, маркировка и отчётность при наличии соответствующих обязанностей.</p><p>Выбор этой карточки не подтверждает законность публикации.</p></div>';
   const rows = (n.fines || []).map(k => {
     const f = D.fines[k];
     return f ? '<div class="kv"><b>' + esc(f.title) + '</b><span>' + esc(fv(f)) + (f.verify ? ' <span class="vf" style="background:var(--soft)">сверить</span>' : '') + '</span><span class="lw">' + esc(f.law) + (f.note ? ' · ' + esc(f.note) : '') + '</span></div>' : '';
@@ -361,7 +380,7 @@ function cardLiability(n) {
 
 function step(num, title, hint, body) {
   const selected = chain()[num - 1];
-  return '<section class="step' + (selected ? ' has-selection' : '') + '" id="step-' + num + '" aria-labelledby="st-' + num + '"><div class="sh"><span class="num" aria-hidden="true">0' + num + '</span><h2 id="st-' + num + '" tabindex="-1">' + esc(title) + '</h2>' + (hint ? '<span class="hint">' + esc(hint) + '</span>' : '') + '</div>' + (num === 1 ? '<p class="restart-hint">Чтобы построить другую связку, выберите любую площадку здесь. Следующие шаги обновятся.</p>' : '') + body + '</section>';
+  return '<section class="step' + (selected ? ' has-selection' : '') + '" id="step-' + num + '" aria-labelledby="st-' + num + '"><div class="sh"><span class="num" aria-hidden="true">0' + num + '</span><h2 id="st-' + num + '" tabindex="-1">' + esc(title) + '</h2>' + (hint ? '<span class="hint">' + esc(hint) + '</span>' : '') + '</div>' + (num === 1 ? '<p class="restart-hint">' + (S.scope==='sale'?'Чтобы проверить другой вариант, выберите другое место предложения здесь.':'Чтобы построить другую связку, выберите любую площадку здесь. Следующие шаги обновятся.') + '</p>' : '') + body + '</section>';
 }
 
 /* Сумма штрафа для выбранной формы: своя строка у штрафа или колонка col этой формы */
@@ -444,8 +463,12 @@ function syncRouteLayout() {
 
 function render() {
   const goal = D.goals.find((g) => g.id === S.goal);
-  $('#legal-review-status').textContent = S.goal === 'course' ? 'Учебные маршруты цели № 3 утверждены 29.11.2026. Конкретные рекламные кампании юридически не проверены.' : goal.legal_review_state === 'partial' ? 'Юридическая проверка цели выполнена частично. Это не разрешение на размещение рекламы.' : 'Юридическая проверка цели ещё не завершена. Схема доступна как рабочий черновик.';
-  S.scope = 'promotion';
+  const sale = S.scope === 'sale';
+  $('#scope').value = S.scope;
+  $('#goal-label').textContent = sale ? 'Что продаём' : 'Что рекламируем';
+  $('#legal-review-status').textContent = sale
+    ? 'Проверяем место и форму представления предложения. Цена, ссылка и кнопка сами по себе не означают, что материал является рекламой.'
+    : (S.goal === 'course' ? 'Учебные маршруты цели № 3 утверждены 29.11.2026. Конкретные рекламные кампании юридически не проверены.' : goal.legal_review_state === 'partial' ? 'Юридическая проверка цели выполнена частично. Это не разрешение на размещение рекламы.' : 'Юридическая проверка цели ещё не завершена. Схема доступна как рабочий черновик.');
   $('#form').value = S.form;
   $('#goal').value = S.goal;
   $('#book-settings').hidden = S.goal !== 'book';
@@ -453,38 +476,43 @@ function render() {
   $('#product').value = S.product;
   $('#format-setting').hidden = S.product === 'site_access';
   $('#format').value = S.format;
-  const routeSample = !!chain()[1]?.sample;
+  const routeSample = !sale && !!chain()[1]?.sample;
   $('#sample').checked = S.sample || routeSample;
   $('#sample').disabled = routeSample;
   const form = D.forms.find((f) => f.id === S.form);
   const c = chain();
   S.path = c.map((n) => n.id);
+  S.pathByScope[S.scope] ||= {};
+  S.pathByScope[S.scope][S.goal] = S.path.slice();
   store.set(stateKey, S);
-  store.set('skhema-settings', {form:S.form,goal:S.goal,format:S.format,product:S.product,materialFormat:S.materialFormat,sample:S.sample});
-
-  $('#path-context').textContent = form.name + ' · ' + (goal.short || goal.name);
-  const labels = ['Площадка', 'Способ', 'Результат'];
+  store.set('skhema-settings', {form:S.form,goal:S.goal,scope:S.scope,format:S.format,product:S.product,materialFormat:S.materialFormat,sample:S.sample});
+  $('#path-context').textContent = form.name + ' · ' + (sale?'Продажа':'Продвижение') + ' · ' + (goal.short || goal.name);
+  const labels = sale ? ['Место предложения','Характер материала','Проверка'] : ['Площадка', 'Способ', 'Результат'];
   let crumbs = c.map((n, i) => '<li><button type="button" class="crumb" data-step-nav="' + (i + 1) + '"' + (i === c.length - 1 ? ' aria-current="step"' : '') + '><span class="crumb-index">' + (i + 1) + '</span><span><small>' + labels[i] + '</small><b>' + esc(n.name) + '</b></span></button></li>');
-  if (!c.length) crumbs = ['<li><button type="button" class="crumb empty" data-step-nav="1">Выберите площадку на шаге 1</button></li>'];
+  if (!c.length) crumbs = ['<li><button type="button" class="crumb empty" data-step-nav="1">' + (sale?'Выберите место предложения на шаге 1':'Выберите площадку на шаге 1') + '</button></li>'];
   $('#crumbs').innerHTML = crumbs.join('');
-
   let html = '';
   if (!goal.ready) {
     html = step(1, 'Где вы начинаете', '', '<div class="note"><p style="margin:0 0 12px">Схема для цели «' + esc(goal.name) + '» пока наполняется. Готовые ветки: ' + D.goals.filter((g) => g.ready).map((g) => '«' + esc(g.name) + '»').join(', ') + '.</p><button type="button" class="cta" data-goal="book">Открыть ветку «Продать текстовые материалы»</button></div>');
+  } else if (sale) {
+    const [place,mode] = c;
+    html += step(1, 'Где или в какой форме представлено предложение?', 'Выберите фактическую страницу, площадку или этап', '<div class="row">' + level1().map((n) => card(n, 0, S.path[0])).join('') + '</div>');
+    if (place) html += step(2, 'Какой материал размещён?', 'Обычные сведения, отдельная реклама или партнёрская интеграция', '<div class="row">' + childrenOf(place).map((n) => card(n, 1, S.path[1])).join('') + '</div>');
+    if (place && mode) html += step(3, 'Проверка выбранного варианта', 'Предварительная юридическая квалификация', window.SaleFlow.renderResult(D,S.goal,place.id,mode.id,esc,{product:S.product,format:S.format,sample:S.sample}) + saveBar());
   } else {
     html += step(1, goal.startTitle || 'Где вы начинаете', goal.startHint || 'цвет полосы — риск рекламы на площадке', '<div class="row">' + level1().map((n) => card(n, 0, S.path[0])).join('') + '</div>');
     const [a, b, d] = c;
     if (a && a.children) {
       const checkBlogSource = window.PromotionAudit?.supported.includes(S.goal) && a.id === 'bloggers';
-      const blogSourceChoice = checkBlogSource ? '<div class="note publication-settings"><label for="actual-blog-publisher">На какой площадке блогер опубликует материал?</label><select id="actual-blog-publisher"><option value="">Выберите площадку</option>' + (D.bookPublishers || []).map(p => '<option value="' + esc(p.id) + '"' + (window.PromotionAudit.publisherFor(S)===p.id ? ' selected' : '') + '>' + esc(p.name) + '</option>').join('') + '</select><p>Площадка публикации и место покупки курса — разные вещи. Instagram: рекламное размещение запрещено; для Telegram/YouTube действуют особые ограничения.</p></div>' : '';
+      const blogSourceChoice = checkBlogSource ? '<div class="note publication-settings"><label for="actual-blog-publisher">На какой площадке блогер опубликует материал?</label><select id="actual-blog-publisher"><option value="">Выберите площадку</option>' + (D.bookPublishers || []).map(p => '<option value="' + esc(p.id) + '"' + (window.PromotionAudit.publisherFor(S.goal)===p.id ? ' selected' : '') + '>' + esc(p.name) + '</option>').join('') + '</select><p>Площадка публикации и место покупки курса — разные вещи. Instagram: рекламное размещение запрещено; для Telegram/YouTube действуют особые ограничения.</p></div>' : '';
       html += step(2, a.nextTitle, '', (S.goal === 'book' ? bookUI.publicationChoice(a) : '') + blogSourceChoice + '<div class="row">' + a.children.map((n) => card(n, 1, S.path[1])).join('') + '</div>');
       const publicationIssue = S.goal === 'book' ? bookUI.publicationIssue(a, b) : null;
       if (S.goal === 'book' && b?.uncommitted) {
         html += step(3, 'Итог подарка без условий', '', bookUI.giftOutcome(b) + saveBar());
       } else if (publicationIssue) {
         html += step(3, publicationIssue.title, '', bookUI.publicationNotice(a, b) + saveBar());
-      } else if (b && b.dest && window.PromotionAudit?.requiresPublisher(S.goal, a, b) && window.PromotionAudit.publisherStatus(window.PromotionAudit.publisherFor(S)).blocked) {
-        const status = window.PromotionAudit.publisherStatus(window.PromotionAudit.publisherFor(S));
+      } else if (b && b.dest && window.PromotionAudit?.requiresPublisher(S.goal, a, b) && window.PromotionAudit.publisherStatus(window.PromotionAudit.publisherFor(S.goal)).blocked) {
+        const status = window.PromotionAudit.publisherStatus(window.PromotionAudit.publisherFor(S.goal));
         html += step(3, 'Проверка фактической площадки блогера', '', '<div class="note attention" data-route-blocked="true"><p>' + esc(status.message) + '</p><p>Измените выбор площадки в шаге 2, чтобы продолжить. Это не запрет на любую деятельность блогера.</p></div>');
       } else if (b && b.dest) {
         const destinationHint = S.goal === 'book' ? (b.republish ? 'где публикуете копию' : b.transfer ? 'куда переводите аудиторию' : b.id === 'tg-bot' ? 'где размещено предложение' : 'какой результат нужен: информация, переход или предложение') : S.goal === 'presale' ? presaleUI.hint(b) : goal.destHint || 'где продаёте';
@@ -500,13 +528,14 @@ function render() {
     }
   }
   $('#steps').innerHTML = html;
-  document.body.dataset.routeScope = 'promotion';
+  document.body.dataset.routeScope = S.scope;
   window.SettingsLayout.fit();
-  window.DesktopBoard.decorate($('#steps'),{goal:S.goal,platform:S.path[0]});
+  window.DesktopBoard.decorate($('#steps'),{goal:S.goal,platform:S.path[0],scope:S.scope});
   requestAnimationFrame(syncRouteLayout);
-  $('#legal').textContent = (S.goal === 'presale' ? 'Версия сайта v20.8: схема предпродажи курса утверждена 29.11.2026; модель доступа к сайту сохранена. ' : S.goal === 'course' ? 'Схема v20.8 с утверждённой целью № 3 «Готовый курс» (29.11.2026). ' : 'Версия сайта v20.7 утверждена 29.11.2026. ') + 'Статус юридической проверки цели: ' + (goal.legal_review_state === 'partial' ? 'частичная юридическая проверка' : 'юридическая проверка не завершена') + '. Техническая готовность маршрута не означает юридического разрешения. Проверка места назначения встроена в итог маршрута; её наличие не подтверждает законность реальной кампании. Статус материала зависит от содержания, площадки, даты и участников. Это разбор, а не юридическое заключение.';
+  $('#legal').textContent = sale
+    ? 'Режим «Продажа» проверяет место и характер представления предложения. Он не заменяет проверку исходной рекламы и не охватывает оплату, кассовые чеки, оферту, возвраты и исполнение заказа. Технический результат не является разрешением конкретной публикации.'
+    : (S.goal === 'presale' ? 'Версия сайта v20.8: схема предпродажи курса утверждена 29.11.2026; модель доступа к сайту сохранена. ' : S.goal === 'course' ? 'Схема v20.8 с утверждённой целью № 3 «Готовый курс» (29.11.2026). ' : 'Версия сайта v20.7 утверждена 29.11.2026. ') + 'Статус юридической проверки цели: ' + (goal.legal_review_state === 'partial' ? 'частичная юридическая проверка' : 'юридическая проверка не завершена') + '. Техническая готовность маршрута не означает юридического разрешения. Проверка места назначения встроена в итог маршрута; её наличие не подтверждает законность реальной кампании. Статус материала зависит от содержания, площадки, даты и участников. Это разбор, а не юридическое заключение.';
 }
-
 /* Итог для печати, PDF или текстового файла */
 function saveBar() {
   return '<div class="savebar"><button type="button" class="cta" data-save="print">Сохранить итог: печать или PDF</button><button type="button" class="wbtn" data-save="file">Скачать итог файлом</button><span class="savemsg" role="status"></span></div>';
@@ -515,6 +544,7 @@ function saveBar() {
 function summaryParts() {
   const goal = D.goals.find((g) => g.id === S.goal);
   const [a, b, d] = chain();
+  if(S.scope==='sale' && a && b) return window.SaleFlow.summary(D,S.goal,a.id,b.id,curForm().name,{product:S.product,format:S.format,sample:S.sample});
   if (S.goal === 'presale' && b && d) { const out = presaleUI.summary(b, d, curForm().name, a); out.blocks.push(...(window.LandingReview?.summaryBlocks(S.goal,d.id,{product:S.product,format:S.format}) || [])); return out; }
   const F = (keys) => [...new Set(keys)].map((k) => D.fines[k]).filter(Boolean).map((f) => f.title + ': ' + fv(f) + ' (' + f.law + ')' + (f.verify ? ' — сверить' : ''));
   const publication = S.goal === 'book' ? bookUI.publicationInfo(a, b) : null;
@@ -648,7 +678,7 @@ document.addEventListener('click', (e) => {
   }
   const help = e.target.closest('[data-help]');
   if (help) {
-    const topic = {sample:['Что такое бесплатный фрагмент','sample-help'], navigation:['О схеме и как пользоваться','navigation-help']}[help.dataset.help];
+    const topic = {scope:['Чем отличаются продвижение и продажа','scope-help'],sample:['Что такое бесплатный фрагмент','sample-help'], navigation:['О схеме и как пользоваться','navigation-help']}[help.dataset.help];
     if(topic) openDlg(head(topic[0]) + document.getElementById(topic[1]).innerHTML);
     return;
   }
@@ -682,7 +712,7 @@ document.addEventListener('click', (e) => {
     if (n) openDlg(head(n.name, 'Подробнее', n.risk) + cardDetails(n), false, true);
   } else if (t.dataset.fines !== undefined) {
     const n = findAt(+t.dataset.fines, t.dataset.id);
-    if (n) openDlg(head('Ответственность', n.name + ' · ' + D.formWho[S.form], n.risk) + cardLiability(n));
+    if (n) openDlg(head(n.saleNode?'Правовые условия':'Ответственность', n.name + (n.saleNode?'':' · '+D.formWho[S.form]), n.saleNode?null:n.risk) + cardLiability(n));
   } else if (t.dataset.crumb !== undefined) {
     S.path = S.path.slice(0, +t.dataset.crumb);
     render();
@@ -727,9 +757,10 @@ document.addEventListener('change', e => {
 });
 $('#form').innerHTML = D.forms.map((f) => '<option value="' + f.id + '">' + esc(f.name) + '</option>').join('');
 $('#goal').innerHTML = D.goals.map((g) => '<option value="' + g.id + '">' + esc(g.name) + '</option>').join('');
-$('#form').value = S.form; $('#goal').value = S.goal;
+$('#scope').value=S.scope; $('#form').value = S.form; $('#goal').value = S.goal;
+$('#scope').addEventListener('change',(e)=>{saveCurrentPath();S.scope=e.target.value==='sale'?'sale':'promotion';restoreCurrentPath();render();});
 $('#form').addEventListener('change', (e) => { S.form = e.target.value; render(); });
-$('#goal').addEventListener('change', (e) => { S.goal = e.target.value; S.path = []; render(); });
+$('#goal').addEventListener('change', (e) => { saveCurrentPath(); S.goal = e.target.value; restoreCurrentPath(); render(); });
 
 $('#format').addEventListener('change', e => {
   S.format = e.target.value === 'print' ? 'print' : 'file';
