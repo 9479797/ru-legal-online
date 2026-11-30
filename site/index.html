@@ -501,15 +501,15 @@ function render() {
     const [a, b, d] = c;
     if (a && a.children) {
       const checkBlogSource = window.PromotionAudit?.supported.includes(S.goal) && a.id === 'bloggers';
-      const blogSourceChoice = checkBlogSource ? '<div class="note publication-settings"><label for="actual-blog-publisher">На какой площадке блогер опубликует материал?</label><select id="actual-blog-publisher"><option value="">Выберите площадку</option>' + (D.bookPublishers || []).map(p => '<option value="' + esc(p.id) + '"' + (window.PromotionAudit.publisherFor(S.goal)===p.id ? ' selected' : '') + '>' + esc(p.name) + '</option>').join('') + '</select><p>Площадка публикации и место покупки курса — разные вещи. Instagram: рекламное размещение запрещено; для Telegram/YouTube действуют особые ограничения.</p></div>' : '';
+      const blogSourceChoice = checkBlogSource ? '<div class="note publication-settings"><label for="actual-blog-publisher">На какой площадке блогер опубликует материал?</label><select id="actual-blog-publisher"><option value="">Выберите площадку</option>' + (D.bookPublishers || []).map(p => '<option value="' + esc(p.id) + '"' + (window.PromotionAudit.publisherFor(S)===p.id ? ' selected' : '') + '>' + esc(p.name) + '</option>').join('') + '</select><p>Площадка публикации и место покупки курса — разные вещи. Instagram: рекламное размещение запрещено; для Telegram/YouTube действуют особые ограничения.</p></div>' : '';
       html += step(2, a.nextTitle, '', (S.goal === 'book' ? bookUI.publicationChoice(a) : '') + blogSourceChoice + '<div class="row">' + a.children.map((n) => card(n, 1, S.path[1])).join('') + '</div>');
       const publicationIssue = S.goal === 'book' ? bookUI.publicationIssue(a, b) : null;
       if (S.goal === 'book' && b?.uncommitted) {
         html += step(3, 'Итог подарка без условий', '', bookUI.giftOutcome(b) + saveBar());
       } else if (publicationIssue) {
         html += step(3, publicationIssue.title, '', bookUI.publicationNotice(a, b) + saveBar());
-      } else if (b && b.dest && window.PromotionAudit?.requiresPublisher(S.goal, a, b) && window.PromotionAudit.publisherStatus(window.PromotionAudit.publisherFor(S.goal)).blocked) {
-        const status = window.PromotionAudit.publisherStatus(window.PromotionAudit.publisherFor(S.goal));
+      } else if (b && b.dest && window.PromotionAudit?.requiresPublisher(S.goal, a, b) && window.PromotionAudit.publisherStatus(window.PromotionAudit.publisherFor(S)).blocked) {
+        const status = window.PromotionAudit.publisherStatus(window.PromotionAudit.publisherFor(S));
         html += step(3, 'Проверка фактической площадки блогера', '', '<div class="note attention" data-route-blocked="true"><p>' + esc(status.message) + '</p><p>Измените выбор площадки в шаге 2, чтобы продолжить. Это не запрет на любую деятельность блогера.</p></div>');
       } else if (b && b.dest) {
         const destinationHint = S.goal === 'book' ? (b.republish ? 'где публикуете копию' : b.transfer ? 'куда переводите аудиторию' : b.id === 'tg-bot' ? 'где размещено предложение' : 'какой результат нужен: информация, переход или предложение') : S.goal === 'presale' ? presaleUI.hint(b) : goal.destHint || 'где продаёте';
