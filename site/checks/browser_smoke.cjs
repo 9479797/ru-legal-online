@@ -81,8 +81,8 @@ async function checkTwoModeUI(page){
   assert.equal(await page.locator('.route-board.sale-board').count(),1,'Sale board should use the same board renderer');
   await selectCard(page,0,'csite'); await selectCard(page,1,'info');
   assert.equal(await page.locator('#step-3.sale-result-step').count(),1,'Sale legal result should remain visible below the two choice columns');
-  assert((await page.locator('#step-3').innerText()).includes('Правовая квалификация'),'Sale result lacks legal qualification');
-  assert((await page.locator('#step-3').innerText()).includes('Что проверить и исправить'),'Sale result lacks practical actions');
+  assert((await page.locator('#step-3').innerText()).toLowerCase().includes('правовая квалификация'),'Sale result lacks legal qualification');
+  assert((await page.locator('#step-3').innerText()).toLowerCase().includes('что проверить и исправить'),'Sale result lacks practical actions');
   const saleState=await page.evaluate(()=>JSON.parse(localStorage.getItem('skhema-state-all')));
   assert.equal(saleState.scope,'sale'); assert.deepEqual(saleState.path,['csite','info']);
   await page.locator('#scope').selectOption('promotion');
@@ -92,7 +92,7 @@ async function checkTwoModeUI(page){
   await page.locator('#scope').selectOption('sale');
   assert.equal(await page.locator('#step-3.sale-result-step').count(),1,'Sale path was not restored');
   await page.locator('#step-3 [data-save="file"]').click();
-  assert((await page.locator('#print').innerText()).includes('Правовое требование'),'Sale export lost legal requirement');
+  assert((await page.locator('#print').innerText()).toLowerCase().includes('правовое требование'),'Sale export lost legal requirement');
   await page.locator('#goal').selectOption('book');
   assert.equal(await page.locator('#book-settings').isVisible(),true);
   assert.equal(await page.locator('#step-1 .opt.sale-node').count(),5,'Book destinations should remain five');

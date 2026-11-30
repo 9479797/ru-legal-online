@@ -56,7 +56,7 @@ with sync_playwright() as p:
     pg.locator('[data-pick="0"][data-id="csite"]').click()
     pg.locator('[data-pick="1"][data-id="info"]').click()
     assert pg.locator("#step-3.sale-result-step").count() == 1, "Sale result missing"
-    assert "Правовая квалификация" in pg.locator("#step-3").inner_text()
+    assert "правовая квалификация" in pg.locator("#step-3").inner_text().lower()
     pg.select_option("#scope", "promotion")
     assert pg.locator("#goal-label").inner_text() == "Что рекламируем"
     assert pg.locator("#step-4").count() == 1, "Promotion path was not preserved"

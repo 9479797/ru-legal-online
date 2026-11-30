@@ -207,3 +207,5 @@ footer{max-width:1680px;padding:0 24px}.version-note{padding:10px 16px;margin-bo
 @media (min-width:900px) {
   .hero .fields { flex-wrap:wrap; overflow-x:visible; }
 }
+
+@media(max-width:1049px){.route-board.sale-board{grid-template-columns:1fr}}
