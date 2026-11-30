@@ -114,8 +114,17 @@ async function checkTwoModeUI(page){
   assert.deepEqual((await page.evaluate(()=>JSON.parse(localStorage.getItem('skhema-state-all')))).path,['vk','c-vk-post','csite']);
   await page.locator('#scope').selectOption('sale');
   assert.equal(await page.locator('#step-3.sale-result-step').count(),1,'Sale path was not restored');
-  await page.locator('#step-3 [data-save="file"]').click();
-  assert((await page.locator('#print').innerText()).toLowerCase().includes('правовое требование'),'Sale export lost legal requirement');
+  const [saleDownload] = await Promise.all([
+    page.waitForEvent('download'),
+    page.locator('#step-3 [data-save="file"]').click()
+  ]);
+  const saleFilePath = await saleDownload.path();
+  assert(saleFilePath,'Sale HTML export did not create a downloadable file');
+  const saleFile = await fs.promises.readFile(saleFilePath,'utf8');
+  assert(saleFile.toLowerCase().includes('правовое требование'),'Sale HTML export lost legal requirement');
+  await page.evaluate(()=>{window.print=()=>{};});
+  await page.locator('#step-3 [data-save="print"]').click();
+  assert((await page.locator('#print').innerText()).toLowerCase().includes('правовое требование'),'Sale print export lost legal requirement');
   await page.locator('#goal').selectOption('book');
   assert.equal(await page.locator('#book-settings').isVisible(),true);
   assert.equal(await page.locator('#step-1 .opt.sale-node').count(),5,'Book destinations should remain five');
