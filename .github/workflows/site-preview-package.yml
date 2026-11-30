@@ -63,7 +63,7 @@ jobs:
           test -f site/youtube-funnels.js
           test -f site/data.js
           cd site
-          zip -q -r ../reklama-site-goal3-promotion-audit-DRAFT-2026-11-29.zip . -x '*.DS_Store'
+          zip -q -r ../reklama-site-single-advertising-DRAFT-2026-11-30.zip . -x '*.DS_Store'
       - name: Upload legal audit work package
         uses: actions/upload-artifact@v4
         with:
@@ -81,7 +81,7 @@ jobs:
       - name: Upload site package
         uses: actions/upload-artifact@v4
         with:
-          name: reklama-site-goal3-promotion-audit-DRAFT-2026-11-29
+          name: reklama-site-single-advertising-DRAFT-2026-11-30
           path: site/
           if-no-files-found: error
           retention-days: 30
