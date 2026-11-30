@@ -4,7 +4,7 @@
 'use strict';
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),path=require('node:path');
 const root=path.resolve(__dirname,'..'),ctx={window:{}};
-for(const f of ['data.js','sale-audit.js','sale-ui.js','landing-review.js','sale-flow.js'])vm.runInNewContext(fs.readFileSync(path.join(root,f),'utf8'),ctx,{filename:f});
+for(const f of ['data.js','instagram-legal.js','consult-legal.js','youtube-funnels.js','telegram-funnels.js','p0-legal-review.js','presale-legal.js','presale-platforms.js','promotion-audit.js','landing-review.js','sale-audit.js','sale-ui.js','sale-flow.js'])vm.runInNewContext(fs.readFileSync(path.join(root,f),'utf8'),ctx,{filename:f});
 const D=ctx.window.SCHEMA,U=ctx.window.SaleUI,A=ctx.window.SaleAudit,L=ctx.window.LandingReview,F=ctx.window.SaleFlow;
 assert.equal(D.goals.length,10);
 let places=0,modeCases=0;

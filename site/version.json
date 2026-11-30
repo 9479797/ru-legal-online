@@ -25,7 +25,7 @@
     "checks/proverka_skhemy.js": "a5e269b276122e8149065fa3e683e1fe2e8b4311a896f62251212d44ea6c268f",
     "checks/route_matrix.test.js": "5dcaf1a836702131e8d79433e43376e26042dfd3b9b49767a190a65568492d42",
     "checks/route_mode.test.js": "697beacec7b621db64d9608f36091aa51cbb11ceb752696f6ebea4b3d4ac634b",
-    "checks/sale_orientation.test.js": "c6107df8bf1388114c0d51b011aaaa1322c30bd5a2d2b7fed69036bedd962d12",
+    "checks/sale_orientation.test.js": "b18ee2575e0a7e834c366f31d04904092f62c3a6ce13e0939e8285c04f3ced1f",
     "checks/stage_navigation.test.js": "fcb2b95e000455086ff419eed59601c7e6262ec09c6def476e00d6e53453900d",
     "consult-legal.js": "365e7c02b18c4dfb10c93f25a4c5da92db86ede881e1e1150e69e3371a9e557f",
     "data.js": "518aae3aed98566768fc5db44ef19cfb5c711382bc08698da6cae0ca89e91934",
