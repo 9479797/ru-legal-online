@@ -1,5 +1,5 @@
 {
-  "site_version": "Approved v20.8 promotion base + two parallel modes (shared UI renderer) DRAFT 2026-11-30",
+  "site_version": "Unified advertising workflow — merged to main 2026-12-02",
   "published_url": null,
   "synchronized_at": "2026-12-02",
   "files": {
@@ -51,7 +51,7 @@
     "TASKS.md": "a88c330df8e38403c70e50d764ee3f7fefe7189fd12f32349458bfc751261249",
     "telegram-funnels.js": "a7062e7dce716dfedf719486ba9667a52d9affe75dd5069ad92f08f7a87312d0",
     "youtube-funnels.js": "7b08f5fa66254135dcf5dab9bc833ec255ddf8307211117009e1ad82789ec9da",
-    "version.json": "13cc290cd7db9235ff3a4b83c5c85a384bc9d3990a34739b21240362f06b39c0",
+    "version.json": "4e28280b0d1879e03ec4d9f0210e1e9fd604b9d759983a65c32ebff7277f19ba",
     "checks/legal_corrections_2026-11-29.test.js": "f33ea876dad691d7b23e0d2ce2a4722cb7d59b6d73f159e5d04d0e16a3623ba0",
     "checks/site_access_v20_7.test.js": "d526ac40e4366b3d925b7bb43f93702c52c24d80b3c2b90e23dd32a6e615b1a4",
     "presale-legal.js": "83cb8b695eab1cfc78663270bcfda9d6c84c42de768cb620d70ad656016bcc6c",
@@ -70,7 +70,7 @@
   "source_ref": "main",
   "source_commit_before_manifest": "780dd64573aea0701116078921a78e37cb3ee82f",
   "previous_published_url_unverified": "https://reklama-frontend.gulfopt.chatgpt.site",
-  "publish_status": "Черновик: UI «Продвижение» и «Продажа» используют общие шаги и карточки; Sale имеет фиолетовую тему. Все технические CI проверки пройдены; PR № 53 не объединён, публикация не разрешена.",
+  "publish_status": "Merged to main 2026-12-02. External deployment is not confirmed. Legal status of individual goals and campaigns remains subject to separate review.",
   "drive_site_folder": "https://drive.google.com/drive/folders/10BkTBIjl9sIcI2GvyHU4arxgByXkQ8gp",
   "drive_archive_file": "https://drive.google.com/file/d/1wj8ZOuR3gQXj6l0GB7iBGcxM_LvKuLtF/view",
   "drive_preview_file": null,
@@ -83,8 +83,8 @@
     "site_access": "GitHub Actions #46243074005 (Python/Node/Chromium) и #46243074019 (сборка, SHA-256, Chromium) прошли успешно на утверждённом коммите PR № 45 cfcb1dcef651d35375ab821edbd5a990a0832a8a.",
     "presale": "На PR № 48 успешно завершены проверки №46245693753 и №46245693780: Chromium, Python/Node, маршруты и SHA-256. Финальная метка v20.8 подтверждается отдельными CI проверками служебного PR.",
     "goal3": "Перед утверждением успешно прошли Chromium, Node и технические юридические проверки в PR № 51 (Github Actions #46254999433 и #46254999483); проверки повторяются на метаданных утверждённого выпуска.",
-    "single_advertising_path": "508/508 destinations classifiable, 23 legal rules present, Promotion/Sale mode state persists independently per goal; 10 goals, 28 Sale place options, 84 message cases; Node regression PASS on 4cfb6e6140d669e41970f6df72192713ae581746.",
-    "sale_ui": "PASS on 4cfb6e6140d669e41970f6df72192713ae581746: shared step/card renderer; 10 goals, 28 place/step options, 84 message modes; separate violet accent; risk colors preserved; no nested card scrollers; wheel-over-card and scope persistence regressions pass.",
+    "single_advertising_path": "PASS: 10 goals; 508/508 handoffs classifiable (419 offer, 88 intermediate, 1 no-purchase); 23 landing rules; 28 place/step options; 84 message cases. Merged to main 2026-12-02.",
+    "sale_ui": "Merged to main 2026-12-02: shared Promotion renderer; side accent borders removed; document-level scrolling retained; browser and Node/Python checks passed.",
     "ui_review_report": "reviews/ru-reklama-online/single-advertising-workflow/2026-11-30/promotion-sale-shared-ui-DRAFT.md"
   },
   "note": "Product format setting remains for book; no sale execution, checkout, contracts, returns or backend are implemented.",

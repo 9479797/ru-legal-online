@@ -1,6 +1,6 @@
 {
-  "version": "2026-11-29-v20.8-goal3-promotion-approved",
-  "status": "Утверждены учебные схемы продвижения целей № 1 «Продажа текстовых материалов», № 2 «Предпродажа курса» и № 3 «Готовый онлайн-курс» по состоянию на 29.11.2026. Утверждение цели № 3 касается маршрутов и юридических формулировок PR № 51, но не означает разрешения конкретной рекламы или завершения проверки реальных кампаний. Техническая реализация платного доступа и продаж не подтверждена.",
+  "version": "2026-12-02-single-advertising-workflow",
+  "status": "Единая учебная схема рекламного маршрута объединена и перенесена в main 02.12.2026. Проверка конечного назначения встроена в итог связки. Это не является юридическим разрешением конкретной рекламной кампании; фактические публикации, площадки, роли и маркировка проверяются отдельно.",
   "base_repository": "9479797/ru-legal-online",
   "base_commit": "60bf80361bd757522656631eb45ddb19cc1cee88",
   "old_book_links_preserved": 56,
@@ -189,14 +189,14 @@
     "platform": "ChatGPT site",
     "deployment_status": "Not deployed; changes are in working branch"
   },
-  "working_branch": "work/sale-nine-goals-foundation-2026-11-29",
-  "pull_request": "https://github.com/9479797/ru-legal-online/pull/43",
-  "main_merged": false,
-  "last_checked": "2026-11-30",
+  "working_branch": "main",
+  "pull_request": "https://github.com/9479797/ru-legal-online/pull/53",
+  "main_merged": true,
+  "last_checked": "2026-12-02",
   "site_backup_drive_folder": "https://drive.google.com/drive/folders/10BkTBIjl9sIcI2GvyHU4arxgByXkQ8gp",
   "working_preview_file": "reklama-site-v20.7-2026-11-28-preview.html",
   "working_archive": "reklama_site_v20.8_goal3_promotion_APPROVED_2026-11-29.zip",
-  "sync_state": "Основа v20.8 утверждена и находится в main. Черновые правовые поправки цели №3 и сквозных P0 находятся только в рабочей ветке work/promotion-goal3-legal-fixes-2026-11-29; не объединены и не опубликованы.",
+  "sync_state": "PR #53 объединён в main 02.12.2026. Единый маршрут и проверка назначения доступны в исходниках main; внешняя публикация/деплой не подтверждены. Правовые статусы целей и конкретных кампаний сохраняются отдельно.",
   "youtube_methods": 14,
   "tiktok_methods": 15,
   "checksum_scheme": "SHA-256 UTF-8 source files in working branch (excluding version.json and sync-manifest.json to avoid self-reference)",
@@ -279,21 +279,24 @@
   "goal3_approval_date": "2026-11-29",
   "goal3_approval_scope": "Учебные маршруты и исправления PR № 51; правовой статус конкретной рекламной публикации, аудитории, договора, лицензии, ОРД/ЕРИР проверяется отдельно",
   "single_advertising_workflow": {
-    "status": "DRAFT — not approved/merged",
-    "date": "2026-11-30",
+    "status": "MERGED 2026-12-02 — единый интерфейс и проверка конечного назначения; юридическая оценка конкретных рекламных кампаний остаётся отдельной.",
+    "date": "2026-12-02",
     "landing_legal_rules": 23,
     "promotion_handoffs": 508,
     "goal_count": 10,
     "book_formats_preserved": true,
     "legacy_sale_state": "Separate Promotion/Sale mode state persisted independently per goal; restored on reload",
-    "pr": 53
+    "pr": 53,
+    "main_merged": true,
+    "merge_commit": "d861ac1ca57dd203206e81080730082a211b98d2"
   },
   "ui_review": "Two parallel review modes share Promotion step/card/result renderer; Sale uses existing violet palette. Nested card-list scrolling removed; scope and paths persist independently. Draft UI change 2026-11-30.",
-  "ui_review_status": "DRAFT — all required CI passed on 4cfb6e6140d669e41970f6df72192713ae581746: Chromium, Python/Node, source checksums and site package. Legal approval remains separate.",
+  "ui_review_status": "MERGED to main 2026-12-02. UI merge does not approve every goal's legal status or any specific advertisement.",
   "ui_review_report": "reviews/ru-reklama-online/single-advertising-workflow/2026-11-30/promotion-sale-shared-ui-DRAFT.md",
   "ui_review_ci_runs": {
     "legal_audit": 46468268883,
     "site_package": 46468268575,
     "verified_commit": "4cfb6e6140d669e41970f6df72192713ae581746"
-  }
+  },
+  "merge_commit": "d861ac1ca57dd203206e81080730082a211b98d2"
 }
