@@ -32,6 +32,23 @@ async function selectCard(page, stage, id){
   assert.equal(await el.count(),1,'Missing or duplicate card: '+stage+'/'+id);
   await el.click({timeout:15000});
 }
+async function assertPageScrollsOverCard(page,label){
+  await page.evaluate(()=>window.scrollTo(0,0));
+  const target=page.locator('.route-board .board-choices .opt .bd').first();
+  await target.waitFor({state:'visible'});
+  const box=await target.boundingBox();
+  assert(box&&box.width>0&&box.height>0,label+': first card is not visible');
+  const before=await page.evaluate(()=>window.scrollY);
+  await page.mouse.move(box.x+Math.min(box.width/2,80),box.y+Math.min(box.height/2,12));
+  await page.mouse.wheel(0,520);
+  await page.waitForTimeout(120);
+  const after=await page.evaluate(()=>window.scrollY);
+  assert(after>before,label+': wheel over a card must scroll the document, not trap inside the card list');
+  const style=await target.evaluate(el=>{const list=el.closest('.board-choices');const s=getComputedStyle(list);return {overflowY:s.overflowY,maxHeight:s.maxHeight};});
+  assert.equal(style.overflowY,'visible',label+': card list must not become a nested scroll container');
+  assert.equal(style.maxHeight,'none',label+': card list must not have a fixed height');
+  await page.evaluate(()=>window.scrollTo(0,0));
+}
 async function checkMainRoute(page){
   await selectCard(page,0,'site');
   await selectCard(page,1,'book-site-page');
@@ -66,14 +83,53 @@ async function checkBackAndPersistence(page){
   assert.equal(await page.locator('#step-4').count(),1,'Full route not restored after reload');
   await page.screenshot({path:path.join(output,'desktop-restored.png'),fullPage:false});
 }
-async function checkSaleMode(page){
+async function checkTwoModeUI(page){
+  await page.setViewportSize({width:1440,height:620});
+  assert.equal(await page.locator('#scope option').count(),2,'Both review modes must be available');
+  assert.equal(await page.locator('#goal option').count(),10,'All ten products/goals must remain');
+  assert.equal(await page.locator('.landing-review').count(),1,'Destination review missing from promotion result');
+  assert((await page.locator('.landing-review').innerText()).includes('Проверка предложения'),'Promotion destination review absent');
+  await page.locator('#goal').selectOption('course');
+  await selectCard(page,0,'vk'); await selectCard(page,1,'c-vk-post'); await selectCard(page,2,'csite');
+  assert.equal(await page.locator('#step-4').count(),1,'Promotion flow changed');
+  await assertPageScrollsOverCard(page,'Promotion');
   await page.locator('#scope').selectOption('sale');
-  assert.equal(await page.locator('#scope').inputValue(),'sale');
-  await page.locator('[data-sale-place="donut"]').first().click();
-  const body = await page.locator('#steps').innerText();
-  assert(body.includes('Подписка и печатный экземпляр'),'Printing/subscription mismatch was not explained');
+  assert.equal(await page.locator('#goal-label').innerText(),'Что продаём');
+  assert.equal(await page.locator('body').getAttribute('data-route-scope'),'sale');
+  assert.equal(await page.locator('#step-1 .opt.sale-node').count(),2,'Course sale locations should use shared cards');
+  assert.equal(await page.locator('.route-board.sale-board').count(),1,'Sale board should use the same board renderer');
+  await selectCard(page,0,'csite'); await selectCard(page,1,'info');
+  assert.equal(await page.locator('#step-3.sale-result-step').count(),1,'Sale legal result should remain visible below the two choice columns');
+  assert((await page.locator('#step-3').innerText()).toLowerCase().includes('правовая квалификация'),'Sale result lacks legal qualification');
+  assert((await page.locator('#step-3').innerText()).toLowerCase().includes('что проверить и исправить'),'Sale result lacks practical actions');
+  await assertPageScrollsOverCard(page,'Sale');
+  const saleState=await page.evaluate(()=>JSON.parse(localStorage.getItem('skhema-state-all')));
+  assert.equal(saleState.scope,'sale'); assert.deepEqual(saleState.path,['csite','info']);
+  await page.reload({waitUntil:'domcontentloaded'});
+  assert.equal(await page.locator('#scope').inputValue(),'sale','Sale mode was not restored after reload');
+  assert.equal(await page.locator('#step-3.sale-result-step').count(),1,'Sale path was not restored after reload');
   await page.locator('#scope').selectOption('promotion');
-  assert.equal(await page.locator('#step-4').count(),1,'Switching back to promotion lost the route');
+  assert.equal(await page.locator('#goal-label').innerText(),'Что рекламируем');
+  assert.equal(await page.locator('#step-4').count(),1,'Promotion path was lost after switching to Sale');
+  assert.deepEqual((await page.evaluate(()=>JSON.parse(localStorage.getItem('skhema-state-all')))).path,['vk','c-vk-post','csite']);
+  await page.locator('#scope').selectOption('sale');
+  assert.equal(await page.locator('#step-3.sale-result-step').count(),1,'Sale path was not restored');
+  const [saleDownload] = await Promise.all([
+    page.waitForEvent('download'),
+    page.locator('#step-3 [data-save="file"]').click()
+  ]);
+  const saleFilePath = await saleDownload.path();
+  assert(saleFilePath,'Sale HTML export did not create a downloadable file');
+  const saleFile = await fs.promises.readFile(saleFilePath,'utf8');
+  assert(saleFile.toLowerCase().includes('правовое требование'),'Sale HTML export lost legal requirement');
+  await page.evaluate(()=>{window.print=()=>{};});
+  await page.locator('#step-3 [data-save="print"]').click();
+  assert((await page.locator('#print').innerText()).toLowerCase().includes('правовое требование'),'Sale print export lost legal requirement');
+  await page.locator('#goal').selectOption('book');
+  assert.equal(await page.locator('#book-settings').isVisible(),true);
+  assert.equal(await page.locator('#step-1 .opt.sale-node').count(),5,'Book destinations should remain five');
+  await page.locator('#scope').selectOption('promotion');
+  assert.equal(await page.locator('#step-4').count(),1,'Switching back to Promotion must preserve its independent book route');
 }
 async function checkInfluencerPlatforms(page){
   await page.evaluate(()=>localStorage.clear());
@@ -175,8 +231,10 @@ async function checkPresaleDraft(page){
   await page.locator('#goal').selectOption('book');
   await page.locator('#product').selectOption('site_access');
   assert(await page.locator('#format-setting').isHidden(), 'Site access must hide material format selector');
-  await page.locator('#scope').selectOption('sale');
-  assert((await page.locator('#steps').innerText()).includes('Гигиен') && await page.locator('[data-sale-place="site"]').count()>0, 'Approved site access offer lost');
+  assert.equal(await page.locator('#scope').count(),1,'Promotion/Sale selector is missing');
+  assert.equal(await page.locator('#scope option').count(),2,'Both review modes must remain available');
+  assert.equal(await page.locator('#scope').inputValue(),'promotion','Promotion remains the default review mode');
+  assert((await page.locator('#product').inputValue())==='site_access','Product access selector lost');
   await page.reload({waitUntil:'domcontentloaded'});
   assert.equal(await page.locator('#product').inputValue(),'site_access', 'Approved site-access setting must persist');
   await page.locator('#product').selectOption('material');
@@ -184,7 +242,6 @@ async function checkPresaleDraft(page){
   await page.locator('#product').selectOption('site_access');
   await page.locator('#product').selectOption('material');
   assert.equal(await page.locator('#format').inputValue(),'print','Approved material format not preserved');
-  await page.locator('#scope').selectOption('promotion');
   await page.locator('#goal').selectOption('presale');
   await page.screenshot({path:path.join(output,'presale-goal2-draft.png'),fullPage:false});
 }
@@ -243,7 +300,7 @@ async function main(){
     await page.locator('#steps button[data-pick="0"]').first().waitFor();
     await checkMainRoute(page);
     await checkBackAndPersistence(page);
-    await checkSaleMode(page);
+    await checkTwoModeUI(page);
     await checkInfluencerPlatforms(page);
     await checkCriticalTerminals(page);
     await checkPresaleDraft(page);
@@ -266,10 +323,16 @@ async function main(){
         };
       });
       assert(!navigation.overflow && navigation.visible,'Mobile header controls clipped at '+width+'px');
-      if(width===390) await page.screenshot({path:path.join(output,'mobile-home.png'),fullPage:false});
+      if(width===390) {
+        await page.setViewportSize({width,height:620});
+        await assertPageScrollsOverCard(page,'Mobile');
+        await page.setViewportSize({width,height:844});
+        await page.screenshot({path:path.join(output,'mobile-home.png'),fullPage:false});
+      }
     }
+    await page.setViewportSize({width:1440,height:900});
     assert.deepEqual(errors,[],'Uncaught browser JavaScript errors');
-    console.log(JSON.stringify({status:'PASS',browser:'Chromium',checked:'desktop/main route/back without autoscroll/persistence/sale/mismatched product/influencer platform/8 P0/presale port/access/mobile',screenshots:4}));
+    console.log(JSON.stringify({status:'PASS',browser:'Chromium',checked:'desktop/main route/back without autoscroll/persistence/single advertising workflow/landing checks/mismatched product/influencer platform/8 P0/presale port/access/mobile',screenshots:4}));
   } catch(e){
     if(page){try{await page.screenshot({path:path.join(output,'failure.png'),fullPage:true});}catch(_e){}}
     console.error('Browser smoke FAILED:',e.stack||e);process.exitCode=1;

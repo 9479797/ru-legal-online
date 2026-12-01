@@ -10,6 +10,24 @@ from playwright.sync_api import sync_playwright
 
 SITE = pathlib.Path(__file__).resolve().parent.parent / "site"
 errs = []
+
+def assert_page_scrolls_over_card(page, label):
+    page.evaluate("window.scrollTo(0,0)")
+    card = page.locator(".route-board .board-choices .opt .bd").first
+    card.wait_for(state="visible")
+    box = card.bounding_box()
+    assert box and box["width"] > 0 and box["height"] > 0, f"{label}: first card is not visible"
+    before = page.evaluate("window.scrollY")
+    page.mouse.move(box["x"] + min(box["width"] / 2, 80), box["y"] + min(box["height"] / 2, 12))
+    page.mouse.wheel(0, 520)
+    page.wait_for_timeout(120)
+    after = page.evaluate("window.scrollY")
+    assert after > before, f"{label}: wheel over a card must scroll the document"
+    style = card.evaluate("(el) => { const s=getComputedStyle(el.closest('.board-choices')); return {overflow:s.overflowY,maxHeight:s.maxHeight}; }")
+    assert style["overflow"] == "visible" and style["maxHeight"] == "none", f"{label}: nested card scroller remains: {style}"
+    page.evaluate("window.scrollTo(0,0)")
+
+
 with sync_playwright() as p:
     exe = shutil.which("google-chrome")
     b = p.chromium.launch(executable_path=exe, args=["--no-sandbox"]) if exe else p.chromium.launch()
@@ -48,9 +66,37 @@ with sync_playwright() as p:
     pg.locator('[data-pick="1"][data-id="book-site-page"]').click()
     pg.locator('[data-pick="2"][data-id="site"]').click()
     assert pg.locator("#step-4").count() == 1, "Access route should reach the third result step"
+    assert pg.locator("#scope").count() == 1, "Promotion/Sale selector is missing"
+    assert pg.locator("#step-4 .landing-review").count() == 1, "Destination review missing from the chosen ad route"
+    # Save a separate course route in Promotion before switching the scope.
+    pg.select_option("#scope", "promotion")
+    pg.select_option("#goal", "course")
+    pg.locator('[data-pick="0"][data-id="vk"]').click()
+    pg.locator('[data-pick="1"][data-id="c-vk-post"]').click()
+    pg.locator('[data-pick="2"][data-id="csite"]').click()
+    assert pg.locator("#step-4").count() == 1, "Promotion course route setup failed"
+    pg.set_viewport_size({"width": 1280, "height": 620})
+    assert_page_scrolls_over_card(pg, "Promotion")
+    pg.set_viewport_size({"width": 1280, "height": 900})
     pg.select_option("#scope", "sale")
-    assert "Гигиена беременности" in pg.locator("#steps").inner_text()
-    assert pg.locator('[data-sale-place="site"]').get_attribute("aria-pressed") == "true"
+    assert pg.locator("#goal-label").inner_text() == "Что продаём"
+    pg.locator('[data-pick="0"][data-id="csite"]').click()
+    pg.locator('[data-pick="1"][data-id="info"]').click()
+    assert pg.locator("#step-3.sale-result-step").count() == 1, "Sale result missing"
+    assert "правовая квалификация" in pg.locator("#step-3").inner_text().lower()
+    pg.set_viewport_size({"width": 1280, "height": 620})
+    assert_page_scrolls_over_card(pg, "Sale")
+    pg.set_viewport_size({"width": 1280, "height": 900})
+    pg.select_option("#scope", "promotion")
+    assert pg.locator("#goal-label").inner_text() == "Что рекламируем"
+    assert pg.locator("#step-4").count() == 1, "Promotion course path was not preserved"
+    pg.select_option("#scope", "sale")
+    assert pg.locator("#step-3.sale-result-step").count() == 1, "Sale path was not preserved"
+    pg.reload()
+    assert pg.locator("#scope").input_value() == "sale", "Sale mode was not restored after reload"
+    assert pg.locator("#step-3.sale-result-step").count() == 1, "Sale path was not restored after reload"
+    pg.select_option("#goal", "book")
+    assert pg.locator("#step-1 .opt.sale-node").count() == 5, "Book sale destinations missing"
     pg.reload()
     assert pg.locator("#product").input_value() == "site_access", "Hosted access selection must persist"
     pg.select_option("#product", "material")
@@ -68,14 +114,21 @@ with sync_playwright() as p:
     mob.evaluate("localStorage.clear()")
     mob.reload()
     mob.select_option("#product", "site_access")
-    mob.select_option("#scope", "sale")
-    mob.locator('[data-sale-place="site"]').click()
-    assert "Гигиена беременности" in mob.locator("#steps").inner_text()
+    mob.locator('[data-pick="0"][data-id="site"]').click()
+    mob.locator('[data-pick="1"][data-id="book-site-page"]').click()
+    mob.locator('[data-pick="2"][data-id="site"]').click()
+    assert mob.locator("#step-4 .landing-review").count() == 1, "Mobile destination review missing"
+    mob.set_viewport_size({"width": 390, "height": 620})
+    assert_page_scrolls_over_card(mob, "Mobile")
+    mob.set_viewport_size({"width": 390, "height": 844})
     assert mob.evaluate("document.documentElement.scrollWidth <= window.innerWidth+2"), "Mobile settings overflow the viewport"
     mob.evaluate("window.__printCount=0;window.print=()=>{window.__printCount++}")
-    mob.locator('#steps [data-save="print"]').click()
+    mob.locator("[data-open-result]:visible").first.click()
+    mob.locator('dialog[open] [data-save="print"]').click()
     mob.wait_for_function("window.__printCount > 0")
     assert "Гигиена беременности" in mob.locator("#print").inner_text(), "Mobile printed report lost the product"
+    assert "Что проверить в месте назначения" in mob.locator("#print").inner_text(), "Destination requirements missing in export"
+    mob.locator("dialog[open] .x").click()
     mob.reload()
     assert mob.locator("#product").input_value() == "site_access", "Mobile product selection was not restored"
     mob.close()
@@ -89,13 +142,13 @@ with sync_playwright() as p:
             geometry = pg.evaluate("""() => {
               const fields = document.querySelector('.hero .fields');
               const bounds = fields.getBoundingClientRect();
-              const ids = ['#scope','#form','#goal','#product'];
+              const ids = ['#form','#goal','#product'];
               const visible = ids.every(id => {
                 const r = document.querySelector(id).getBoundingClientRect();
                 return r.width > 0 && r.left >= bounds.left - 2 && r.right <= bounds.right + 2;
               });
               const excerpt = document.querySelector('#book-settings .sample-with-help').getBoundingClientRect();
-              const main = ['#scope','#form','#goal'].map(id => document.querySelector(id).getBoundingClientRect());
+              const main = ['#form','#goal'].map(id => document.querySelector(id).getBoundingClientRect());
               return {
                 noHorizontalClip: fields.scrollWidth <= fields.clientWidth + 2,
                 visibleControls: visible,

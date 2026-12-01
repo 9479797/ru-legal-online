@@ -88,7 +88,7 @@ window.BookUI = {
     }
     function pathway(items) { return '<ol class="journey-path">' + items.map(t => '<li>' + esc(t) + '</li>').join('') + '</ol>'; }
     function navigation() {
-      return '<div class="journey-nav"><button type="button" class="wbtn" data-book-scope="'+(S.scope==='promotion'?'sale':'promotion')+'">'+(S.scope==='promotion'?'Посмотреть условия в месте продажи':'Вернуться к собранной связке')+'</button></div><p class="sub">'+(S.scope==='promotion'?'Откроется раздел «Продажа». Если вы выбрали конкретное место заказа, оно сохранится.':'Откроется выбор площадки и способа продвижения. Ранее выбранная связка сохранится.')+'</p>';
+      return '<p class="sub">Результат этого шага не всегда является местом заказа. Проверьте фактическое предложение и рекламные условия в итоговом блоке выбранной связки.</p>';
     }
     function buyerExample(p) {
       if(siteAccess()) return placeId(p)==='site'
@@ -105,7 +105,7 @@ window.BookUI = {
     function boundaryNote() { return '<details class="scope-help"><summary>Что ещё нужно проверить перед приёмом оплаты</summary><p>Эта схема объясняет публикации и описание предложения. Она не подключает оплату и не оформляет документы за продавца. До запуска отдельно проверьте условия покупки и возврата, способ оплаты, выдачу нужного покупателю документа и работу с его данными.</p></details>'; }
 
     function outcome(b, p) {
-      if (nonPurchase(b, p)) return box(placeId(p) === 'none' ? 'Результат без перехода к покупке' : 'Результат: переход к информации', '<p>' + esc(placeId(p) === 'none' ? (/promo/.test(b?.id || '') ? 'Человек ознакомился с условиями участия в розыгрыше. Покупка в этот результат не включена.' : 'Человек получил ответ или полезную информацию. Переход к заказу в этот результат не включён.') : 'Человек открывает «' + p.name + '». Здесь маршрут перехода заканчивается. Сам по себе переход не означает покупку. Для проверки предложения выберите раздел «Продажа» и фактическое место заказа.') + '</p><p>' + esc(b?.routeConditions?.[placeId(p)] || '') + '</p>' + navigation());
+      if (nonPurchase(b, p)) return box(placeId(p) === 'none' ? 'Результат без перехода к покупке' : 'Результат: переход к информации', '<p>' + esc(placeId(p) === 'none' ? (/promo/.test(b?.id || '') ? 'Человек ознакомился с условиями участия в розыгрыше. Покупка в этот результат не включена.' : 'Человек получил ответ или полезную информацию. Переход к заказу в этот результат не включён.') : 'Человек открывает «' + p.name + '». Здесь маршрут перехода заканчивается. Сам по себе переход не означает покупку. Фактическое место заказа нужно подтвердить отдельно; переход в информационный канал не является покупкой.') + '</p><p>' + esc(b?.routeConditions?.[placeId(p)] || '') + '</p>' + navigation());
       if (incompatible(p)) return box('Подписка и печатный экземпляр — разные продукты', '<p>Донат открывает доступ к материалам. Для заказа и доставки печатных материалов выберите другое место продажи.</p>' + navigation());
       const q = verification(p, b);
       if (q) return verificationBox(q) + exampleBox(p) + ((S.sample || b?.sample) ? box('Бесплатный фрагмент', list(sampleItems(p))) : '') + navigation();
@@ -120,7 +120,7 @@ window.BookUI = {
       const chosen=S.saleChosen!==false;
       const origin=(D.start.book||[]).find(n=>n.id===S.path?.[0]);
       const method=origin?.children?.find(n=>n.id===S.path?.[1]);
-      const context=box(chosen?'Вы проверяете предложение: '+selected()[1]:'Выберите, где размещено предложение', '<p>'+esc(origin&&method?'Вы перешли из связки: '+origin.name+' → '+method.name+'.':'Вы открыли раздел проверки предложения в месте продажи.')+'</p><p>Здесь разбираем описание материала, цену и условия, которые увидит покупатель.</p><button type="button" class="wbtn" data-book-scope="promotion">Вернуться к собранной связке</button>', 'sale-context');
+      const context=box(chosen?'Вы проверяете предложение: '+selected()[1]:'Выберите, где размещено предложение', '<p>'+esc(origin&&method?'Вы перешли из связки: '+origin.name+' → '+method.name+'.':'Вы открыли раздел проверки предложения в месте продажи.')+'</p><p>Здесь разбираем описание материала, цену и условия, которые увидит покупатель.</p><p class="sub">Этот сценарий сохранён как архивный расчёт; рекламная схема доступна на главной странице.</p>', 'sale-context');
       const cards = channels.map(([id, title, desc]) => '<button type="button" class="sale-choice' + (chosen && selected()[0] === id ? ' chosen' : '') + '" data-sale-place="' + id + '" aria-pressed="' + (chosen && selected()[0] === id) + '"><b>' + esc(title) + '</b><span>' + esc(desc) + '</span></button>').join('');
       const choices=box('Где покупатель увидит ваше предложение?', (siteAccess() ? '<p>Для «Гигиены беременности» основное место предложения и получения доступа — собственный сайт. Возможности сторонних сервисов отдельно не подтверждены.</p>' : '<p>Выберите сайт, каталог, подписку или бота. После выбора ниже появятся пояснение и пример для этого места.</p>') + '<div class="sale-choices">' + cards + '</div>');
       if(!chosen) return context + choices;

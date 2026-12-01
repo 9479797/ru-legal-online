@@ -49,6 +49,8 @@ jobs:
           node site/checks/site_access_v20_7.test.js
           node site/checks/presale_legal.test.js
           node site/checks/promotion_audit.test.cjs
+          node site/checks/landing_review.test.cjs
+          node site/checks/sale_orientation.test.js
       - name: Compile Python test scripts
         run: python3 -m py_compile scripts/proverka.py scripts/proverka_brauzer.py scripts/sravnit_tekst.py scripts/proverka_kontrolnyh_summ.py scripts/test_proverka_kontrolnyh_summ.py
       - name: Verify registered normative text checksums

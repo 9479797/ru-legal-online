@@ -24,6 +24,10 @@ jobs:
         run: node site/checks/presale_legal.test.js
       - name: Verify targeted promotion legal review (goals 3–10)
         run: node site/checks/promotion_audit.test.cjs
+      - name: Verify single advertising flow and all 508 handoffs
+        run: |
+          node site/checks/landing_review.test.cjs
+          node site/checks/sale_orientation.test.js
       - name: Run real Chromium browser smoke test
         run: |
           npm install --no-save --no-package-lock playwright@1.57.0
@@ -59,7 +63,7 @@ jobs:
           test -f site/youtube-funnels.js
           test -f site/data.js
           cd site
-          zip -q -r ../reklama-site-goal3-promotion-audit-DRAFT-2026-11-29.zip . -x '*.DS_Store'
+          zip -q -r ../reklama-site-promotion-sale-shared-ui-DRAFT-2026-11-30.zip . -x '*.DS_Store'
       - name: Upload legal audit work package
         uses: actions/upload-artifact@v4
         with:
@@ -67,10 +71,17 @@ jobs:
           path: reviews/ru-reklama-online/site-route-audit/2026-11-28/
           if-no-files-found: error
           retention-days: 30
+      - name: Upload single advertising workflow legal review
+        uses: actions/upload-artifact@v4
+        with:
+          name: single-advertising-legal-review-DRAFT-2026-11-30
+          path: reviews/ru-reklama-online/single-advertising-workflow/2026-11-30/promotion-sale-shared-ui-DRAFT.md
+          if-no-files-found: error
+          retention-days: 30
       - name: Upload site package
         uses: actions/upload-artifact@v4
         with:
-          name: reklama-site-goal3-promotion-audit-DRAFT-2026-11-29
+          name: reklama-site-promotion-sale-shared-ui-DRAFT-2026-11-30
           path: site/
           if-no-files-found: error
           retention-days: 30

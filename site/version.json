@@ -7,7 +7,7 @@
   "added_book_links": 30,
   "remaining_goals_not_audited": 7,
   "files": {
-    "book-ui.js": "2ca66f213517ec0b2214c02972556f9f27930f97f7abef5c18126ba7796f11ac",
+    "book-ui.js": "ab770c66a66a75d18f1b9d0e9ab81d36de50e467471750bc2dd342cc71502199",
     "card-help.js": "259add8eb7e56392064eb575625b9a7a83e19744cfabd7d8b54b8cd7994961ac",
     "CHANGELOG.local.md": "4b72f490c940853cc631e8ec1deaddf49d15bbbf72136f47131bd2265fc42347",
     "changes-v3-v4.patch": "1c1a0799728b8645e4f5f17c0f579c73192766893ba58e621674d2abf95c9bd7",
@@ -25,11 +25,11 @@
     "checks/proverka_skhemy.js": "a5e269b276122e8149065fa3e683e1fe2e8b4311a896f62251212d44ea6c268f",
     "checks/route_matrix.test.js": "5dcaf1a836702131e8d79433e43376e26042dfd3b9b49767a190a65568492d42",
     "checks/route_mode.test.js": "697beacec7b621db64d9608f36091aa51cbb11ceb752696f6ebea4b3d4ac634b",
-    "checks/sale_orientation.test.js": "422141ff558613a57bbb10358c3c8178892fb92f68de267ef116ecd242708afa",
+    "checks/sale_orientation.test.js": "e88b707de4d369fd53670d237aba1a4e4f43c3433c74ed73e33fe0bbab6e596e",
     "checks/stage_navigation.test.js": "fcb2b95e000455086ff419eed59601c7e6262ec09c6def476e00d6e53453900d",
     "consult-legal.js": "365e7c02b18c4dfb10c93f25a4c5da92db86ede881e1e1150e69e3371a9e557f",
     "data.js": "518aae3aed98566768fc5db44ef19cfb5c711382bc08698da6cae0ca89e91934",
-    "desktop-board.js": "82b838b310ac7867f3428abc8cd824e341bb6cc9683c55cc6e02d0319dc155f1",
+    "desktop-board.js": "27e5d047fba353fd1e5b836db5b5d25b50e749a02f1e1fc39d105a3e430d0c4c",
     "docs/AUDIT_DIRECT_BLOGGERS_BOOK_2026-11-24.md": "ee7f73acd8bae55a754302c7e0716053c0b6bc1a274b68aedb175c769319e725",
     "docs/AUDIT_GOAL1_RESULTS_2026-11-24.md": "b1d0cd23b4bf79265f1abdc61170e9648c62c98d29e16f88d04f9f551379df36",
     "docs/AUDIT_INSTAGRAM_TELEGRAM_BOOK_2026-11-24.md": "cae767aa55639bcc17cca3830783936667fd05b04c19b09ccf27edc1e502a2a4",
@@ -39,9 +39,9 @@
     "docs/AUDIT_YOUTUBE_TIKTOK_BOOK_2026-11-24.md": "9f50009de772dfb32b0b3f591011d6592feb4d455bd058ab8972aaf54ff887e4",
     "docs/plan-skhemy.md": "c663b96e6309b7802bc19e5264fb2d4c1240f9bad135209f9294a23ec753a784",
     "frontend-motion.js": "0c335a2b8709541b5bd92fb2a8f69b2da72ab4ad5a2faed8637c1f8a2561ee32",
-    "frontend.css": "52aabf1be16ca8908779a1ecba833ece7ab241d7fe292b489926874921503ad1",
+    "frontend.css": "b42ba091e9f11a1521d2e4933c6abfd773d85b6975b917313ab59ea911d755ec",
     "goal1-copy.js": "38bb98a421e998bc1f161add0d8827a418dc25fb3af228624a4a1d593c3465cc",
-    "index.html": "1a5d7c580d537ece740ad9931a0468f74d4fb4749c4578f9e54b3d1b2fb4503a",
+    "index.html": "f53d8c79ce862b5b0d3635693825a46d90f2eece14d3eae9194ed8ebc1f9b154",
     "instagram-legal.js": "d716c7a39994c53a0f06d81551973255e88ec0e06560f06f7c260e72af282014",
     "LEGAL_REVIEW_2026-11-24.md": "e81dd87e65e24cb0aab677593ac2e2b739a6382c4921900c64505903cba9b9fa",
     "markirovka.html": "9c00877e973f1ac02ad4e005a35ae40a8ca7fcc445482701bcf2a62db00256fa",
@@ -60,11 +60,16 @@
     "presale-platforms.js": "95489f041212c03d721dd340677edd3eb434ef712ba37dd46938e69ed5c93a1b",
     "presale-ui.js": "1f5448eefb24022aee452fccc7cdf9001a6302878ea32bbd1ef8e2f519ba498d",
     "checks/presale_legal.test.js": "8c017e53ec156bed57eb0640e24a2755268a773cde08cb1dbe4bf11a2ee094ae",
-    "checks/browser_smoke.cjs": "92337b66c5a2bd2e1edfae5de1f8ec5e05e01f4b641a7b29f023eb7f11c2ba85",
+    "checks/browser_smoke.cjs": "3903dcfe524058af4ea21ad4b15dd1ced4d56eac415b3173d3396145aaff02fb",
     "promotion-audit.js": "71757e60b9f59f177c2691b2fab565b827f2581a3e6c3dfb2774a76dc1ba1342",
-    "checks/promotion_audit.test.cjs": "db32e4c48ae367d9e8dac7ef1e461cc4164098448a82348bec5d18cd5e0d5bf5"
+    "checks/promotion_audit.test.cjs": "db32e4c48ae367d9e8dac7ef1e461cc4164098448a82348bec5d18cd5e0d5bf5",
+    "landing-review.js": "ca751b3383cca7d17bfc10dca56be391555bc1afddf74d091cc579cbb845d0c1",
+    "checks/landing_review.test.cjs": "7a7caab9d2b19b5c7b769cfdf2d94c1c06bf0c4ee76268fe438b009946d73447",
+    "sale-audit.js": "5288de8afeb864ce883f2babcfcf798d1eaa65d773f375e80da1a6ece2b402fb",
+    "sale-ui.js": "0f2ab314de85b6bffcca0473e43edf017adef820bd8d4b4e9fc19b041afec681",
+    "sale-flow.js": "6f361340bc6d6b572cc7e686dc86757f07c071fee71e96d06ac9839160a5753c"
   },
-  "canonical_main_modified": true,
+  "canonical_main_modified": false,
   "backup_location": "reviews/ru-reklama-online/site-audit-2026-11-23/ in pravka/reklama-audit-checkpoint-2026-11",
   "observed_main_at_save": "ba831ada323a7fa7f712d24db6f5115df1aad4e3",
   "approved_route_refinements": [
@@ -73,8 +78,7 @@
     "ROUTE03"
   ],
   "active_scopes": [
-    "promotion",
-    "sale"
+    "promotion"
   ],
   "vk_cards": 11,
   "approved_vk_additions": [
@@ -150,18 +154,18 @@
   "desktop_qa": "Browser: VK 11 actions, reply/site result dialog, risk page and red scenario, saved page selections",
   "visible_card_descriptions": true,
   "platform_colors": false,
-  "sale_orientation": true,
+  "sale_orientation": "Sale is a parallel review mode using the same Promotion card/step/result renderer, with a separate violet accent. Independent state is preserved per goal and mode. UI draft 30.11.2026; no Sale legal approval.",
   "density_toggle": false,
   "palette_source_commit": "ce3ae10d2822a8a275c9c89891bba2f0fb435093",
   "risk_top_headers": true,
   "intrinsic_select_widths": true,
-  "browser_qa": "Chromium UI pass 29.11.2026: selected routes, return without autoscroll, localStorage restore, sale mode, influencer platform choice, 8 P0 terminals, 320/390/430 px. CI run 46200748916; release metadata updated without change to route logic.",
+  "browser_qa": "PASS on 4cfb6e6140d669e41970f6df72192713ae581746: wheel over cards scrolls the document in Promotion/Sale and mobile layout; scope and paths restore after reload; blogger source restrictions and separate HTML/print exports checked. Legal audit CI #46468268883 and package CI #46468268575 passed.",
   "desktop_settings_single_row": true,
   "desktop_settings_direction": "row",
   "stage_navigation": "rollback-without-scroll",
   "route_links_new_tabs": false,
   "sample_inline_help": true,
-  "card_selection_scroll": false,
+  "card_selection_scroll": true,
   "reviewed_goal_count": 10,
   "reviewed_route_count": 379,
   "review_scope": "Распределение путей между вкладками, а не полный юридический аудит всех публикаций; в Instagram сведения о своих продуктах отделены от рекламы",
@@ -185,10 +189,10 @@
     "platform": "ChatGPT site",
     "deployment_status": "Not deployed; changes are in working branch"
   },
-  "working_branch": "work/presale-v20-8-port-from-main-2026-11-29",
+  "working_branch": "work/sale-nine-goals-foundation-2026-11-29",
   "pull_request": "https://github.com/9479797/ru-legal-online/pull/43",
-  "main_merged": true,
-  "last_checked": "2026-11-29",
+  "main_merged": false,
+  "last_checked": "2026-11-30",
   "site_backup_drive_folder": "https://drive.google.com/drive/folders/10BkTBIjl9sIcI2GvyHU4arxgByXkQ8gp",
   "working_preview_file": "reklama-site-v20.7-2026-11-28-preview.html",
   "working_archive": "reklama_site_v20.8_goal3_promotion_APPROVED_2026-11-29.zip",
@@ -238,7 +242,7 @@
   "site_access_ci_run": "https://github.com/9479797/ru-legal-online/actions/runs/46243074005",
   "site_access_visual_qa": "Принята пользователем 29.11.2026; проверены изображения desktop/mobile. Исправлено обрезание панели при 1024–1440 px. Автоматические проверки GitHub Actions #46243074005 и #46243074019 успешны.",
   "site_access_merge_commit": "4ea7f753a099c2a59f216eece1210709e90b6018",
-  "work_base_commit": "0b397f44addc9e04afbb314320696f853b9154b2",
+  "work_base_commit": "fc22788e0cf31e3a0637bec1decf8305f88c7c92",
   "goal2_approved": true,
   "goal2_main_merged": true,
   "goal2_review_date": "2026-11-29",
@@ -273,5 +277,23 @@
     "adsell_restricted_sixteen": "Telegram/YouTube не отображаются безусловно зелёным"
   },
   "goal3_approval_date": "2026-11-29",
-  "goal3_approval_scope": "Учебные маршруты и исправления PR № 51; правовой статус конкретной рекламной публикации, аудитории, договора, лицензии, ОРД/ЕРИР проверяется отдельно"
+  "goal3_approval_scope": "Учебные маршруты и исправления PR № 51; правовой статус конкретной рекламной публикации, аудитории, договора, лицензии, ОРД/ЕРИР проверяется отдельно",
+  "single_advertising_workflow": {
+    "status": "DRAFT — not approved/merged",
+    "date": "2026-11-30",
+    "landing_legal_rules": 23,
+    "promotion_handoffs": 508,
+    "goal_count": 10,
+    "book_formats_preserved": true,
+    "legacy_sale_state": "Separate Promotion/Sale mode state persisted independently per goal; restored on reload",
+    "pr": 53
+  },
+  "ui_review": "Two parallel review modes share Promotion step/card/result renderer; Sale uses existing violet palette. Nested card-list scrolling removed; scope and paths persist independently. Draft UI change 2026-11-30.",
+  "ui_review_status": "DRAFT — all required CI passed on 4cfb6e6140d669e41970f6df72192713ae581746: Chromium, Python/Node, source checksums and site package. Legal approval remains separate.",
+  "ui_review_report": "reviews/ru-reklama-online/single-advertising-workflow/2026-11-30/promotion-sale-shared-ui-DRAFT.md",
+  "ui_review_ci_runs": {
+    "legal_audit": 46468268883,
+    "site_package": 46468268575,
+    "verified_commit": "4cfb6e6140d669e41970f6df72192713ae581746"
+  }
 }
