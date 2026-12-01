@@ -44,7 +44,6 @@ body[data-route-scope="sale"] .top::before{background:var(--sale-panel)}
 body[data-route-scope="sale"] .num{background:var(--sale-panel);-webkit-background-clip:text;background-clip:text;color:transparent}
 body[data-route-scope="sale"] .opt.sel{border-color:var(--sale-accent-2);box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--sale-accent-2)}
 body[data-route-scope="sale"] .opt.sale-node .hd{background:var(--sale-accent);color:#fff}
-body[data-route-scope="sale"] .route-board .board-choices>.opt.sale-node{border-left-color:var(--sale-accent)}
 body[data-route-scope="sale"] .crumb-index{background:var(--sale-accent)}
 .route-board.sale-board{grid-template-columns:repeat(2,minmax(0,1fr))}
 .sale-result-step{margin-top:22px}
