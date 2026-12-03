@@ -25,11 +25,11 @@
 ## Источники
 
 - 38-ФЗ, ст. 3: https://www.consultant.ru/document/cons_doc_LAW_58968/4f41fe599ce341751e4e34dc50a4b676674c1416/
-- 38-ФЗ, ст. 5: https://openlex.ru/lex/law-38-fz/st-5
+- 38-ФЗ, ст. 5: https://www.consultant.ru/document/cons_doc_LAW_58968/f67f81c57fdcdacc2643d19d59369f7e185e1156/
 - 38-ФЗ, ст. 18: https://www.consultant.ru/document/cons_doc_LAW_58968/f892dec1383709792452f18d36e7043306e2be0a/
 - 149-ФЗ, ст. 10.6: https://www.consultant.ru/document/cons_doc_LAW_61798/a3cba9a7c2ac9aa487df2d4172734dd5139376f5/
 - Приказ ФАС № 410/24: https://www.consultant.ru/document/cons_doc_LAW_482014/d54cdfade7a7dd1f49306a747e3204aa24f7ab41/
-- Информация ФАС от 25.03.2026: https://base.garant.ru/413952580/
+- Информация ФАС от 25.03.2026: https://www.consultant.ru/document/cons_doc_LAW_529901/
 - Сообщение РКН о включении Telegram в реестр социальных сетей: https://t.me/s/rkn_tg/1022
 
 ## Статус выдачи
