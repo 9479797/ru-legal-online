@@ -103,9 +103,9 @@ window.SaleFlow=(function(){
   modeCheck.differences=[...(modeCheck.differences||[]),...extraChecks(goal,place,mode,options)];
   return {row,mode:m,kind,kindTitle:A.title(place),context,destination,modeCheck,goalContext,book,product:book?.product||''};
  }
- function build(D,goal){
+ function build(D,goal,options){
   return rows(D,goal).map(([id,name,short])=>({
-   id,name,short,risk:'g',saleNode:true,saleKind:'place',fines:[],
+   id,name,short:goal==='book'&&options?short+' '+bookCheck(id,options).label+'.':short,risk:'g',saleNode:true,saleKind:'place',fines:[],
    details:A.explanations[A.kinds[id]]||'Выберите фактическое место или этап, где представлено предложение.',
    children:modes(goal).map(m=>({id:m.id,name:m.name,short:m.short,risk:'g',saleNode:true,saleKind:'mode',salePlace:id,details:m.details,fines:[]}))
   }));
@@ -124,7 +124,7 @@ window.SaleFlow=(function(){
   const p=(label,value)=>'<p><b>'+esc(label)+':</b> '+esc(value||'Нужно уточнить по фактическому материалу.')+'</p>';
   const list=(items)=>items?.length?'<ul>'+items.map(v=>'<li>'+esc(v)+'</li>').join('')+'</ul>':'';
   const placeRecord=D.places[place]||{};
-  const bookExtra=!x.book&&goal==='book'&&placeRecord.can?.length?'<section class="note"><h3>Особенности выбранного места</h3><h4>Что предусмотрено</h4>'+list(placeRecord.can)+'<h4>Чего избегать</h4>'+list(placeRecord.cannot||[])+'</section>':'';
+  const bookExtra=goal==='book'&&!x.book&&placeRecord.can?.length?'<section class="note"><h3>Особенности выбранного места</h3><h4>Что предусмотрено</h4>'+list(placeRecord.can)+'<h4>Чего избегать</h4>'+list(placeRecord.cannot||[])+'</section>':'';
   const differences=list(x.modeCheck.differences||[]);
   const compatibility=x.book?'<section class="note'+(x.book.status==='base'?'':' attention')+'"><h3>Совместимость формата и места предложения</h3>'+p('Совместимость',x.book.label)+p('Условие',x.book.condition)+p('Фрагмент',x.book.sample)+'<p>Это оценка модели, не разрешение рекламы.</p></section>':'';
   const remote=mode==='info'?'':'<section class="note attention"><h3>Дистанционная реклама</h3><p>'+esc(L.remote)+'</p><p>'+esc(seller)+'</p></section>';
