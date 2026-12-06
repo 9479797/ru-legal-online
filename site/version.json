@@ -39,7 +39,7 @@
     "checks/V63_README.md": "dec4fe778d1016386eb2bb02b4618c8268e3de043a1f858d8ef10f2ff346ced1",
     "checks/V64_README.md": "b2374421e858cf121e822bcf1b3d7dc32f8b0a4136020b38d4a2a57b41fc25f5",
     "checks/all_goal_sectioning.test.js": "306f1f6fa9a13fdd6001c08fa70e056dee731570b8194a0cd4c5e2ee2038fb2a",
-    "checks/browser_smoke.cjs": "d38d0fea19c8dbe484cb5ee278ceb1a6756ea5dfbf341b2208946810d641f217",
+    "checks/browser_smoke.cjs": "5bd4b2ca9a7c289456fb7e23dec55a578c70892db1f50aa47b1481b9546cd252",
     "checks/card_help.test.js": "a3072260871003d136365f2084cd3420aca0bcc316ed29a62e3f8eb1220c40bb",
     "checks/consult_legal.test.js": "9afdd7904a2e02802c3c26facdbf66c8f2d60f3bad2bfa6b2b8df44556bd158d",
     "checks/desktop_board.test.js": "0eaa3e094ccd8bf7d38b2e9c95488610fff9ce07ce3dac9998c88af04a1cdc75",
