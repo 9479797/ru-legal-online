@@ -21,7 +21,9 @@ for(const g of D.goals){
    const html=F.renderResult(D,g.id,p.id,m.id,s=>String(s),{product:'material',format:'file'});
    const summary=F.summary(D,g.id,p.id,m.id,'ИП',{product:'material',format:'file'});
    assert(html.includes('Правовая квалификация')&&html.includes('Что проверить и исправить'));
-   assert(summary.blocks.some(x=>x[0]==='Правовое требование'));
+   assert(summary.blocks.some(x=>x[1].includes(d.destination.requirement)),'Legal requirement must survive the v70 report redesign');
+   assert(html.includes(d.destination.requirement),'Legal requirement missing on screen');
+   assert(summary.blocks.some(x=>x[0]==='Главное условие'),'Brief conclusion missing');
    assert(summary.blocks.some(x=>x[0]==='Нормативное основание'));
   }
  }
