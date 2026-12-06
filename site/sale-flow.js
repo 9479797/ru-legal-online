@@ -7,7 +7,7 @@ window.SaleFlow=(function(){
  const U=window.SaleUI,A=window.SaleAudit,L=window.LandingReview;
  function rows(D,goal){
   if(goal==='book')return (A.bookPlaces||[]).map(id=>[id,...bookPlacesCopy[id]]);
-  return (courseRows[goal]||U.locations[goal]||[]).filter(row=>!!D.places[row[0]]);
+  return (membershipRows[goal]||courseRows[goal]||U.locations[goal]||[]).filter(row=>!!D.places[row[0]]);
  }
  // v65 draft: only Sale / book. Compatibility is not a legal risk rating.
  const bookFormats={
@@ -113,7 +113,48 @@ window.SaleFlow=(function(){
   const fix=mode==='info'?'Сопоставьте текст с фактическим предложением и оцените оформление целиком.':mode==='banner'?'Выделите самостоятельный блок, проверьте достоверность и рекламный объект; при рекламном характере проверьте допустимость и маркировку.':'Установите рекламируемый объект, рекламодателя, распространителя, вознаграждение и применимые обязанности именно по размещению здесь.';
   return {kind:'offer',title:course.stage,requirement:context,risk,fix,law:'Ст. 3, 5, 7, 8, 18, 18.1, 18.2 № 38-ФЗ при применимости; руководство ФАС № 821/23, раздел 9; ст. 91 ч. 2 № 273-ФЗ; ст. 24 и 28 № 38-ФЗ при применимости.'};
  }
- function modes(goal){return (goal==='book'?bookModeList:isCourse(goal)?courseModeList:U.modes).slice();}
+ // v67: local offer for a finite event or recurring membership, not the payment process.
+ const membershipRows={
+  marathon:[['marpage','Страница марафона или интенсива','Программа, период проведения и условия разового участия.']],
+  club:[
+   ['clubsite','Свой сайт или GetCourse','Описание состава клуба, срока доступа и тарифов.'],
+   ['clubvk','VK Донат','Уровни регулярной поддержки и доступные преимущества.'],
+   ['clubtg','Telegram-канал','Предложение доступа к закрытому каналу; ограничения рекламы проверяются отдельно.'],
+   ['boosty','Boosty','Страница автора: подписка на уровень или отдельная покупка контента.']
+  ]
+ };
+ const isMembership=goal=>Object.prototype.hasOwnProperty.call(membershipRows,goal);
+ const membershipModes=[
+  {id:'info',name:'Сведения о своём предложении',short:'Программа, формат, срок участия или подписки, цена.',details:'Обычное описание собственного предложения может быть информационным. Проверяйте содержание и оформление конкретной страницы или сообщения.'},
+  {id:'banner',name:'Отдельный рекламный акцент',short:'Баннер, выделенная скидка, рекламный блок.',details:'Самостоятельный блок непосредственно в месте предложения оценивается по содержанию, оформлению и контексту; выделение само по себе не устанавливает рекламный статус.'},
+  {id:'partner',name:'Реклама партнёра или другого продукта',short:'Чужой рекламный блок непосредственно в месте предложения.',details:'Проверяется реклама партнёра, спонсора или другого продукта на самой странице или в канале. Партнёрский пост, который только привёл посетителя, относится к «Продвижению».'}
+ ];
+ function membershipCheck(goal,place){
+  const marathon=goal==='marathon';
+  const stage=marathon?'Разовое участие в мероприятии с определённой программой и сроком':'Клуб: доступ на определённый срок или регулярная подписка';
+  const items=marathon?[
+   'Укажите программу, даты или длительность, формат участия, цену, наличие обратной связи и срок доступности записей, если они заявлены. Отделите бесплатную регистрацию от платного участия.',
+   'Не гарантируйте результат участника без основания и не заявляйте ложный дефицит мест, неподтверждённую скидку или срок.',
+   'Если реклама сообщает о конкурсе, игре или подобном мероприятии, участие в котором обусловлено приобретением товара (включая услугу), укажите сроки проведения и источник сведений об организаторе, правилах, количестве призов, сроках, месте и порядке получения (ст. 9). Сам платный интенсив не обязательно является таким мероприятием.'
+  ]:[
+   'Разграничьте разовый доступ на определённый срок, регулярную подписку и добровольную поддержку без обещанного встречного предоставления. Название «донат» само по себе не определяет характер отношений.',
+   'Укажите состав каждого предлагаемого тарифа, период доступа, цену и периодичность продления, если оно предусмотрено. Если есть пробный период, не скрывайте условия перехода на платный тариф. Не представляйте подписку как разовую покупку.',
+   'Не обещайте недоступные материалы, индивидуальную поддержку или участие специалистов, если это не входит в выбранный тариф.'
+  ];
+  if(place==='clubsite')items.push('Если предложение на GetCourse, установите владельца страницы и продавца, конкретный тариф и доступные настройки аккаунта. Если на своём сайте — проверьте фактическое описание и самостоятельные рекламные блоки.');
+  if(place==='clubvk')items.push('VK Донат: различайте уровни регулярной поддержки, преимущества подписчиков и разовые добровольные донаты. Подтвердите доступность функции и условия конкретного профиля или сообщества. Не приравнивайте любую поддержку к оплате доступа.');
+  if(place==='clubtg')items.push('Telegram: определите, где показано предложение — в открытом канале, боте, мини-приложении или на внешнем сайте. Для цифровой продажи внутри бота или мини-приложения действуют правила Stars; внешняя покупка и последующая выдача доступа не равны продаже внутри бота. Закрытость канала сама по себе не освобождает от проверки рекламного характера и ограничений ресурса.');
+  if(place==='boosty')items.push('Boosty: разовая покупка отдельного поста и подписка на уровень — разные варианты. Уточните, что именно обещано, кто продавец, какие возможности доступны конкретному аккаунту и допустимо ли фактическое рекламное размещение на дату публикации.');
+  items.push('Если предмет предложения — образовательная деятельность или медицинская услуга, проверьте применимые лицензии и специальные требования. Для немедицинского контента не приписывайте лечебные свойства; проверьте ограничения на образы медицинских работников и лечебные утверждения в применимой рекламе.');
+  return {stage,items,kindTitle:'Место и формат предложения'};
+ }
+ function membershipDestination(goal,place,mode,membership){
+  const context={marpage:'Проверяется страница участия в марафоне или интенсиве, а не факт оплаты или проведения.',clubsite:'Проверяется конкретная страница клуба на своём сайте или GetCourse.',clubvk:'Проверяется описание уровня VK Донат и самостоятельные рекламные элементы.',clubtg:'Проверяется фактическая публикация предложения доступа, а не только название канала.',boosty:'Проверяется конкретная страница автора и вид предлагаемого доступа.'}[place];
+  const risk=mode==='info'?'Описание не соответствует реальному объёму, сроку, цене или виду участия; отдельный рекламный блок может остаться незамеченным.':mode==='banner'?'Рекламный блок обещает неподтверждённый результат, скидку, срок или состав доступа.':'Рекламу партнёра внутри места предложения смешивают с исходной рекламной публикацией или не устанавливают рекламные роли.';
+  const fix=mode==='info'?'Сопоставьте содержание и условия с фактическим предложением; оцените оформление целиком.':mode==='banner'?'Выделите конкретный блок, проверьте достоверность и рекламный объект; при рекламном характере проверьте допустимость ресурса и маркировку.':'Установите объект рекламы, рекламодателя, распространителя, вознаграждение и обязанности именно по размещению здесь.';
+  return {kind:'offer',title:membership.stage,requirement:context,risk,fix,law:'Ст. 3, 5, 7, 8, 18, 18.1, 18.2 № 38-ФЗ при применимости; руководство ФАС № 821/23, раздел 9; '+(goal==='marathon'?'ст. 9 № 38-ФЗ при условии приобретения товара для участия; ':'')+'ст. 91 № 273-ФЗ, ст. 24 и 28 № 38-ФЗ при применимости. Правила сервисов проверяются отдельно.'};
+ }
+ function modes(goal){return (goal==='book'?bookModeList:isCourse(goal)?courseModeList:isMembership(goal)?membershipModes:U.modes).slice();}
  // v57: qualification of the actual material, not automatic permission based on a purple card.
  const seller='Если применима ст. 8 38-ФЗ, в рекламе дистанционной продажи укажите сведения именно о продавце: организация — наименование, место нахождения, ОГРН; ИП (включая ИП на НПД) — ФИО, ОГРНИП; плательщик НПД без ИП — ФИО, ИНН. Для иных статусов сначала подтвердите право на соответствующую деятельность. Не подменяйте данные продавца данными рекламодателя или платформы.';
  const source='Если выбранное предложение связано с предыдущей рекламой, отдельно оцените исходный материал, площадку и роли. Ни смена площадки, ни erid не устраняют запрет исходного размещения.';
@@ -124,7 +165,7 @@ window.SaleFlow=(function(){
   if(['clubtg','tgbot'].includes(place))a.push('Для рекламы в Telegram действует переходная позиция ФАС до конца 2026 года, а не разрешение законом. Для цифровой покупки внутри бота или мини-приложения отдельно проверяйте правила Stars; выдача доступа после внешней покупки не равна продаже внутри бота.');
   if(['presale','course','marathon','club'].includes(goal))a.push('Если фактическая деятельность образовательная, проверьте необходимость лицензии; ИП, осуществляющий образовательную деятельность непосредственно, подпадает под исключение ч. 2 ст. 91 273-ФЗ. При рекламе оплаты частями различайте рассрочку продавца, сервис рассрочки по 283-ФЗ и потребительский кредит: для финансовой рекламы проверяйте ст. 28, для кредита — в том числе ч. 2.1, 3, 3.1.');
   if(isCourse(goal)&&mode==='partner')a.push('Если партнёр только направил человека на эту страницу, его публикация проверяется в «Продвижении»; здесь оценивается только местный рекламный блок.');
-  if(goal==='club')a.push('В рекламном предложении не скрывайте условия пробного периода, периодичность и цену продления. Договорные и платёжные правила — вне этой схемы.');
+  if(isMembership(goal)&&mode==='partner')a.push('Если партнёр только направил человека сюда, его публикация проверяется в «Продвижении»; здесь оценивается только местный рекламный блок.');
   if(goal==='book'){
    a.push('Если рекламируется информационная продукция, подлежащая возрастной классификации по № 436-ФЗ, укажите установленную категорию по ч. 10.1 ст. 5 № 38-ФЗ; не назначайте её автоматически. При применимости п. 4 и 6 ч. 5 ст. 5 проверьте использование образов медицинских работников и лечебные утверждения; медицинский объект проверяется отдельно.');
    if(mode==='partner')a.push('Если партнёр лишь направил посетителя сюда, его публикация проверяется в «Продвижении»; здесь оценивается только материал в выбранном месте предложения.');
@@ -141,10 +182,11 @@ window.SaleFlow=(function(){
   const kind=A.kinds[place]||'page',context=A.explanations[kind]||'Нужно установить фактическое место и форму представления предложения.';
   const book=goal==='book'?bookCheck(place,options):null;
   const course=isCourse(goal)?courseCheck(goal,place):null;
-  const destination=book?bookDestination(place,mode,book):course?courseDestination(goal,place,mode,course):L.details(goal,place,options),modeCheck=A.modeCheck(goal,place,mode);
+  const membership=isMembership(goal)?membershipCheck(goal,place):null;
+  const destination=book?bookDestination(place,mode,book):course?courseDestination(goal,place,mode,course):membership?membershipDestination(goal,place,mode,membership):L.details(goal,place,options),modeCheck=A.modeCheck(goal,place,mode);
   const goalContext=goal==='book'?'Проверьте, что предложение соответствует выбранному продукту: цифровому файлу, печатному материалу или доступу к содержимому сайта.':(U.goals[goal]||'Проверьте фактический предмет предложения и содержание материала.');
   modeCheck.differences=[...(modeCheck.differences||[]),...extraChecks(goal,place,mode,options)];
-  return {row,mode:m,kind,kindTitle:course?.kindTitle||A.title(place),context,destination,modeCheck,goalContext,book,...(course?{course}:{}),product:book?.product||''};
+  return {row,mode:m,kind,kindTitle:course?.kindTitle||A.title(place),context,destination,modeCheck,goalContext,book,...(course?{course}:{}),...(membership?{membership}:{}),product:book?.product||''};
  }
  function build(D,goal,options){
   return rows(D,goal).map(([id,name,short])=>({
@@ -157,8 +199,9 @@ window.SaleFlow=(function(){
   if(node.saleKind==='place'){
    const b=goal==='book'?bookCheck(node.id,options):null;
    const course=isCourse(goal)?courseCheck(goal,node.id):null;
-   const d=b?bookDestination(node.id,'info',b):course?courseDestination(goal,node.id,'info',course):L.details(goal,node.id,options),kind=A.kinds[node.id]||'page';
-   return {title:course?.kindTitle||A.title(node.id),paragraphs:[...(b?[b.label,b.condition,b.sample]:[]),...(course?[course.stage,...course.items]:[]),A.explanations[kind],d.requirement,d.risk,d.fix,d.law].filter(Boolean)};
+   const membership=isMembership(goal)?membershipCheck(goal,node.id):null;
+   const d=b?bookDestination(node.id,'info',b):course?courseDestination(goal,node.id,'info',course):membership?membershipDestination(goal,node.id,'info',membership):L.details(goal,node.id,options),kind=A.kinds[node.id]||'page';
+   return {title:course?.kindTitle||A.title(node.id),paragraphs:[...(b?[b.label,b.condition,b.sample]:[]),...(course?[course.stage,...course.items]:[]),...(membership?[membership.stage,...membership.items]:[]),A.explanations[kind],d.requirement,d.risk,d.fix,d.law].filter(Boolean)};
   }
   const m=modes(goal).find(x=>x.id===node.id),c=A.modeCheck(goal,node.salePlace,node.id);
   return {title:m?.name||node.name,paragraphs:[m?.details,c?.risk,c?.fix,c?.law,...(c?.differences||[]),...extraChecks(goal,node.salePlace,node.id,options)].filter(Boolean)};
@@ -172,14 +215,15 @@ window.SaleFlow=(function(){
   const differences=list(x.modeCheck.differences||[]);
   const compatibility=x.book?'<section class="note'+(x.book.status==='base'?'':' attention')+'"><h3>Совместимость формата и места предложения</h3>'+p('Совместимость',x.book.label)+p('Условие',x.book.condition)+p('Фрагмент',x.book.sample)+'<p>Это оценка модели, не разрешение рекламы.</p></section>':'';
   const courseSection=x.course?'<section class="note"><h3>Стадия готовности и содержание предложения</h3>'+p('Стадия',x.course.stage)+list(x.course.items)+'</section>':'';
+  const membershipSection=x.membership?'<section class="note"><h3>Модель участия и содержание предложения</h3>'+p('Модель',x.membership.stage)+list(x.membership.items)+'</section>':'';
   const remote=mode==='info'?'':'<section class="note attention"><h3>Дистанционная реклама</h3><p>'+esc(L.remote)+'</p><p>'+esc(seller)+'</p></section>';
   return '<p class="intro">Проверяется не факт оплаты, а то, как представлено предложение и какой материал размещён в выбранном месте. Цена, ссылка или кнопка сами по себе не устанавливают рекламный статус.</p>'+
    '<div class="row sale-result-grid" style="align-items:stretch">'+
    '<div class="big" style="background:var(--sale-panel)"><h3>Что выбрано</h3>'+p('Цель',g?.name||goal)+p(x.kindTitle,x.row[1])+p('Тип материала',x.mode.name)+(x.product?p('Формат продукта',x.product):'')+'</div>'+
-   '<div class="big" style="background:var(--sale-panel-2)"><h3>Правовая квалификация</h3>'+p('Контекст',x.context)+p('Для этой цели',x.goalContext)+p('Требование',x.destination.requirement)+p('Риск',x.destination.risk)+((x.book||x.course)?p('Риск по характеру сообщения',x.modeCheck.risk):'')+'</div>'+
+   '<div class="big" style="background:var(--sale-panel-2)"><h3>Правовая квалификация</h3>'+p('Контекст',x.context)+p('Для этой цели',x.goalContext)+p('Требование',x.destination.requirement)+p('Риск',x.destination.risk)+((x.book||x.course||x.membership)?p('Риск по характеру сообщения',x.modeCheck.risk):'')+'</div>'+
    '<div class="big" style="background:var(--sale-panel-3)"><h3>Что проверить и исправить</h3>'+p('По месту предложения',x.destination.fix)+p('По характеру сообщения',x.modeCheck.fix)+differences+'</div>'+
    '<div class="big" style="background:var(--sale-panel)"><h3>Нормативное основание</h3>'+p('Место предложения',x.destination.law)+p('Тип сообщения',x.modeCheck.law)+'</div>'+
-   '</div>'+compatibility+courseSection+bookExtra+remote+
+   '</div>'+compatibility+courseSection+membershipSection+bookExtra+remote+
    '<section class="note attention"><h3>Границы проверки</h3><p>Это предварительная проверка представления предложения, а не разрешение конкретной рекламы. Для реальной публикации отдельно проверяются креатив, фактический ресурс, дата, аудитория и роли участников.</p><p>Оплата, кассовые чеки, оферта, возвраты, выдача доступа и оказание услуги в эту схему не входят.</p><p>Если сюда ведёт рекламный маршрут, его исходная площадка и способ распространения по-прежнему проверяются в разделе «Продвижение».</p></section>';
  }
  function summary(D,goal,place,mode,formName,options={}){
@@ -195,6 +239,7 @@ window.SaleFlow=(function(){
   if(x.product)blocks.splice(1,0,['Формат продукта',[x.product]]);
   if(x.book)blocks.splice(2,0,['Совместимость формата и места предложения',[x.book.label,x.book.condition,x.book.sample,'Это оценка модели, не разрешение рекламы.']]);
   if(x.course)blocks.splice(2,0,['Стадия готовности и содержание предложения',[x.course.stage,...x.course.items]]);
+  if(x.membership)blocks.splice(2,0,['Модель участия и содержание предложения',[x.membership.stage,...x.membership.items]]);
   return {title:(g?.name||goal)+' · проверка предложения · '+formName,path:x.row[1]+' → '+x.mode.name,blocks,legal:'Предварительная учебная проверка места и характера представления предложения. Конкретный материал, ресурс, дата, аудитория и рекламные роли требуют отдельной оценки.'};
  }
  return {rows,build,modes,inspect,nodeDetails,renderResult,summary,bookCheck};
