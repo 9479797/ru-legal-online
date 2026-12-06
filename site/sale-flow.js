@@ -180,7 +180,7 @@ window.SaleFlow=(function(){
  const medChecks=[
   'До рекламы медицинской услуги подтвердите лицензию исполнителя на соответствующую деятельность и право оказывать услугу в указанном формате. Предупреждение не заменяет эти условия.',
   'Для рекламы медицинских услуг проверьте ч. 3 ст. 24 № 38-ФЗ (п. 2–5 ч. 1), включая ссылки на случаи улучшения здоровья, благодарности, преимущества на основе обязательных исследований и предположения о заболеваниях аудитории; исключения ч. 5 проверяются отдельно.',
-  'При применимости ч. 7 ст. 24 предусмотрите предупреждение о противопоказаниях и необходимости консультации специалиста. Для статической рекламы и иных способов, не названных специально в норме, — не менее 5% рекламной площади; для видео отдельно установите применимую категорию распространения. Исключения для профессиональной аудитории оцениваются по норме.',
+  'При применимости ч. 7 ст. 24 предусмотрите предупреждение о противопоказаниях и необходимости консультации специалиста. Для способов, не названных специально в норме, — не менее 5% рекламной площади; в радиопрограммах — не менее 3 секунд, в телепрограммах и при кино- и видеообслуживании — не менее 5 секунд и 7% площади кадра. Для интернет-видео отдельно установите применимую категорию распространения. Исключения для профессиональной аудитории оцениваются по норме.',
   'Различайте рекламу медицинской услуги и самостоятельную рекламу конкретного метода профилактики, диагностики, лечения или реабилитации: для методов действуют ограничения ч. 8 ст. 24. Одно предупреждение не устраняет запрет.'
  ];
  function serviceCheck(goal,place){
@@ -322,45 +322,53 @@ window.SaleFlow=(function(){
   const m=modes(goal).find(x=>x.id===node.id),c=A.modeCheck(goal,node.salePlace,node.id);
   return {title:m?.name||node.name,paragraphs:[m?.details,c?.risk,c?.fix,c?.law,...(c?.differences||[]),...extraChecks(goal,node.salePlace,node.id,options)].filter(Boolean)};
  }
- function renderResult(D,goal,place,mode,esc,options={}){
+ // v70: one report, two presentations. The brief view does not discard the full legal checks.
+ function report(D,goal,place,mode,formName,options={}){
   const x=inspect(D,goal,place,mode,options),g=D.goals.find(q=>q.id===goal);
-  const p=(label,value)=>'<p><b>'+esc(label)+':</b> '+esc(value||'Нужно уточнить по фактическому материалу.')+'</p>';
-  const list=(items)=>items?.length?'<ul>'+items.map(v=>'<li>'+esc(v)+'</li>').join('')+'</ul>':'';
-  const placeRecord=D.places[place]||{};
-  const bookExtra=goal==='book'&&!x.book&&placeRecord.can?.length?'<section class="note"><h3>Особенности выбранного места</h3><h4>Что предусмотрено</h4>'+list(placeRecord.can)+'<h4>Чего избегать</h4>'+list(placeRecord.cannot||[])+'</section>':'';
-  const differences=list(x.modeCheck.differences||[]);
-  const compatibility=x.book?'<section class="note'+(x.book.status==='base'?'':' attention')+'"><h3>Совместимость формата и места предложения</h3>'+p('Совместимость',x.book.label)+p('Условие',x.book.condition)+p('Фрагмент',x.book.sample)+'<p>Это оценка модели, не разрешение рекламы.</p></section>':'';
-  const courseSection=x.course?'<section class="note"><h3>Стадия готовности и содержание предложения</h3>'+p('Стадия',x.course.stage)+list(x.course.items)+'</section>':'';
-  const membershipSection=x.membership?'<section class="note"><h3>Модель участия и содержание предложения</h3>'+p('Модель',x.membership.stage)+list(x.membership.items)+'</section>':'';
-  const serviceSection=x.service?'<section class="note'+(place==='consmed'?' attention':'')+'"><h3>Характер услуги или мероприятия</h3>'+p('Предмет',x.service.stage)+list(x.service.items)+'</section>':'';
-  const businessSection=x.business?'<section class="note"><h3>Модель сотрудничества и рекламные обязанности</h3>'+p('Предмет',x.business.stage)+list(x.business.items)+'</section>':'';
-  const remote=mode==='info'?'':'<section class="note attention"><h3>Дистанционная реклама</h3><p>'+esc(L.remote)+'</p><p>'+esc(seller)+'</p></section>';
-  return '<p class="intro">Проверяется не факт оплаты, а то, как представлено предложение и какой материал размещён в выбранном месте. Цена, ссылка или кнопка сами по себе не устанавливают рекламный статус.</p>'+
-   '<div class="row sale-result-grid" style="align-items:stretch">'+
-   '<div class="big" style="background:var(--sale-panel)"><h3>Что выбрано</h3>'+p('Цель',g?.name||goal)+p(x.kindTitle,x.row[1])+p('Тип материала',x.mode.name)+(x.product?p('Формат продукта',x.product):'')+'</div>'+
-   '<div class="big" style="background:var(--sale-panel-2)"><h3>Правовая квалификация</h3>'+p('Контекст',x.context)+p('Для этой цели',x.goalContext)+p('Требование',x.destination.requirement)+p('Риск',x.destination.risk)+((x.book||x.course||x.membership||x.service||x.business)?p('Риск по характеру сообщения',x.modeCheck.risk):'')+'</div>'+
-   '<div class="big" style="background:var(--sale-panel-3)"><h3>Что проверить и исправить</h3>'+p('По месту предложения',x.destination.fix)+p('По характеру сообщения',x.modeCheck.fix)+differences+'</div>'+
-   '<div class="big" style="background:var(--sale-panel)"><h3>Нормативное основание</h3>'+p('Место предложения',x.destination.law)+p('Тип сообщения',x.modeCheck.law)+'</div>'+
-   '</div>'+compatibility+courseSection+membershipSection+serviceSection+businessSection+bookExtra+remote+
-   '<section class="note attention"><h3>Границы проверки</h3><p>Это предварительная проверка представления предложения, а не разрешение конкретной рекламы. Для реальной публикации отдельно проверяются креатив, фактический ресурс, дата, аудитория и роли участников.</p><p>Оплата, кассовые чеки, оферта, возвраты, выдача доступа и оказание услуги в эту схему не входят.</p><p>Если сюда ведёт рекламный маршрут, его исходная площадка и способ распространения по-прежнему проверяются в разделе «Продвижение».</p></section>';
+  const title=g?.name||goal;
+  const seen=new Set(),blocks=[];
+  const add=(name,items,visible=false)=>{
+   const unique=items.filter(v=>typeof v==='string'&&v.trim()).filter(v=>{const key=v.trim();if(seen.has(key))return false;seen.add(key);return true;});
+   if(unique.length)blocks.push({name,items:unique,visible});
+  };
+  add('Что выбрано',[title,x.row[1],x.mode.name,x.product,formName?'Статус: '+formName:''],true);
+  const model=x.course||x.membership||x.service||x.business;
+  const modelItems=model?.items||[];
+  const primary=[];
+  if(x.book)primary.push(x.book.label,x.book.condition,x.book.sample);
+  else if(model){
+   primary.push(model.stage);
+   // Blocking or place-specific conditions remain visible; detailed list is expandable.
+   const match=place==='consmed'?v=>v.startsWith('До рекламы медицинской услуги'):place==='dchat'?v=>v.startsWith('Для рекламы по телефону'):place==='clubtg'?v=>v.startsWith('Telegram:'):place==='prepay'?v=>v.startsWith('Предоплата —'):place==='conslay'?v=>v.startsWith('Общие просветительские'):place==='pcontract'?v=>v.startsWith('Договор или переговоры'):place==='gcpartner'?v=>v.startsWith('Различайте партнёрскую программу'):place==='evstream'?v=>v.startsWith('Для рекламного блока'):place==='adexchange'?v=>v.startsWith('Установите конкретную биржу'):place==='cpanet'?v=>v.startsWith('Уточните конкретную CPA'):null;
+   const priority=match?modelItems.find(match):null;
+   primary.push(priority||modelItems[0]||x.destination.requirement);
+   if(x.business&&/Самозанятый|самозанятости|НПД/.test(formName||''))primary.push(modelItems.find(v=>v.startsWith('НПД:')));
+  }
+  add('Главное условие',primary,true);
+  add('Правовая квалификация',[x.mode.details,x.destination.risk],true);
+  add('Что проверить и исправить',[x.destination.fix],true);
+  add('Контекст и дополнительные риски',[x.kindTitle,x.context,x.goalContext,x.destination.requirement,x.modeCheck.risk]);
+  add('Подробные условия выбранного предложения',modelItems);
+  add('Дополнительные действия',[x.modeCheck.fix,...x.modeCheck.differences]);
+  // The chosen info label is not a finding of non-advertising: the conditional rule must remain available.
+  add('Если материал является рекламой',[L.remote,seller,'Проверьте допустимость фактического ресурса, содержание и применимость ст. 18.1 № 38-ФЗ: пометку «Реклама», сведения о рекламодателе, erid и передачу сведений через ОРД в ЕРИР; для рекламы по сетям электросвязи дополнительно проверьте ст. 18.']);
+  add('Нормативное основание',[x.destination.law,x.modeCheck.law]);
+  add('Границы проверки',['Это предварительная проверка представления предложения, а не разрешение конкретной рекламы. Для реальной публикации отдельно проверяются креатив, фактический ресурс, дата, аудитория и роли участников.','Оплата, кассовые чеки, оферта, возвраты, выдача доступа и оказание услуги в эту схему не входят.',source]);
+  return {title:title+' · проверка предложения'+(formName?' · '+formName:''),path:x.row[1]+' → '+x.mode.name,blocks,legal:'Рабочая редакция v70 на согласовании. Конкретный материал и рекламные обязанности требуют отдельной оценки.'};
+ }
+ function renderResult(D,goal,place,mode,esc,options={}){
+  const r=report(D,goal,place,mode,options.formName||'',options);
+  const list=items=>'<ul>'+items.map(v=>'<li>'+esc(v)+'</li>').join('')+'</ul>';
+  const main=r.blocks.filter(b=>b.visible).map((b,j)=>'<div class="big" style="background:var(--sale-panel'+(j%3===0?'':j%3===1?'-2':'-3')+')"><h3>'+esc(b.name)+'</h3>'+list(b.items)+'</div>').join('');
+  const details=r.blocks.filter(b=>!b.visible).map(b=>'<h4>'+esc(b.name)+'</h4>'+list(b.items)).join('');
+  return '<p class="intro">Проверяется представление предложения, а не факт покупки. Краткий вывод ниже; все условия включены в сохраняемый итог.</p>'+
+   '<div class="row sale-result-grid" style="align-items:stretch">'+main+'</div>'+
+   '<details class="note"><summary><b>Подробные условия и правовые основания</b></summary>'+details+'</details>'+
+   '<p class="sub">'+esc(r.legal)+'</p>';
  }
  function summary(D,goal,place,mode,formName,options={}){
-  const x=inspect(D,goal,place,mode,options),g=D.goals.find(q=>q.id===goal);
-  const blocks=[
-   ['Что проверено',[g?.name||goal]],['Место или этап предложения',[x.row[1],x.kindTitle,x.context]],
-   ['Характер материала',[x.mode.name,x.mode.details]],['Правовое требование',[x.destination.requirement]],
-   ['Риски',[x.destination.risk,x.modeCheck.risk]],['Что проверить и исправить',[x.destination.fix,x.modeCheck.fix,...(x.modeCheck.differences||[])]],
-   ['Нормативное основание',[x.destination.law,x.modeCheck.law]],
-   ['Границы проверки',['Оплата, чеки, оферта, возвраты, выдача доступа и оказание услуги не проверяются.','Итог не является разрешением конкретной рекламной кампании.',source]]
-  ];
-  if(mode!=='info')blocks.splice(7,0,['Условие дистанционной рекламы',[L.remote,seller]]);
-  if(x.product)blocks.splice(1,0,['Формат продукта',[x.product]]);
-  if(x.book)blocks.splice(2,0,['Совместимость формата и места предложения',[x.book.label,x.book.condition,x.book.sample,'Это оценка модели, не разрешение рекламы.']]);
-  if(x.course)blocks.splice(2,0,['Стадия готовности и содержание предложения',[x.course.stage,...x.course.items]]);
-  if(x.membership)blocks.splice(2,0,['Модель участия и содержание предложения',[x.membership.stage,...x.membership.items]]);
-  if(x.service)blocks.splice(2,0,['Характер услуги или мероприятия',[x.service.stage,...x.service.items]]);
-  if(x.business)blocks.splice(2,0,['Модель сотрудничества и рекламные обязанности',[x.business.stage,...x.business.items]]);
-  return {title:(g?.name||goal)+' · проверка предложения · '+formName,path:x.row[1]+' → '+x.mode.name,blocks,legal:'Предварительная учебная проверка места и характера представления предложения. Конкретный материал, ресурс, дата, аудитория и рекламные роли требуют отдельной оценки.'};
+  const r=report(D,goal,place,mode,formName,options);
+  return {...r,blocks:r.blocks.map(b=>[b.name,b.items])};
  }
  return {rows,build,modes,inspect,nodeDetails,renderResult,summary,bookCheck};
 })();
