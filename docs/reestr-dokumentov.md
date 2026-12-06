@@ -91,3 +91,20 @@
 1. Найти документ в КонсультантПлюс (некоммерческая версия открывается по рабочим дням с 20:00 до 24:00 по Москве, в выходные круглосуточно).
 2. Открыть полный текст и нажать «Сохранить в Word» (кнопка W над текстом).
 3. Прикрепить .docx в чат. Помощник сохраняет текст в `docs/fas-teksty/`, считает контрольную сумму и делает конспект.
+
+## Дополнение v64 — полученные документы (проект на согласование, 06.12.2026)
+
+Договорные условия и материалы РКН хранятся отдельно от норм и руководств ФАС. SHA-256 исходных предоставленных файлов; не проверка подлинности или актуальности. Исходные копии приложены к частному комплекту на согласование в `evidence/`, не предназначены для публичного GitHub. Индивидуальное письмо — обезличенный конспект; сканы остаются в чате. Исторический скрипт проверки нормативных текстов не проверяет эти отдельные бинарные копии; их контроль выполняет манифест пакета.
+
+| Код | Редакция/дата | Источник и статус | Копия в частном комплекте | SHA-256 файла |
+|---|---|---|---|---|
+| VK-ORD-OFFER | 29.10.2026 | https://ord.vk.com/offer — Полная копия текста оферты, предоставленная пользователем | `evidence/VK-ORD-offer-2026-10-29.txt` | `c3caaf0f1eaa4bbad63a9b65dd9e80e04291e51080a5e73829de8fff96372322` |
+| VK-ORD-TARIFF | снимок 06.12.2026 | https://ord.vk.com/ — PDF страницы; противоречие карточек/FAQ по 5 и 10 коинам | `evidence/VK-ORD-site-2026-12-06.pdf` | `65f8024bba577d1633319c5ea1b9fcb7659baf8d7a462a6c46c57af306b06d4f` |
+| ORD-A-OFFER | 01.12.2026 | https://ord-a.ru/oferta/ — 13 страниц; редакция подтверждена страницей оператора | `evidence/ORD-A-offer-2026-12-01.pdf` | `320b9a76ca5f386122959d10a2acf8c3bee01fce9e5f56926ba674093b61c437` |
+| ORD-A-TARIFF | 01.12.2026 | https://ord-a.ru/tarify/ — 3 страницы; PDF пользователя | `evidence/ORD-A-tariff-2026-12-01.pdf` | `1d262cabc6a8a03bd4aa8a06b294b49fde02d0e715d126298214483204d13377` |
+| RKN-FEE | 2025 | https://rkn.gov.ru/docs/Spravochnye_materialy5-printer7.pdf — 30 страниц, 61 вопрос; справочник ведомства, не НПА | `evidence/RKN-fee-guide-2025.pdf` | `2176b159e4198cedf8f3593ce4ec03607d5b7cf8b413944080747cbb9c64d4a5` |
+| VK-ADV-OFFER | 29.05.2026 | https://adblogger.vk.ru/documents/offer_adv — 7 страниц; PDF пользователя | `evidence/VK-AdBlogger-advertiser-offer-2026-05-29.pdf` | `3316949a7ab649bdd9ae9d9335bf4d537a3555a1199c253724986064b948a3ae` |
+| VK-CREATOR-OFFER | 28.07.2026 | https://adblogger.vk.ru/documents/offer_creator — 12 страниц; PDF пользователя | `evidence/VK-AdBlogger-creator-offer-2026-07-28.pdf` | `8c844f3a4ca66530e04ba34dd9b5df04e23e211169675447c254d38ea310b684` |
+| VK-ADV-RULES | 12.10.2026 | https://adblogger.vk.ru/documents/rules_adv — 18 страниц; PDF пользователя; онлайн недоступно | `evidence/VK-AdBlogger-advertiser-rules-2026-10-12.pdf` | `682df9ec3fbadbe922f1720a9cf3c55112c15e821eab333eebd155eca926fa31` |
+| VK-CREATOR-RULES | 12.10.2026 | https://adblogger.vk.ru/documents/terms_creator — 16 страниц; PDF пользователя; онлайн недоступно | `evidence/VK-AdBlogger-creator-terms-2026-10-12.pdf` | `71b82b66faaba94669d073d349145715af52367ec390044075ee10da02b9aaa2` |
+| RKN-03-539966 | 15.10.2025 | https://t.me/markerads/424 — индивидуальный ответ, изображения обеих страниц получены, ЭП не проверена | `docs/rkn-03-539966-2025.md` (обезличенный конспект) | `c5954377046ccbe9b682e7e16f7fadadfd99cf67514d69eaece5ecc7652ee23d` |
