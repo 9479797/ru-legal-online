@@ -86,7 +86,12 @@ const mfile = path.join(__dirname, '..', 'markirovka.js');
 const mctx = { window: {} };
 vm.runInNewContext(fs.readFileSync(mfile, 'utf8'), mctx, { filename: mfile });
 const M = mctx.window.MARK;
-for (const p of M.platforms) if (!(D.platforms || {})[p.id]) err.push(`маркировка: площадки «${p.id}» нет в platforms`);
+// Собственный сайт — отдельный объект проверки маркировки, представленный в places, а не в стартовых platforms.
+for (const p of M.platforms) {
+  const known = (D.platforms || {})[p.id];
+  const ownSite = p.id === 'site' && D.places?.site?.name === p.name && Boolean(p.name);
+  if (!known && !ownSite) err.push(`маркировка: площадки «${p.id}» нет в platforms или допустимом собственном сайте`);
+}
 for (const fo of D.forms) if (!M.ordData[fo.id] && !M.ordData[fo.col]) err.push(`маркировка: нет данных для ОРД формы ${fo.id}`);
 walk(M, 'MARK');
 

@@ -51,7 +51,7 @@
     "checks/presale_legal.test.js": "8c017e53ec156bed57eb0640e24a2755268a773cde08cb1dbe4bf11a2ee094ae",
     "checks/promotion_audit.test.cjs": "cd81b6e7db64e32a86352ba7a8c02712e661daeb3a50ca03c5ba9ff1d5d65b4d",
     "checks/proverka_local.js": "f38c1621cb679e4edbafdbafe7948894ca54f01797689388349e8bb320bc8564",
-    "checks/proverka_skhemy.js": "a5e269b276122e8149065fa3e683e1fe2e8b4311a896f62251212d44ea6c268f",
+    "checks/proverka_skhemy.js": "8f6f01deac7a49bed12df5dbd4a9de04cebb63a053ca012a33cd9f399b9cf5a8",
     "checks/route_matrix.test.js": "a9c12dfa270c430514bdc7a92de50aad36826b08361bf9c48ec761ae745c5568",
     "checks/route_mode.test.js": "697beacec7b621db64d9608f36091aa51cbb11ceb752696f6ebea4b3d4ac634b",
     "checks/sale_orientation.test.js": "e88b707de4d369fd53670d237aba1a4e4f43c3433c74ed73e33fe0bbab6e596e",
