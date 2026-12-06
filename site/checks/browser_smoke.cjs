@@ -121,10 +121,13 @@ async function checkTwoModeUI(page){
   const saleFilePath = await saleDownload.path();
   assert(saleFilePath,'Sale HTML export did not create a downloadable file');
   const saleFile = await fs.promises.readFile(saleFilePath,'utf8');
-  assert(saleFile.toLowerCase().includes('правовое требование'),'Sale HTML export lost legal requirement');
+  const requirement=await page.evaluate(()=>window.SaleFlow.inspect(window.SCHEMA,'course','csite','info').destination.requirement);
+  const exportText=await page.evaluate(html=>new DOMParser().parseFromString(html,'text/html').body.textContent,saleFile);
+  assert(exportText.includes(requirement),'Sale HTML export lost legal requirement');
+  assert(exportText.includes('Главное условие') && exportText.includes('Редакция v70 · утверждена 06.12.2026'),'Sale export lost v70 structure or approval status');
   await page.evaluate(()=>{window.print=()=>{};});
   await page.locator('#step-3 [data-save="print"]').click();
-  assert((await page.locator('#print').innerText()).toLowerCase().includes('правовое требование'),'Sale print export lost legal requirement');
+  assert((await page.locator('#print').textContent()).includes(requirement),'Sale print export lost legal requirement');
   await page.locator('#goal').selectOption('book');
   assert.equal(await page.locator('#book-settings').isVisible(),true);
   assert.equal(await page.locator('#step-1 .opt.sale-node').count(),5,'Book destinations should remain five');
