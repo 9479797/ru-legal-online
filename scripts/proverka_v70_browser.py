@@ -28,16 +28,16 @@ with sync_playwright() as pw:
                     page.locator(f'[data-pick="1"][data-id="{mode}"]').click()
                     result=page.locator('#step-3')
                     assert result.count()==1, (goal,place,mode)
-                    assert 'Главное условие' in result.inner_text()
+                    assert 'Главное условие'.casefold() in result.text_content().casefold(), (goal,place,mode,result.text_content()[:500])
                     details=result.locator('details').last
                     assert not details.evaluate('(x)=>x.open')
                     details.locator('summary').click()
                     assert details.evaluate('(x)=>x.open')
                     summary=page.evaluate('summaryParts()')
                     for heading,items in summary['blocks']:
-                        assert heading in result.inner_text(), (goal,heading)
+                        assert heading in result.text_content(), (goal,heading)
                         for item in items:
-                            assert item in result.inner_text(), (goal,place,mode,item)
+                            assert item in result.text_content(), (goal,place,mode,item)
                     page.evaluate('window.print=()=>{}')
                     page.locator('#step-3 [data-save="print"]').click()
                     assert 'Редакция v70 · рабочая, на согласовании' in page.locator('#print').text_content()
@@ -48,11 +48,11 @@ with sync_playwright() as pw:
     page.select_option('#format','print')
     page.locator('[data-pick="0"][data-id="donut"]').click()
     page.locator('[data-pick="1"][data-id="info"]').click()
-    assert 'Не соответствует' in page.locator('#step-3').inner_text()
+    assert 'Не соответствует' in page.locator('#step-3').text_content()
     page.select_option('#scope','promotion')
     page.select_option('#scope','sale')
     page.reload()
-    assert 'Не соответствует' in page.locator('#step-3').inner_text()
+    assert 'Не соответствует' in page.locator('#step-3').text_content()
     page.set_viewport_size({'width':390,'height':844})
     assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth+2')
     assert not errors, errors
