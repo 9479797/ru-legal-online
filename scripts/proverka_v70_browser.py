@@ -40,7 +40,7 @@ with sync_playwright() as pw:
                             assert item in result.text_content(), (goal,place,mode,item)
                     page.evaluate('window.print=()=>{}')
                     page.locator('#step-3 [data-save="print"]').click()
-                    assert 'Редакция v70 · рабочая, на согласовании' in page.locator('#print').text_content()
+                    assert 'Редакция v70 · утверждена 06.12.2026' in page.locator('#print').text_content()
                     total+=1
     assert total==159, total
     page.select_option('#goal','book')
