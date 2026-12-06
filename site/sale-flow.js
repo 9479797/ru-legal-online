@@ -7,7 +7,7 @@ window.SaleFlow=(function(){
  const U=window.SaleUI,A=window.SaleAudit,L=window.LandingReview;
  function rows(D,goal){
   if(goal==='book')return (A.bookPlaces||[]).map(id=>[id,...bookPlacesCopy[id]]);
-  return (membershipRows[goal]||courseRows[goal]||U.locations[goal]||[]).filter(row=>!!D.places[row[0]]);
+  return (serviceRows[goal]||membershipRows[goal]||courseRows[goal]||U.locations[goal]||[]).filter(row=>!!D.places[row[0]]);
  }
  // v65 draft: only Sale / book. Compatibility is not a legal risk rating.
  const bookFormats={
@@ -154,7 +154,75 @@ window.SaleFlow=(function(){
   const fix=mode==='info'?'Сопоставьте содержание и условия с фактическим предложением; оцените оформление целиком.':mode==='banner'?'Выделите конкретный блок, проверьте достоверность и рекламный объект; при рекламном характере проверьте допустимость ресурса и маркировку.':'Установите объект рекламы, рекламодателя, распространителя, вознаграждение и обязанности именно по размещению здесь.';
   return {kind:'offer',title:membership.stage,requirement:context,risk,fix,law:'Ст. 3, 5, 7, 8, 18, 18.1, 18.2 № 38-ФЗ при применимости; руководство ФАС № 821/23, раздел 9; '+(goal==='marathon'?'ст. 9 № 38-ФЗ при условии приобретения товара для участия; ':'')+'ст. 91 № 273-ФЗ, ст. 24 и 28 № 38-ФЗ при применимости. Правила сервисов проверяются отдельно.'};
  }
- function modes(goal){return (goal==='book'?bookModeList:isCourse(goal)?courseModeList:isMembership(goal)?membershipModes:U.modes).slice();}
+ // v68: distinguish the actual publication, individual communication and the type of service.
+ const serviceRows={
+  doula:[
+   ['dsite','Свой сайт','Описание личного сопровождения, его объёма и границ.'],
+   ['dvk','Сообщество VK','Сведения об услуге и отдельные рекламные публикации.'],
+   ['dchat','Переписка или звонок','Ответ на запрос или рекламное обращение: проверяются отдельно.']
+  ],
+  consult:[
+   ['conscall','Страница записи','Описание консультации, исполнителя, формата и цены.'],
+   ['conslay','Немедицинская консультация','Вид услуги, не площадка. Уточните место предложения.'],
+   ['consmed','Медицинская консультация онлайн','Вид услуги, не площадка. Подтвердите законность медицинской деятельности и дистанционного формата.']
+  ],
+  event:[
+   ['evpage','Страница онлайн-мероприятия','Программа, выступающие, бесплатная регистрация или платное участие.'],
+   ['evstream','Трансляция и запись','Предложение участия и самостоятельные рекламные блоки в эфире или записи.']
+  ]
+ };
+ const isService=goal=>Object.prototype.hasOwnProperty.call(serviceRows,goal);
+ const serviceModes=[
+  {id:'info',name:'Сведения о своём предложении',short:'Содержание, исполнитель, формат, цена, условия.',details:'Обычное описание собственного предложения или индивидуальный ответ по запросу может не являться рекламой. Оцените фактическое содержание, цель, адресатов и оформление.'},
+  {id:'banner',name:'Отдельный рекламный акцент',short:'Баннер, выделенное предложение, рекламное обращение.',details:'Оцените самостоятельное сообщение, его аудиторию и способ распространения. Реклама в публичном ресурсе и реклама в личном обмене сообщениями не всегда имеют одинаковые обязанности по учёту.'},
+  {id:'partner',name:'Реклама партнёра или другого продукта',short:'Рекламный блок партнёра в выбранном месте.',details:'Проверяется конкретный материал партнёра или спонсора здесь. Публикация, которая только направила посетителя сюда, проверяется в разделе «Продвижение».'}
+ ];
+ const medChecks=[
+  'До рекламы медицинской услуги подтвердите лицензию исполнителя на соответствующую деятельность и право оказывать услугу в указанном формате. Предупреждение не заменяет эти условия.',
+  'Для рекламы медицинских услуг проверьте ч. 3 ст. 24 № 38-ФЗ (п. 2–5 ч. 1), включая ссылки на случаи улучшения здоровья, благодарности, преимущества на основе обязательных исследований и предположения о заболеваниях аудитории; исключения ч. 5 проверяются отдельно.',
+  'При применимости ч. 7 ст. 24 предусмотрите предупреждение о противопоказаниях и необходимости консультации специалиста. Для статической рекламы и иных способов, не названных специально в норме, — не менее 5% рекламной площади; для видео отдельно установите применимую категорию распространения. Исключения для профессиональной аудитории оцениваются по норме.',
+  'Различайте рекламу медицинской услуги и самостоятельную рекламу конкретного метода профилактики, диагностики, лечения или реабилитации: для методов действуют ограничения ч. 8 ст. 24. Одно предупреждение не устраняет запрет.'
+ ];
+ function serviceCheck(goal,place){
+  const items=[];
+  let stage='',kindTitle=A.title(place);
+  if(goal==='doula'){
+   stage='Личное сопровождение: фактический объём и границы услуги';
+   items.push('Укажите, кто оказывает сопровождение, что именно входит в услугу, формат общения, сроки, доступность специалиста и цену. Не обещайте круглосуточную поддержку или гарантированный исход родов, если для этого нет оснований.');
+   items.push('Немедицинское сопровождение отличается от медицинской помощи. Не заявляйте диагностику, лечение, назначения или медицинские гарантии как часть немедицинской услуги. Если содержание фактически медицинское, требуется отдельная проверка лицензии и формата.');
+   if(place==='dvk')items.push('Обычное описание услуг в собственном сообществе VK и отдельно выделенная рекламная публикация проверяются по содержанию и оформлению. Установите фактического исполнителя, а не только владельца сообщества.');
+   if(place==='dchat'){
+    items.push('Ответ на конкретный запрос, индивидуальные переговоры и типовая рекламная рассылка — разные ситуации. Обращение по имени само по себе не исключает рекламный характер сообщения.');
+    items.push('Для рекламы по телефону или через сети электросвязи нужно предварительное согласие адресата; обязанность доказать его наличие лежит на рекламораспространителе (ст. 18). По требованию адресата распространение необходимо прекратить. Автоматический выбор или набор номера без участия человека для распространения рекламы запрещён ч. 2 ст. 18.');
+    items.push('По разъяснениям ФАС, при использовании Telegram именно как мессенджера для обмена сообщениями между конкретными пользователями ст. 18.1 не применяется; публичная реклама в канале оценивается отдельно. Это не отменяет ст. 18 и других применимых ограничений; не переносите вывод автоматически на ботов, каналы и массовые рассылки.');
+   }
+  }else if(goal==='consult'){
+   stage=place==='consmed'?'Медицинская консультация онлайн':place==='conslay'?'Немедицинская консультация':'Страница записи: сначала определите фактический вид консультации';
+   items.push('Укажите фактического исполнителя, квалификацию, предмет консультации, длительность, формат и цену. Запись сама по себе не означает оказание услуги или согласие на рекламную рассылку.');
+   if(place==='conslay'||place==='consmed')kindTitle='Вид услуги (не площадка)';
+   if(place==='conslay'||place==='conscall')items.push('Общие просветительские сведения и немедицинская поддержка отличаются от медицинской диагностики и лечения. Оценивайте фактические действия и обещания, а не название, профессию автора или дисклеймер.');
+   if(place==='consmed'){
+    items.push('Назовите фактическую страницу записи или другой ресурс. Проверьте ст. 36.2 № 323-ФЗ: дистанционные консультации не дают общего права на первичную постановку диагноза и назначение лечения; для коррекции ранее назначенного лечения действует условие предшествующего очного приёма лечащим врачом. Специальные режимы проверяются отдельно.');
+    items.push(...medChecks);
+   }
+   if(place==='conscall')items.push('Если на странице предлагается медицинская услуга, проверьте лицензию, правомерность дистанционного формата при его заявлении и ограничения ст. 24 № 38-ФЗ. Саму рекламу конкретного метода проверяйте отдельно по ч. 8.');
+  }else{
+   stage=place==='evpage'?'Страница регистрации или предложения участия':'Предложение и рекламные материалы в трансляции или записи';
+   items.push('Укажите программу, время, формат участия, подтверждённых выступающих, цену или бесплатность и наличие записи, если она обещана. Регистрация не равна покупке или согласию на будущую рекламную рассылку.');
+   items.push('Разделяйте представление собственного мероприятия, нейтральное упоминание участника и самостоятельный рекламный блок спонсора. Спонсорская реклама — разновидность рекламы (ст. 3); квалификация зависит от конкретного материала.');
+   if(place==='evstream')items.push('Для рекламного блока в эфире или записи установите фактический ресурс, формат и аудиторию; при применимости ст. 18.1 обеспечьте пометку, сведения о рекламодателе, erid и передачу сведений. Обычный интернет-эфир не следует автоматически считать телепередачей для целей исключения. Проверьте отдельно запись и её дальнейшее распространение.');
+   if(place==='evpage')items.push('При рекламе конкурса, участие в котором обусловлено приобретением товара, проверьте специальные сведения по ст. 9; платное участие в мероприятии само по себе не делает его таким конкурсом.');
+   items.push('Для медицинской или образовательной тематики проверьте фактический предмет услуги и применимые ограничения. Профессиональная аудитория не предполагается только потому, что выступают медицинские специалисты.');
+  }
+  return {stage,items,kindTitle};
+ }
+ function serviceDestination(goal,place,mode,service){
+  const context={dsite:'Проверяется страница предложения сопровождения, не фактическое оказание услуги.',dvk:'Проверяется конкретное описание или публикация в сообществе.',dchat:'Проверяется конкретное обращение, его адресаты, содержание и способ распространения.',conscall:'Проверяется страница записи и фактический характер предлагаемой консультации.',conslay:'Проверяется предложение немедицинской услуги на фактическом ресурсе.',consmed:'Проверяется предложение медицинской услуги на фактическом ресурсе, не проведение приёма.',evpage:'Проверяется страница мероприятия и самостоятельные рекламные материалы.',evstream:'Проверяется конкретный блок в эфире или записи, а не только мероприятие в целом.'}[place];
+  const risk=mode==='info'?'Описание не соответствует реальной услуге, квалификации, формату или программе; рекламное выделение может остаться незамеченным.':mode==='banner'?'Рекламный блок содержит неподтверждённые обещания или не учтены ограничения конкретного способа распространения.':'Чужой рекламный блок смешивают с исходной партнёрской публикацией; не определены фактические участники и обязанности.';
+  const fix=mode==='info'?'Сопоставьте описание с реальной услугой или мероприятием; оцените содержание, оформление, аудиторию и контекст.':mode==='banner'?'Выделите самостоятельный блок; проверьте рекламный объект, обещания, ресурс и способ распространения; при рекламном характере проверьте применимые требования.':'Определите объект рекламы, рекламодателя, распространителя, вознаграждение и обязанности именно по размещению здесь.';
+  return {kind:'offer',title:service.stage,requirement:context,risk,fix,law:'Ст. 3, 5, 7, 8, 18, 18.1, 18.2 № 38-ФЗ при применимости; руководство ФАС № 821/23; '+(goal==='event'?'ст. 9, 24 № 38-ФЗ при применимости.': 'ст. 24 № 38-ФЗ; ст. 36.2 № 323-ФЗ для медицинской помощи с телемедицинскими технологиями; разъяснения ФАС о рекламе по сетям электросвязи и Telegram.')};
+ }
+ function modes(goal){return (goal==='book'?bookModeList:isCourse(goal)?courseModeList:isMembership(goal)?membershipModes:isService(goal)?serviceModes:U.modes).slice();}
  // v57: qualification of the actual material, not automatic permission based on a purple card.
  const seller='Если применима ст. 8 38-ФЗ, в рекламе дистанционной продажи укажите сведения именно о продавце: организация — наименование, место нахождения, ОГРН; ИП (включая ИП на НПД) — ФИО, ОГРНИП; плательщик НПД без ИП — ФИО, ИНН. Для иных статусов сначала подтвердите право на соответствующую деятельность. Не подменяйте данные продавца данными рекламодателя или платформы.';
  const source='Если выбранное предложение связано с предыдущей рекламой, отдельно оцените исходный материал, площадку и роли. Ни смена площадки, ни erid не устраняют запрет исходного размещения.';
@@ -171,7 +239,7 @@ window.SaleFlow=(function(){
    if(mode==='partner')a.push('Если партнёр лишь направил посетителя сюда, его публикация проверяется в «Продвижении»; здесь оценивается только материал в выбранном месте предложения.');
    if(place==='tgbot')a.push('Индивидуальный ответ на запрос и рекламная рассылка различаются. Для рекламы по сетям электросвязи проверяется предварительное согласие (ст. 18); запрос или получение фрагмента не означает согласия на последующую рекламу.');
   }
-  if(goal==='consult'&&place==='consmed')a.push('Содержание медицинской услуги, лицензия и правомерность дистанционного формата проверяются отдельно; применимое предупреждение по ст. 24 не заменяет эти проверки.');
+  if(isService(goal)&&mode==='partner')a.push('Если партнёр только направил человека сюда, его публикация проверяется в «Продвижении»; здесь оценивается только местный рекламный блок.');
   if(goal==='partner'||goal==='adsell')a.push('Рекламная услуга не равна агентскому договору автоматически. Проверяйте фактическую роль, применимость НПД, маркировку, отчисления и обязанности каждого участника.');
   if(mode!=='info')a.push('При публичной интернет-рекламе проверьте фактический ресурс, применимость ст. 18.1, пометку, сведения о рекламодателе, erid и передачу сведений; при рекламе в личной переписке дополнительно оцените применимость учёта и ст. 18.');
   return a;
@@ -183,10 +251,11 @@ window.SaleFlow=(function(){
   const book=goal==='book'?bookCheck(place,options):null;
   const course=isCourse(goal)?courseCheck(goal,place):null;
   const membership=isMembership(goal)?membershipCheck(goal,place):null;
-  const destination=book?bookDestination(place,mode,book):course?courseDestination(goal,place,mode,course):membership?membershipDestination(goal,place,mode,membership):L.details(goal,place,options),modeCheck=A.modeCheck(goal,place,mode);
+  const service=isService(goal)?serviceCheck(goal,place):null;
+  const destination=book?bookDestination(place,mode,book):course?courseDestination(goal,place,mode,course):membership?membershipDestination(goal,place,mode,membership):service?serviceDestination(goal,place,mode,service):L.details(goal,place,options),modeCheck=A.modeCheck(goal,place,mode);
   const goalContext=goal==='book'?'Проверьте, что предложение соответствует выбранному продукту: цифровому файлу, печатному материалу или доступу к содержимому сайта.':(U.goals[goal]||'Проверьте фактический предмет предложения и содержание материала.');
   modeCheck.differences=[...(modeCheck.differences||[]),...extraChecks(goal,place,mode,options)];
-  return {row,mode:m,kind,kindTitle:course?.kindTitle||A.title(place),context,destination,modeCheck,goalContext,book,...(course?{course}:{}),...(membership?{membership}:{}),product:book?.product||''};
+  return {row,mode:m,kind,kindTitle:service?.kindTitle||course?.kindTitle||A.title(place),context,destination,modeCheck,goalContext,book,...(course?{course}:{}),...(membership?{membership}:{}),...(service?{service}:{}),product:book?.product||''};
  }
  function build(D,goal,options){
   return rows(D,goal).map(([id,name,short])=>({
@@ -200,8 +269,9 @@ window.SaleFlow=(function(){
    const b=goal==='book'?bookCheck(node.id,options):null;
    const course=isCourse(goal)?courseCheck(goal,node.id):null;
    const membership=isMembership(goal)?membershipCheck(goal,node.id):null;
-   const d=b?bookDestination(node.id,'info',b):course?courseDestination(goal,node.id,'info',course):membership?membershipDestination(goal,node.id,'info',membership):L.details(goal,node.id,options),kind=A.kinds[node.id]||'page';
-   return {title:course?.kindTitle||A.title(node.id),paragraphs:[...(b?[b.label,b.condition,b.sample]:[]),...(course?[course.stage,...course.items]:[]),...(membership?[membership.stage,...membership.items]:[]),A.explanations[kind],d.requirement,d.risk,d.fix,d.law].filter(Boolean)};
+   const service=isService(goal)?serviceCheck(goal,node.id):null;
+   const d=b?bookDestination(node.id,'info',b):course?courseDestination(goal,node.id,'info',course):membership?membershipDestination(goal,node.id,'info',membership):service?serviceDestination(goal,node.id,'info',service):L.details(goal,node.id,options),kind=A.kinds[node.id]||'page';
+   return {title:service?.kindTitle||course?.kindTitle||A.title(node.id),paragraphs:[...(b?[b.label,b.condition,b.sample]:[]),...(course?[course.stage,...course.items]:[]),...(membership?[membership.stage,...membership.items]:[]),...(service?[service.stage,...service.items]:[]),A.explanations[kind],d.requirement,d.risk,d.fix,d.law].filter(Boolean)};
   }
   const m=modes(goal).find(x=>x.id===node.id),c=A.modeCheck(goal,node.salePlace,node.id);
   return {title:m?.name||node.name,paragraphs:[m?.details,c?.risk,c?.fix,c?.law,...(c?.differences||[]),...extraChecks(goal,node.salePlace,node.id,options)].filter(Boolean)};
@@ -216,14 +286,15 @@ window.SaleFlow=(function(){
   const compatibility=x.book?'<section class="note'+(x.book.status==='base'?'':' attention')+'"><h3>Совместимость формата и места предложения</h3>'+p('Совместимость',x.book.label)+p('Условие',x.book.condition)+p('Фрагмент',x.book.sample)+'<p>Это оценка модели, не разрешение рекламы.</p></section>':'';
   const courseSection=x.course?'<section class="note"><h3>Стадия готовности и содержание предложения</h3>'+p('Стадия',x.course.stage)+list(x.course.items)+'</section>':'';
   const membershipSection=x.membership?'<section class="note"><h3>Модель участия и содержание предложения</h3>'+p('Модель',x.membership.stage)+list(x.membership.items)+'</section>':'';
+  const serviceSection=x.service?'<section class="note'+(place==='consmed'?' attention':'')+'"><h3>Характер услуги или мероприятия</h3>'+p('Предмет',x.service.stage)+list(x.service.items)+'</section>':'';
   const remote=mode==='info'?'':'<section class="note attention"><h3>Дистанционная реклама</h3><p>'+esc(L.remote)+'</p><p>'+esc(seller)+'</p></section>';
   return '<p class="intro">Проверяется не факт оплаты, а то, как представлено предложение и какой материал размещён в выбранном месте. Цена, ссылка или кнопка сами по себе не устанавливают рекламный статус.</p>'+
    '<div class="row sale-result-grid" style="align-items:stretch">'+
    '<div class="big" style="background:var(--sale-panel)"><h3>Что выбрано</h3>'+p('Цель',g?.name||goal)+p(x.kindTitle,x.row[1])+p('Тип материала',x.mode.name)+(x.product?p('Формат продукта',x.product):'')+'</div>'+
-   '<div class="big" style="background:var(--sale-panel-2)"><h3>Правовая квалификация</h3>'+p('Контекст',x.context)+p('Для этой цели',x.goalContext)+p('Требование',x.destination.requirement)+p('Риск',x.destination.risk)+((x.book||x.course||x.membership)?p('Риск по характеру сообщения',x.modeCheck.risk):'')+'</div>'+
+   '<div class="big" style="background:var(--sale-panel-2)"><h3>Правовая квалификация</h3>'+p('Контекст',x.context)+p('Для этой цели',x.goalContext)+p('Требование',x.destination.requirement)+p('Риск',x.destination.risk)+((x.book||x.course||x.membership||x.service)?p('Риск по характеру сообщения',x.modeCheck.risk):'')+'</div>'+
    '<div class="big" style="background:var(--sale-panel-3)"><h3>Что проверить и исправить</h3>'+p('По месту предложения',x.destination.fix)+p('По характеру сообщения',x.modeCheck.fix)+differences+'</div>'+
    '<div class="big" style="background:var(--sale-panel)"><h3>Нормативное основание</h3>'+p('Место предложения',x.destination.law)+p('Тип сообщения',x.modeCheck.law)+'</div>'+
-   '</div>'+compatibility+courseSection+membershipSection+bookExtra+remote+
+   '</div>'+compatibility+courseSection+membershipSection+serviceSection+bookExtra+remote+
    '<section class="note attention"><h3>Границы проверки</h3><p>Это предварительная проверка представления предложения, а не разрешение конкретной рекламы. Для реальной публикации отдельно проверяются креатив, фактический ресурс, дата, аудитория и роли участников.</p><p>Оплата, кассовые чеки, оферта, возвраты, выдача доступа и оказание услуги в эту схему не входят.</p><p>Если сюда ведёт рекламный маршрут, его исходная площадка и способ распространения по-прежнему проверяются в разделе «Продвижение».</p></section>';
  }
  function summary(D,goal,place,mode,formName,options={}){
@@ -240,6 +311,7 @@ window.SaleFlow=(function(){
   if(x.book)blocks.splice(2,0,['Совместимость формата и места предложения',[x.book.label,x.book.condition,x.book.sample,'Это оценка модели, не разрешение рекламы.']]);
   if(x.course)blocks.splice(2,0,['Стадия готовности и содержание предложения',[x.course.stage,...x.course.items]]);
   if(x.membership)blocks.splice(2,0,['Модель участия и содержание предложения',[x.membership.stage,...x.membership.items]]);
+  if(x.service)blocks.splice(2,0,['Характер услуги или мероприятия',[x.service.stage,...x.service.items]]);
   return {title:(g?.name||goal)+' · проверка предложения · '+formName,path:x.row[1]+' → '+x.mode.name,blocks,legal:'Предварительная учебная проверка места и характера представления предложения. Конкретный материал, ресурс, дата, аудитория и рекламные роли требуют отдельной оценки.'};
  }
  return {rows,build,modes,inspect,nodeDetails,renderResult,summary,bookCheck};
