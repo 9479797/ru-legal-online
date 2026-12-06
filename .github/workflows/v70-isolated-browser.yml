@@ -15,8 +15,8 @@ jobs:
           fetch-depth: 0
       - name: Load exact approved site
         run: |
-          git checkout a1772ef284ad534fb211695c71cf7d38fe6bd2e6 -- site
-          git diff --exit-code a1772ef284ad534fb211695c71cf7d38fe6bd2e6 -- site
+          git checkout 5757bf4414d1d8a7e096285086519a74d2c804b8 -- site
+          git diff --exit-code 5757bf4414d1d8a7e096285086519a74d2c804b8 -- site
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -32,7 +32,7 @@ jobs:
         run: |
           mkdir -p release
           cp -a site release/site
-          printf 'v70 approved 2026-12-06. Open site/index.html. Source commit: a1772ef284ad534fb211695c71cf7d38fe6bd2e6\n' > release/RELEASE.txt
+          printf 'v70 approved 2026-12-06. Open site/index.html. Source commit: 5757bf4414d1d8a7e096285086519a74d2c804b8\n' > release/RELEASE.txt
           (cd release && find site -type f -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt)
       - uses: actions/upload-artifact@v4
         with:
