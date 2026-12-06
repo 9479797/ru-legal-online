@@ -1,0 +1,74 @@
+Проверка 06.12.2026
+=== checks/all_goal_sectioning.test.js
+All goals: 10, routes: 400, own Instagram: 8, VK high-risk actions: 10, restricted resource groups: 27. Partition OK.
+=== checks/card_help.test.js
+Unified help: 400 methods, 365 editorial, 86 v43 legal/technical blocks; effective explanations, both examples, checks and sources preserved.
+=== checks/consult_legal.test.js
+Консультации: 36 вариантов, все id и переходы сохранены, другие девять целей неизменны.
+=== checks/desktop_board.test.js
+Unified board: 400 route/root choices retained; red/yellow/green ordered in every column.
+=== checks/frontend_motion.test.js
+Frontend routing: 140 row/column selections avoid cards and headings; blocked corridor stays closed.
+Scroll: gradual movement, brief selection pause, manual interruption and reduced-motion behavior verified.
+=== checks/goal1_copy.test.js
+Editorial coverage: 86 methods, 10 platforms, 9 endings; Dzen promotion and video-copy examples match the action; other goals and legal data preserved.
+=== checks/instagram_legal.test.js
+Instagram: 8 целей со справочными сообщениями, 9 запрещённых сценариев; обе вкладки и 86 маршрутов первой цели сохранены.
+=== checks/legal_corrections_2026-11-29.test.js
+Legal corrections: classifications, RKN working days, ORД deadlines, medical/BAD text and 10 goal statuses pass text regression.
+=== checks/p0_legal_review.test.js
+P0 regression: 9 scenarios inspected, review-only TikTok Ads, influencer platform warning and VPN blocking.
+=== checks/presale_legal.test.js
+Presale port onto approved main: 10 platforms, 37 methods, 47 destinations, 8 terminals unchanged; source platform visible in outcome/export; corrected webinar offer and legal citation; goal1+site_access preserved.
+=== checks/route_matrix.test.js
+{"methods":86,"cells":774,"potentialEndings":357,"terminalMethods":13,"checkedStateCombinations":32184}
+=== checks/route_mode.test.js
+Unified scheme: no route-mode menu, legacy URL redirects, saved choices migrate.
+=== checks/sale_orientation.test.js
+{"status":"PASS","goals":10,"places":28,"modeCases":84,"promotionHandoffs":508,"kinds":{"sale":419,"intermediate":88,"no_purchase":1,"unresolved":0}}
+=== checks/site_access_v20_7.test.js
+{"model":"site_access","base":"v20.7","ownSite":true,"externalSales":"unconfirmed","optionalSample":"HTML","fileAndPrintPreserved":true,"exports":2}
+=== checks/stage_navigation.test.js
+Stage navigation: return to current choice without autoscroll, preserve settings and viewport.
+=== checks/v43_route.test.js
+{"methods":86,"cells":774,"potentialEndings":167,"terminalMethods":13,"checkedStateCombinations":32184}
+=== checks/v45_presale.test.js
+{"methods":37,"examples":74,"routes":47,"offers":31,"publisherStates":30,"terminals":8,"otherGoalsIdentical":true}
+=== checks/v46_course.test.js
+{"methods":41,"examples":82,"routes":53,"counts":{"information":8,"signup":2,"offer":34,"transfer":8,"service":1},"publisherStates":20,"terminals":7,"otherGoalsIdentical":true}
+=== checks/v47_marathon.test.js
+{"methods":35,"examples":70,"routes":31,"counts":{"information":6,"offer":14,"chat":1,"transfer":8,"signup":2},"publisherStates":30,"terminals":8,"otherGoalsIdentical":true}
+=== checks/v48_club.test.js
+{"methods":35,"examples":70,"routes":63,"counts":{"information":10,"offer":42,"access":1,"transfer":10},"publisherStates":30,"terminals":9,"otherGoalsIdentical":true}
+=== checks/v49_doula.test.js
+{"goal":"doula","methods":44,"routes":62,"terminals":9,"examples":88,"types":{"information":17,"contact":22,"offer":17,"transfer":6},"publisherStates":30,"otherGoalsIdentical":true}
+=== checks/v50_consult.test.js
+{"goal":"consult","methods":36,"routes":37,"terminals":7,"examples":72,"types":{"information":9,"offer":17,"contact":2,"transfer":8,"medical":1},"publisherStates":30,"otherGoalsIdentical":true}
+=== checks/v51_event.test.js
+{"goal":"event","methods":33,"routes":29,"terminals":7,"examples":66,"types":{"information":5,"contact":1,"offer":13,"transfer":8,"sponsor":2},"publisherStates":30,"otherGoalsIdentical":true}
+=== checks/v52_adsell.test.js
+{"goal":"adsell","methods":42,"routes":31,"terminals":11,"examples":84,"types":{"contract":26,"exchange":5},"publisherStates":0,"otherGoalsIdentical":true}
+=== checks/v53_partner.test.js
+{"goal":"partner","methods":11,"routes":9,"terminals":4,"examples":22,"types":{"advertising":5,"discount":1,"mutual":1,"fee":1,"network":1},"publisherStates":30,"otherGoalsIdentical":true}
+=== checks/v54_cross.test.js
+{"methods":400,"routes":529,"terminals":83,"examples":800}
+=== checks/v55_inventory.test.js
+PASS: 400 identities, destinations, risk codes and liability references unchanged from v53
+=== checks/v56_risk.test.js
+PASS v56: 20 restored, 78 actual-publisher conditions, 83 terminal cards unchanged; review warnings do not authorize placement
+=== checks/v60_integrated.test.js
+PASS v60: 24 shared liability records; registry and publish for all three methods; unchanged promotion inventory.
+=== checks/v61_liability.test.js
+PASS v61: 11 revised liability entries, shared six forms, contract conditions and partner export; all route identities/risks/destinations preserved.
+=== checks/v63_alignment.test.js
+PASS v63: shared reference texts, marking conditions, threshold, licence, Stars and preserved route inventory / liability.
+=== checks/landing_review.test.cjs
+{"status":"PASS","goals":10,"legalDestinationRules":23,"promotionDestinations":508,"kinds":{"offer":419,"intermediate":88,"no_purchase":1,"unknown":0}}
+=== checks/promotion_audit.test.cjs
+{"status":"PASS","goals":8,"methods":277,"destinations":315,"terminal":62,"paidInfluencerChecks":6,"adsellRestrictedMethods":16,"courseMethods":41,"courseEdges":53,"approvedGoalsPreserved":true}
+
+Chromium: checks/v60_browser_inline.py, встроенные ресурсы
+PASS sale 84
+PASS promotion {"cards":400,"dests":529,"ends":83}
+PASS marking {"count":432,"plans":96,"stops":18,"missing":30,"classification":288}
+EXIT=0

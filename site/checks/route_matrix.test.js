@@ -27,7 +27,7 @@ for(const a of D.start.book)for(const b of a.children||[]){
  for(const format of ['file','print'])for(const form of D.forms)for(const sample of [false,true])for(const publisher of a.id==='bloggers'?['',...D.bookPublishers.map(x=>x.id)]:['vk'])for(const k of D.routeMatrix.targets){
    Object.assign(S,{format,form:form.id,sample,path:[a.id,b.id,k],publisher});
    const nodes=chain(),issue=c.bookUI.publicationIssue(a,b);
-   const applies=!b.why&&!b.uncommitted&&!issue&&b.dest.includes(k);
+   const applies=!b.why&&!b.uncommitted&&b.dest.includes(k);
    assert.equal(nodes.length,applies?3:2,[a.id,b.id,k].join('/'));
    const result=c.summaryParts();
    assert(!/undefined|NaN/.test(JSON.stringify(result)),b.id+'/'+k);
@@ -38,7 +38,7 @@ for(const a of D.start.book)for(const b of a.children||[]){
      assert(!/undefined|NaN/.test(vm.runInNewContext('cardDetails(testNodes[2])',c)),b.id+'/'+k);
      const noOrder=c.bookUI.nonPurchase(b,p)||b.transfer||b.republish||c.bookUI.incompatible(p)||c.bookUI.verification(p,b);
      if(noOrder)assert(!result.blocks.some(x=>x[0]==='Путь до оформления заказа'),b.id+'/'+k);
-     assert(result.blocks.some(x=>x[0]==='Действия выбранного маршрута'||x[0]==='Можно'),b.id+'/'+k);
+     assert(result.blocks.some(x=>x[0]==='Действия выбранного маршрута'||x[0]==='Можно'||x[0]==='Условные действия — не разрешение на рекламу'),b.id+'/'+k);
    }else assert(!result.blocks.some(x=>x[0]==='Путь до оформления заказа'),b.id+'/'+k);
    cases++;
  }

@@ -56,7 +56,7 @@ assert(page.includes('Условные действия — не разреше�
 assert(page.includes('Не является юридическим разрешением'),'Export lacks restricted-source qualification');
 for(const token of ['actual-blog-publisher','sourceNotice(S.goal','blogPublisherByGoal','requiresPublisher(S.goal'])
   assert(page.includes(token),'Missing live UI '+token);
-assert(fs.readFileSync(path.join(root,'desktop-board.js'),'utf8').includes('data-route-blocked'), 'Desktop board lost visible legal block reason');
+assert(fs.readFileSync(path.join(root,'desktop-board.js'),'utf8').includes('data-study-gate') && page.includes('data-study-risk'), 'Desktop board lost explicit prohibited-placement study gate');
 new vm.Script(page.split('<script>')[1].split('</script>')[0]);
 const crypto=require('node:crypto');
 for(const registryPath of ['version.json','sync-manifest.json']){

@@ -32,9 +32,10 @@
       x.fines=[];
       x.check=[];
       if(type==='transfer'){
-        x.name=k==='vk'?'Сообщество VK (переход)':k==='rutube'?'Rutube/Дзен (переход)':k==='tg'?'Telegram-канал (переход)':p.name;
-        x.short='Переход аудитории не подтверждён. Заказ и оплата — отдельные действия.';
-        x.details='Здесь рассматривается размещение копии или справочная ссылка на канал. Переход и продажа не гарантированы. '+n.details;
+        const copy=['presale-yt-move','presale-tt-move'].includes(n.id);
+        x.name=k==='vk'?(copy?(n.id==='presale-tt-move'?'VK Клипы (копия)':'VK Видео (копия)'):'Сообщество VK (переход)'):k==='rutube'?(copy?'Rutube (копия)':'Rutube (переход)'):k==='tg'?'Telegram-канал (переход)':p.name;
+        x.short=copy?'Размещение копии; переход и покупка не подтверждены.':'Переход аудитории не подтверждён. Заказ и оплата — отдельные действия.';
+        x.details='Здесь рассматривается размещение копии или справочная ссылка на канал. Переход и продажа не гарантированы.';
         x.can=['Проверить URL и оформление следующего канала','Отдельно оценить новую публикацию'];
         x.cannot=['Считать ссылку или повторную публикацию состоявшимся заказом','Переносить маркировку исходного рекламного креатива автоматически'];
       } else if(type==='signup'){
@@ -65,33 +66,42 @@
       if(type==='information')return 'где находится информация о курсе — не оформление заказа';
       return 'какая страница предложения открывается — не подтверждение оплаты';
     }
+    const source=(n,origin)=>rootNotice(n,origin);
+    function rootNotice(n,origin){return window.Goal2V45?window.PromotionAudit?.sourceNotice('presale',origin,n,S):null;}
+    const offerChecks=type=>type==='offer'?(window.Goal2V45?.offerChecks||[]):[];
+    const unique=xs=>[...new Set(xs)];
     function out(n,p,origin){
       const type=kind(n);
-      const li=a=>'<ul>'+a.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul>';
+      const li=a=>'<ul>'+unique(a).map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul>';
+      const actual=source(n,origin),checks=offerChecks(type),h=window.Goal2V45?.guides[n.id];
       const fines=(n.fines||[]).filter(k=>D.fines[k]);
       const finePart=fines.length?
         '<section class="note"><h3>Условные рекламные риски</h3><p>Следующие основания ответственности применимы только при установленном нарушении, а не из-за перехода по ссылке.</p>'+formNote()+fineRows(fines)+'</section>':
         '<p class="sub">Суммы штрафов этому информационному переходу автоматически не назначаются.</p>';
-      return '<section class="note attention"><h3>Исходная площадка: '+esc(origin.name)+'</h3><p>'+esc(origin.details||'')+'</p></section>'+
+      return (actual&&origin.id==='bloggers'?'<section class="note attention"><h3>'+esc(actual.title)+'</h3><p>'+esc(actual.message)+'</p></section>':'')+'<section class="note attention"><h3>Исходная площадка: '+esc(origin.name)+'</h3><p>'+esc(origin.details||'')+'</p></section>'+
         '<section class="note"><h3>Условия выбранного способа</h3><p>'+esc(n.details||'')+'</p></section>'+
         '<section class="note"><h3>'+esc(titles[type])+'</h3><p>'+esc(notes[type])+'</p><p>'+esc(sources)+'</p></section>'+
         '<div class="row" style="align-items:stretch">'+
-        '<section class="big" style="background:var(--g)"><h3>Что проверить</h3>'+li(n.here?.can||[])+li(p.can||[])+'</section>'+
-        '<section class="big" style="background:var(--r)"><h3>Чего избегать</h3>'+li(n.here?.cannot||[])+li(p.cannot||[])+'</section>'+
-        '</div>'+finePart;
+        '<section class="big" style="background:var(--g)"><h3>Что проверить</h3>'+li((n.here?.can||[]).concat(p.can||[]))+'</section>'+
+        '<section class="big" style="background:var(--r)"><h3>Чего избегать</h3>'+li((n.here?.cannot||[]).concat(p.cannot||[]))+'</section>'+
+        '</div>'+(checks.length?'<section class="note"><h3>Дополнительная проверка предпродажи</h3>'+li(checks)+'</section>':'')+(h?.technical?'<section class="note"><h3>Техническая проверка</h3><p>'+esc(h.technical)+'</p></section>':'')+finePart;
     }
     function summary(n,p,formName,origin){
       const type=kind(n);
+      const actual=source(n,origin),checks=offerChecks(type),h=window.Goal2V45?.guides[n.id];
       const blocks=[
         ['Исходная площадка и её правовой режим',[origin.name,origin.details||'']],
         ['Особенности выбранного способа',[n.details||'']],
         ['Результат выбранного маршрута',[titles[type],notes[type],sources]],
-        ['Что проверить',(n.here?.can||[]).concat(p.can||[])],
-        ['Чего избегать',(n.here?.cannot||[]).concat(p.cannot||[])],
+        ['Что проверить',unique((n.here?.can||[]).concat(p.can||[]))],
+        ['Чего избегать',unique((n.here?.cannot||[]).concat(p.cannot||[]))],
         ['Возможная рекламная ответственность (только при установленном нарушении)',(n.fines||[]).filter(k=>D.fines[k]).map(k=>D.fines[k].title+': '+D.fines[k].law)]
       ];
+      if(actual&&origin.id==='bloggers')blocks.unshift(['Фактическая площадка блогера',[actual.title,actual.message]]);
+      if(checks.length)blocks.push(['Дополнительная проверка предпродажи',checks]);
+      if(h?.technical)blocks.push(['Техническая проверка',[h.technical]]);
       return {title:'Предпродажа курса · '+formName,path:origin.name+' → '+n.name+' → '+p.name,blocks,
-        legal:sources+' Эта проверка маршрута не является юридическим заключением и не подтверждает оплату.'};
+        legal:(window.Goal2V45?'Рабочая редакция v45, на согласовании. ':'')+sources+' Эта проверка маршрута не является юридическим заключением и не подтверждает оплату.'};
     }
     return {kind,destination,hint,out,summary};
   }
