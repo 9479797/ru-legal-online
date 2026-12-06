@@ -1,0 +1,29 @@
+name: v70 isolated browser check
+on:
+  push:
+    branches:
+      - test/v70-browser
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: node scripts/proverka_skhemy.js
+      - run: python scripts/proverka_brauzer.py
+      - run: python scripts/proverka_v70_browser.py
+      - run: zip -r site-v70-draft.zip site
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site-v70-draft
+          path: site-v70-draft.zip
