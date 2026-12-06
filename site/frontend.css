@@ -210,3 +210,6 @@ footer{max-width:1680px;padding:0 24px}.version-note{padding:10px 16px;margin-bo
 }
 
 @media(max-width:1049px){.route-board.sale-board{grid-template-columns:1fr}}
+
+/* v44: preserve paragraph breaks from book editorial text without changing other goals. */
+.book-guide > p,.book-guide .guide-example > p {white-space:pre-line;overflow-wrap:anywhere}

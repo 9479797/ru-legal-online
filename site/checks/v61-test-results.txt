@@ -1,0 +1,35 @@
+PASS checks/all_goal_sectioning.test.js
+PASS checks/card_help.test.js
+PASS checks/consult_legal.test.js
+PASS checks/desktop_board.test.js
+PASS checks/frontend_motion.test.js
+PASS checks/goal1_copy.test.js
+PASS checks/instagram_legal.test.js
+PASS checks/landing_review.test.cjs
+PASS checks/legal_corrections_2026-11-29.test.js
+PASS checks/p0_legal_review.test.js
+PASS checks/presale_legal.test.js
+PASS checks/promotion_audit.test.cjs
+PASS checks/route_matrix.test.js
+PASS checks/route_mode.test.js
+PASS checks/sale_orientation.test.js
+PASS checks/site_access_v20_7.test.js
+PASS checks/stage_navigation.test.js
+PASS checks/v43_route.test.js
+PASS checks/v45_presale.test.js
+PASS checks/v46_course.test.js
+PASS checks/v47_marathon.test.js
+PASS checks/v48_club.test.js
+PASS checks/v49_doula.test.js
+PASS checks/v50_consult.test.js
+PASS checks/v51_event.test.js
+PASS checks/v52_adsell.test.js
+PASS checks/v53_partner.test.js
+PASS checks/v54_cross.test.js
+PASS checks/v55_inventory.test.js
+PASS checks/v56_risk.test.js
+PASS checks/v60_integrated.test.js
+PASS checks/v61_liability.test.js
+TOTAL 32/32
+PASS Chromium: partner liability, contract, print contents; marking six forms; no page errors.
+Native file://: ERR_BLOCKED_BY_ADMINISTRATOR.

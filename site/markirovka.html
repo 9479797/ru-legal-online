@@ -148,6 +148,7 @@ dialog::backdrop{background:rgba(20,21,34,.45)}
 <div><label for="form">Как вы оформлены</label><div class="sw"><select id="form"></select><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4F5BD5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div>
 <div><label for="pl">Где размещаете</label><div class="sw"><select id="pl"></select><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4F5BD5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div>
 <div><label for="mt">Как размещаете</label><div class="sw"><select id="mt"></select><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4F5BD5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div>
+<div><label for="classification">Что представляет собой материал</label><div class="sw"><select id="classification"><option value="ad">Реклама — учебный план</option><option value="info">Справочная информация</option><option value="unknown">Статус не определён</option></select></div></div>
 </div>
 </section>
 <div id="out" style="display:flex;flex-direction:column;gap:28px"></div>
@@ -164,11 +165,12 @@ dialog::backdrop{background:rgba(20,21,34,.45)}
 </footer>
 
 <script src="data.js"></script>
+<script src="responsibility-v59.js"></script>
 <script src="markirovka.js"></script>
 <script>
 {
 const D = window.SCHEMA, M = window.MARK;
-M.platforms.forEach((p) => { const b = D.platforms[p.id]; if (b) p.risk = b.risk; });
+M.platforms.forEach((p) => { const b = D.platforms[p.id]; if (b && !p.risk) p.risk = b.risk; });
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const RL = { g: 'Обычный порядок', y: 'Проверьте условия', r: 'Запрет / высокий риск' };
@@ -176,11 +178,12 @@ const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 };
-let S = Object.assign({ form: 'ip', pl: 'vk', mt: 'own' }, store.get('mark-state', {}));
+let S = Object.assign({ form: 'ip', pl: 'vk', mt: 'own', classification:'ad' }, store.get('mark-state', {}));
+if (!['ad','info','unknown'].includes(S.classification)) S.classification='ad';
 if (!D.forms.some((f) => f.id === S.form)) S.form = 'ip';
 if (!M.platforms.some((p) => p.id === S.pl)) S.pl = 'vk';
 if (!M.methods.some((m) => m.id === S.mt)) S.mt = 'own';
-if (location.hash === '#publish-example') { S.mt = 'own'; S.pl = 'vk'; }
+if (location.hash === '#publish-example') { S.mt = 'own'; S.pl = 'vk'; S.classification='ad'; }
 
 function sec(num, title, body) {
   return '<section class="step" aria-labelledby="s' + num + '"><div class="sh"><span class="num" aria-hidden="true">0' + num + '</span><h2 id="s' + num + '">' + esc(title) + '</h2></div>' + body + '</section>';
@@ -197,12 +200,16 @@ function render() {
   const bg = 'var(--' + p.risk + ')';
   html += '<div class="status ' + p.risk + '" style="background:' + bg + '"><h3>' + esc(p.name) + ' · ' + RL[p.risk] + '</h3><p>' + esc(p.status) + '</p></div>';
 
+  if (S.classification !== 'ad') {
+    html += sec(1, S.classification==='info'?'Сначала подтвердите информационный характер':'Сначала квалифицируйте материал', '<div class="note"><p>Оцените содержание, оформление, аудиторию и обстоятельства. Обычная информация о собственном предложении может не быть рекламой. Цена, ссылка, оплата или отсутствие оплаты не решают вопрос сами по себе. Если материал действительно не реклама, требования рекламной маркировки не возникают; остальные применимые нормы сохраняются. Если это реклама, выберите рекламный план и проверьте допустимость ресурса.</p><p>Основание: ст. 3 38-ФЗ, руководство ФАС № 821/23. Для рекламной рассылки отдельно проверяйте ст. 18.</p></div>');
+    $('#out').innerHTML=html; return;
+  }
   if (p.stop) {
     html += sec(1, 'Что делать вместо', '<div class="note"><p style="margin:0">Размещайте рекламу в VK, на Rutube или в Дзене. В Instagram можно размещать справочную информацию о собственных товарах и услугах на своей странице, если конкретный материал не является рекламой. Цена и ссылка сами по себе не определяют статус; подробный маршрут — в схеме продвижения.</p></div>');
     $('#out').innerHTML = html; return;
   }
-  if (S.mt === 'cabinet' && !p.cabinet) {
-    html += sec(1, 'Этот способ здесь недоступен', '<div class="note"><p style="margin:0">У ' + esc(p.name) + ' нет рекламного кабинета для России. Выберите «Свой пост в своём канале» или «Покупаю пост у блогера», либо запустите рекламу в VK Рекламе или Яндекс Директе.</p></div>');
+  if ((S.mt === 'cabinet' && !p.cabinet)||(p.id==='direct'&&S.mt!=='cabinet')) {
+    html += sec(1, 'Для этого варианта нет готового плана в схеме', '<div class="note"><p style="margin:0">Для ' + esc(p.name) + ' выбранный способ не предусмотрен в этой учебной схеме. Проверьте фактические условия сервиса и выберите соответствующий способ; отсутствие инструкции не доказывает ни запрет законом, ни техническую недоступность.</p></div>');
     $('#out').innerHTML = html; return;
   }
 
@@ -214,17 +221,17 @@ function render() {
     if (s.id === 'contract' && S.mt === 'buy') notes += '<div class="pnote"><b>' + esc(p.name) + ':</b> ' + esc(p.buy) + '</div>';
     if (s.id === 'contract' && S.mt === 'cabinet') notes += '<div class="pnote"><b>' + esc(p.name) + ':</b> ' + esc(p.cabinet) + '</div>';
     if (s.platform === 'publish') notes += '<div class="pnote"><b>' + esc(p.name) + ':</b> ' + esc(p.publish) + '</div>';
-    if (s.id === 'publish') notes += '<details id="publish-example" class="pnote"><summary><b>Пример: обычный рекламный пост</b></summary><p>Этот пример предназначен для текстового рекламного поста на допустимой площадке. Замените поля своими данными; erid получите в ОРД до публикации.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere;font:inherit">Реклама. Рекламодатель: [сведения о рекламодателе]\nerid: [идентификатор из ОРД]\n\nГайд «Семейный бюджет»: таблицы и примеры планирования расходов.\nСостав, цена и условия получения: [страница материала]</pre><p>В примере erid размещён текстом. Его одновременное дублирование в ссылке не является универсальным требованием. Для видео и других форматов проверьте применимый способ по приказу РКН № 68.</p><p>Если рекламируете дистанционную продажу печатной книги, дополнительно учтите сведения о продавце по статье 8 закона о рекламе.</p></details>';
+    if (s.id === 'publish') notes += '<details id="publish-example" class="pnote"><summary><b>Пример: обычный рекламный пост</b></summary><p>Этот пример предназначен для текстового рекламного поста на допустимой площадке. Замените поля своими данными; erid получите в ОРД до публикации.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere;font:inherit">Реклама. Рекламодатель: [сведения о рекламодателе]\nerid: [идентификатор из ОРД]\n\nГайд «Семейный бюджет»: таблицы и примеры планирования расходов.\nСостав, цена и условия получения: [страница материала]</pre><p>В примере erid размещён текстом. Его одновременное дублирование в ссылке не является универсальным требованием. Для видео и других форматов проверьте применимый способ по приказу РКН № 68.</p><p>При применимости ст. 8 закона о рекламе укажите сведения о продавце: организация — наименование, место нахождения, ОГРН; ИП — ФИО, ОГРНИП; плательщик НПД без ИП — ФИО, ИНН.</p></details>';
     if (s.id === 'report') notes += '<details class="pnote"><summary><b>Три случая отчётности</b></summary><p><b>1. Размещение по договору продолжается.</b> Сведения передают в течение 30 календарных дней после окончания месяца распространения. Статистика не должна ждать многомесячного акта.</p><p><b>2. Обязательства исполнены, пост остался.</b> Пункт 10 Правил № 974 предусматривает передачу сведений в течение года со дня исполнения договорного обязательства. Не определяйте этот срок только по дате акта или доступности поста.</p><p><b>3. Реклама в составе авторского произведения в форме видео.</b> Указанный годичный предел для неё не применяется. Обычный видеоролик не следует автоматически считать именно такой интеграцией.</p><p><b>Самореклама без договора.</b> ОРД-А указывает год с публикации. Это порядок оператора; прямое подтверждение универсального отсчёта по пункту 10 не получено.</p><p><a href="LEGAL_REVIEW_2026-11-24.md">Основания и нерешённые вопросы · 24.11.2026</a></p></details>';
-    if (s.id === 'publish') notes += '<details class="pnote"><summary><b>erid: форматы и изменения</b></summary><p>Пометка допустима в начале или конце текста, поверх текстово-графического блока, в начале и (или) поверх видео. Она должна быть контрастной и доступной для визуализации. Альтернатива — предусмотренный технический способ в ссылке. Для трансляции заранее согласуйте способ с ОРД.</p><p>Повторное размещение одного креатива не всегда требует нового erid. Сверьте исходный договор и учёт размещений. Порядок правок зависит от ОРД: Яндекс после первого показа предлагает новый креатив, ОРД-А допускает отдельные небольшие правки с обновлением образца.</p><p>Приказ РКН № 68, пункты 10–13; инструкции операторов. Сверка 24.11.2026.</p></details>';
+    if (s.id === 'publish') notes += '<details class="pnote"><summary><b>erid: форматы и изменения</b></summary><p>Пометка erid допустима в начале или конце текста, поверх текстово-графического блока, в начале и (или) поверх видео. Она должна быть контрастной и доступной для визуализации. Альтернатива — предусмотренный технический способ в ссылке. Для трансляции заранее согласуйте способ с ОРД.</p><p>Повторное размещение одного креатива не всегда требует нового erid. Сверьте исходный договор и учёт размещений. Порядок правок зависит от ОРД: Яндекс после первого показа предлагает новый креатив, ОРД-А допускает отдельные небольшие правки с обновлением образца.</p><p>Приказ РКН № 68, пункты 10–13; инструкции операторов. Сверка 24.11.2026.</p></details>';
     const ex = s.example && (s.example[S.mt] || s.example.all);
     if (ex) notes += '<div class="pnote ex"><b>Пример:</b> ' + esc(ex) + '</div>';
     return '<li class="ps"><span class="pn" aria-hidden="true">' + (i + 1) + '</span><div class="pb"><h3>' + esc(s.title) + '</h3><p>' + esc(t) + '</p>' + notes + '</div></li>';
   }).join('');
   html += sec(1, 'Ваши шаги: ' + m.name.toLowerCase(), '<ol class="plan">' + items + '</ol>');
 
-  const keys = S.mt === 'buy' ? ['marking', 'adlabel', 'erir', 'registry', 'content'] : S.mt === 'own' ? ['marking', 'adlabel', 'erir', 'content'] : ['content'];
-  html += sec(2, 'Ответственность ' + who, '<div class="big" style="background:var(--brand);flex:none"><div class="fines3">' + keys.map((k) => {
+  const keys = ['marking','adlabel','erir','registry','content']; if(S.mt!=='own')keys.push('fee3');
+  html += sec(2, 'Возможная ответственность при установленном нарушении: ' + who, '<div class="big" style="background:var(--brand);flex:none"><div class="fines3">' + keys.map((k) => {
     const f = D.fines[k];
     return '<div class="fine"><span><b>' + esc(f.title) + ':</b> ' + esc(f[S.form] != null ? f[S.form] : f[curCol()]) + (f.verify ? '<span class="vf">сверить</span>' : '') + '</span><small>' + esc(f.law) + (f.note ? ' · ' + esc(f.note) : '') + '</small></div>';
   }).join('') + '</div></div>');
@@ -248,9 +255,9 @@ document.addEventListener('click', (e) => { const t = e.target.closest('[data-th
 $('#form').innerHTML = D.forms.map((f) => '<option value="' + f.id + '">' + esc(f.name) + '</option>').join('');
 $('#pl').innerHTML = M.platforms.map((p) => '<option value="' + p.id + '">' + esc(p.name) + '</option>').join('');
 $('#mt').innerHTML = M.methods.map((m) => '<option value="' + m.id + '">' + esc(m.name) + '</option>').join('');
-$('#form').value = S.form; $('#pl').value = S.pl; $('#mt').value = S.mt;
-['form', 'pl', 'mt'].forEach((k) => $('#' + k).addEventListener('change', (e) => { S[k] = e.target.value; render(); }));
-$('#legal').textContent = 'Предлагаемая локальная редакция 24.11.2026. Это разбор, а не юридическое заключение. Порядок для конкретного формата и нерешённые условия требуют проверки.';
+$('#form').value = S.form; $('#pl').value = S.pl; $('#mt').value = S.mt; $('#classification').value=S.classification;
+['form', 'pl', 'mt','classification'].forEach((k) => $('#' + k).addEventListener('change', (e) => { S[k] = e.target.value; render(); }));
+$('#legal').textContent = 'Предлагаемая редакция v63 · 06.12.2026. Это разбор, а не юридическое заключение. Порядок для конкретного формата и нерешённые условия требуют проверки.';
 setTheme(store.get('skhema-theme', 'auto'));
 render();
 }

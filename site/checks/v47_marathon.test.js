@@ -1,0 +1,14 @@
+'use strict';
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const root=__dirname+'/../',page=fs.readFileSync(root+'index.html','utf8');
+function load(overlay){const c={window:{}};for(const f of page.matchAll(/<script src="([^"]+)"/g))if(overlay||f[1]!=='goal4-v47.js')vm.runInNewContext(fs.readFileSync(root+f[1],'utf8'),c);return c.window;}
+const B=load(false),A=load(true),D=A.SCHEMA;
+for(const goal of Object.keys(D.start).filter(x=>x!=='marathon'))assert.equal(JSON.stringify(D.start[goal]),JSON.stringify(B.SCHEMA.start[goal]),goal);
+for(const k of Object.keys(D).filter(x=>x!=='start'))assert.equal(JSON.stringify(D[k]),JSON.stringify(B.SCHEMA[k]),k);
+const rows=D.start.marathon.flatMap(x=>x.children),base=B.SCHEMA.start.marathon.flatMap(x=>x.children);
+assert.equal(rows.length,35);assert.equal(D.start.marathon.length,9);assert.equal(rows.filter(n=>!n.dest).length,8);
+const S={goal:'marathon',blogPublisherByGoal:{marathon:'vk'}},ui=A.Goal4V47.create({D,S,esc:x=>x,formNote:()=>'',fineRows:()=>''});
+let routes=0,examples=0,counts={};
+for(let i=0;i<rows.length;i++){const n=rows[i],b=base[i];for(const k of ['id','risk','dest','fines'])assert.equal(JSON.stringify(n[k]),JSON.stringify(b[k]),n.id+' '+k);const h=A.CardHelp.get(n);assert.equal(h.examples.length,2);assert(h.links.length>0);examples+=h.examples.length;const p=D.start.marathon.find(g=>g.children.includes(n));for(const dest of n.dest||[]){const d=ui.destination(n,dest),html=ui.out(n,d,p),out=ui.summary(n,d,'ИП',p);assert(!html.includes('undefined'));assert(out.legal.includes('v47'));assert(out.path.includes(n.name));const t=ui.kind(n,dest);counts[t]=(counts[t]||0)+1;assert.equal(html.includes('Дополнительная проверка марафона'),t==='offer');assert.equal(out.blocks.some(x=>x[0]==='Дополнительная проверка марафона'),t==='offer');if(n.id==='m-vk-prize')assert(html.includes('Конкурс с призом')&&html.includes('условием участия')&&html.includes('покупка'));if(n.id==='m-free-reg')assert(html.includes('Бесплатная регистрация — не покупка'));if(n.id==='m-tg-chat')assert(html.includes('Отчёты и отзывы в рекламе'));routes++;}}
+let states=0;for(const n of rows.filter(n=>A.PromotionAudit.requiresPublisher('marathon',{id:'bloggers'},n))){const a=D.start.marathon.find(g=>g.id==='bloggers');for(const id of ['',...D.bookPublishers.map(x=>x.id)]){S.blogPublisherByGoal.marathon=id;const notice=A.PromotionAudit.sourceNotice('marathon',a,n,S);assert.equal(notice.blocked,['','instagram','other'].includes(id));if(!notice.blocked){const d=ui.destination(n,n.dest[0]);assert(ui.out(n,d,a).includes(notice.message));assert(ui.summary(n,d,'ИП',a).blocks.some(b=>b[1].includes(notice.message)));}states++;}}
+assert.equal(routes,31);assert.equal(examples,70);assert.equal(states,30);console.log(JSON.stringify({methods:rows.length,examples,routes,counts,publisherStates:states,terminals:8,otherGoalsIdentical:true}));

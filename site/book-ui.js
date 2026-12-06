@@ -140,7 +140,7 @@ window.BookUI = {
       const publication = publicationInfo(a, b);
       if (publication) blocks.push(['Фактическая площадка публикации', [publication.name, publication.text]]);
       const issue = publicationIssue(a, b);
-      if (issue) { blocks.push(['Статус маршрута', [issue.title, issue.blocked ? 'Рекламный путь здесь не продолжается.' : 'Готовность рекламного размещения не подтверждена.']]); return blocks; }
+      if (issue) { blocks.push(['Статус маршрута', [issue.title, issue.blocked ? 'Рекламное размещение запрещено. Дальнейший путь показан только для учебного разбора.' : 'Готовность рекламного размещения не подтверждена. Дальнейший путь условный.']]); if(!p) return blocks; }
       if (a && ['telegram', 'youtube'].includes(a.id)) blocks.push(['Риск исходной площадки', [a.details]]);
       if (a && ['instagram', 'tiktok'].includes(a.id)) blocks.push(['Условия исходной площадки', [a.details]]);
       if (S.scope === 'promotion' && (!b || (b.dest && !b.dest.includes(p?.id)))) { blocks.push(['Маршрут не завершён', ['Выберите способ и результат на следующих шагах. Переход к заказу ещё не выбран.']]); return blocks; }
