@@ -1,6 +1,6 @@
 {
-  "version": "v76-APPROVED-2026-12-07",
-  "status": "v76 — справочный комплект утверждён пользователем 07.12.2026.",
+  "version": "v77-UX-DRAFT-2026-12-07",
+  "status": "v77 — проект правок удобства использования; правовая база v76 от 07.12.2026, без изменений.",
   "base_repository": "9479797/ru-legal-online",
   "base_commit": "d636901b40a77f0edf2edcb6667b44dbc369e219",
   "old_book_links_preserved": 56,
@@ -39,7 +39,7 @@
     "checks/V63_README.md": "dec4fe778d1016386eb2bb02b4618c8268e3de043a1f858d8ef10f2ff346ced1",
     "checks/V64_README.md": "b2374421e858cf121e822bcf1b3d7dc32f8b0a4136020b38d4a2a57b41fc25f5",
     "checks/all_goal_sectioning.test.js": "306f1f6fa9a13fdd6001c08fa70e056dee731570b8194a0cd4c5e2ee2038fb2a",
-    "checks/browser_smoke.cjs": "f93a0fd11c49296d9c781b43ff86619ae16986fd22ad70c3d68225ae89e69277",
+    "checks/browser_smoke.cjs": "facf8ea70841342217c3da6c548754ca461ed7d8c6ef5086cdb7d6294aac1e58",
     "checks/card_help.test.js": "a3072260871003d136365f2084cd3420aca0bcc316ed29a62e3f8eb1220c40bb",
     "checks/consult_legal.test.js": "9afdd7904a2e02802c3c26facdbf66c8f2d60f3bad2bfa6b2b8df44556bd158d",
     "checks/desktop_board.test.js": "0eaa3e094ccd8bf7d38b2e9c95488610fff9ce07ce3dac9998c88af04a1cdc75",
@@ -121,10 +121,10 @@
     "goal7-v50.js": "dc1b676924a18eaa3f50f3110c0d666c5d84a7a1b94aff2e1f60f92e0219508f",
     "goal8-v51.js": "c53215ea0c102b368692ade9ba53521a4c3593a915868d358962afb9ae9aafd8",
     "goal9-v52.js": "729f589343943381c735e81deb3767561ecf339cefb2598dd28377e0796b1525",
-    "index.html": "4f404768b24a54bc0edd81157ee6b1c55563c6122556b49bb823b93e1017bb1a",
+    "index.html": "99e311b32e332848408318f12da5ff26de9de85e719c725741bbb4f60ecc2a1c",
     "instagram-legal.js": "d716c7a39994c53a0f06d81551973255e88ec0e06560f06f7c260e72af282014",
     "landing-review.js": "5516038949b6081104a5f4638cbac930823ee53a5c324ead92ea0a87f536c9f6",
-    "markirovka.html": "8c191b613c775dc8b5d2435ef816c9e51ee239cdd69ab83f5e6de864c78d0728",
+    "markirovka.html": "f42f343b19c4830f538373768672ea5add412d71a2ad2f9eba012f6544d04ebc",
     "markirovka.js": "e2dacb6ca438c461207fd5b9857292f4b0108aebe8e51f0a5172eebe507080a6",
     "p0-legal-review.js": "6b7dea07df67e0eccc11f5bbe42b0bc710b7d5b1b645dffeeba9570679605c80",
     "presale-legal.js": "83cb8b695eab1cfc78663270bcfda9d6c84c42de768cb620d70ad656016bcc6c",
@@ -237,7 +237,7 @@
   "palette_source_commit": "ce3ae10d2822a8a275c9c89891bba2f0fb435093",
   "risk_top_headers": true,
   "intrinsic_select_widths": true,
-  "browser_qa": "Согласованный комплект: CI 47799353268 и 47799353327 success. После изменения статуса — повторный CI.",
+  "browser_qa": "v77: ожидается CI, ранее пройдены проверки v76.",
   "desktop_settings_single_row": true,
   "desktop_settings_direction": "row",
   "stage_navigation": "rollback-without-scroll",
@@ -261,9 +261,9 @@
     "approved": false,
     "limitations": "Не проводилась полная медицинская правовая проверка и полноценный браузерный тест"
   },
-  "derived_from": "v75.3-PRACTICAL-DRAFT-2026-12-07",
-  "working_branch": "work/v75-practical-routes",
-  "pull_request": 64,
+  "derived_from": "v76-APPROVED-2026-12-07",
+  "working_branch": "work/v77-usability",
+  "pull_request": null,
   "main_merged": false,
   "last_checked": "2026-12-07",
   "site_backup_drive_folder": "https://drive.google.com/drive/folders/10BkTBIjl9sIcI2GvyHU4arxgByXkQ8gp",
@@ -296,8 +296,8 @@
     "adsell": "pending",
     "partner": "pending"
   },
-  "site_approved": true,
-  "site_approval_date": "2026-12-07",
+  "site_approved": false,
+  "site_approval_date": null,
   "site_approval_scope": "Утверждён конкретный комплект v76, включая уточнения v71 и v75.3. Не разрешение конкретных рекламных кампаний.",
   "merged_pull_requests": [
     42,
@@ -315,7 +315,7 @@
   "site_access_ci_run": "https://github.com/9479797/ru-legal-online/actions/runs/46243074005",
   "site_access_visual_qa": "Принята пользователем 29.11.2026; проверены изображения desktop/mobile. Исправлено обрезание панели при 1024–1440 px. Автоматические проверки GitHub Actions #46243074005 и #46243074019 успешны.",
   "site_access_merge_commit": "4ea7f753a099c2a59f216eece1210709e90b6018",
-  "work_base_commit": "fc22788e0cf31e3a0637bec1decf8305f88c7c92",
+  "work_base_commit": "e71c219f96e4fa71a6b26a2408d3e2e93e5460d9",
   "goal2_approved": true,
   "goal2_main_merged": true,
   "goal2_review_date": "2026-11-29",
@@ -628,5 +628,11 @@
     "transitions": 559,
     "terminals": 83,
     "approved_matrix_sha256": "d9168023fdbab667d9b63e68bcda41ddb8a0231c53dd4eb9e314e83d0aedec14"
+  },
+  "v77": {
+    "status": "draft",
+    "scope": "navigation, marking context, export feedback, version labels",
+    "legal_data_unchanged": true,
+    "base": "e71c219f96e4fa71a6b26a2408d3e2e93e5460d9"
   }
 }
