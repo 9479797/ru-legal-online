@@ -280,7 +280,7 @@ $('#pl').innerHTML = (fromScheme?'<option value="">Выберите площад
 $('#mt').innerHTML = (fromScheme?'<option value="">Выберите способ размещения</option>':'') + M.methods.map((m) => '<option value="' + m.id + '">' + esc(m.name) + '</option>').join('');
 $('#form').value = S.form; $('#pl').value = S.pl; $('#mt').value = S.mt; $('#classification').value=S.classification;
 ['form', 'pl', 'mt','classification'].forEach((k) => $('#' + k).addEventListener('change', (e) => { S[k] = e.target.value; render(); }));
-$('#legal').textContent = 'Утверждённая редакция v64 · 06.12.2026. Это разбор, а не юридическое заключение. Порядок для конкретного формата и нерешённые условия требуют проверки.';
+$('#legal').textContent = 'Справочная схема v77 · утверждена 07.12.2026. Это разбор, а не юридическое заключение. Порядок для конкретного формата и нерешённые условия требуют проверки.';
 setTheme(store.get('skhema-theme', 'auto'));
 render();
 }
