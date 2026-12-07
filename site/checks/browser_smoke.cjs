@@ -124,7 +124,7 @@ async function checkTwoModeUI(page){
   const requirement=await page.evaluate(()=>window.SaleFlow.inspect(window.SCHEMA,'course','csite','info').destination.requirement);
   const exportText=await page.evaluate(html=>new DOMParser().parseFromString(html,'text/html').body.textContent,saleFile);
   assert(exportText.includes(requirement),'Sale HTML export lost legal requirement');
-  assert(exportText.includes('Главное условие') && exportText.includes('Проект уточнений v71 · на согласовании'),'Sale export lost v71 structure or draft status');
+  assert(exportText.includes('Главное условие') && exportText.includes('v76 · утверждена 07.12.2026'),'Sale export lost approved v76 status or structure');
   await page.evaluate(()=>{window.print=()=>{};});
   await page.locator('#step-3 [data-save="print"]').click();
   assert((await page.locator('#print').textContent()).includes(requirement),'Sale print export lost legal requirement');
