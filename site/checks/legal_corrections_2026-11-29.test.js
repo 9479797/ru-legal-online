@@ -20,7 +20,7 @@ assert.equal(D.goals.find(g=>g.id==='book').legal_review_state,'partial');
 assert(D.goals.filter(g=>g.legal_review_state==='pending').length>=8);
 assert(index.includes('id="legal-review-status"'));
 assert(index.includes('goal.legal_review_state'));
-assert(index.includes('v77 — проект правок интерфейса · основа v76, утверждена 07.12.2026') && index.includes('Конкретную рекламную кампанию необходимо проверить отдельно.') && index.includes('Конкретная кампания не проверена'), 'Approved site must still flag unverified real campaigns');
+assert(index.includes('v77 — утверждена 07.12.2026 · справочная схема') && index.includes('Конкретную рекламную кампанию необходимо проверить отдельно.') && index.includes('Конкретная кампания не проверена'), 'Approved site must still flag unverified real campaigns');
 assert(!data.includes('Любой пост со ссылкой на покупку маркируется'));
 assert(!data.includes('Каждый пост партнёра со ссылкой — реклама'));
 assert(!data.includes('Образ медицинского работника запрещён в рекламе всего, что не является медицинской услугой, лекарством или медизделием'));
