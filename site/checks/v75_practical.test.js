@@ -87,3 +87,51 @@ assert.equal(tested,126);
 assert(html.includes('window.SharedV75.apply(D)'));
 assert(html.includes('window.SharedV75?.destination(D,S.goal,n,k)'));
 console.log('PASS v75.2: 414 methods, 559 transitions, 83 terminals, 14 shared cards, 21 routes, 126 result/form combinations; all earlier rows preserved.');
+
+const C=w.ContextV75;C.apply(D);C.apply(D);
+assert.deepEqual(inventory(),combined);
+const allMethods=Object.values(D.start).flatMap(ps=>ps.flatMap(p=>p.children||[]));
+assert.equal(allMethods.filter(n=>n.v75Reference).length,2);
+assert.equal(allMethods.filter(n=>!n.v75Reference).length,412);
+for(const [id,pair] of Object.entries(C.corrections)){
+ const n=allMethods.find(n=>n.id===id);assert(n);assert.equal(n.name,pair[0]);assert.equal(n.short,pair[1]);
+}
+const esc=s=>String(s).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+let cases=0,states=0;
+function audit(S,a,b,d){
+ const spec=C.spec(S,a,b,d);if(!spec)return;
+ cases++;
+ function visit(i){
+  if(i===spec.items.length){
+   const out=C.blocks(D,S,a,b,d);const v=C.values(S,spec),h=C.panel(S,a,b,d,esc);
+   assert(out.length&&h.includes('data-v75-context'));
+   for(const f of spec.items){const label=f.options.find(x=>x[0]===v[f.name])[1];assert(out[0][1].includes(f.label+': '+label+'.'));}
+   assert.equal(C.set(S,spec,'nonexistent','anything'),false);
+   if(v.consultKind==='med')assert(out.some(x=>x[0].includes('Медицинская консультация')));
+   if(v.partnerRole==='receive')assert(JSON.stringify(out).includes('Продажа рекламы'));
+   if('prepayment' in v)assert(JSON.stringify(out).includes('не подтверждает оплату'));
+   states++;return;
+  }
+  const f=spec.items[i];
+  if(f.fixed!==undefined){assert.equal(C.set(S,spec,f.name,'invalid'),false);visit(i+1);return;}
+  for(const [k] of f.options){assert(C.set(S,spec,f.name,k));visit(i+1);}
+ }
+ visit(0);
+ const round=JSON.parse(JSON.stringify(S));assert.deepEqual(JSON.parse(JSON.stringify(C.values(round,spec))),JSON.parse(JSON.stringify(C.values(S,spec))));
+}
+for(const g of ['presale','consult','partner']){
+ for(const p of w.SaleFlow.build(D,g,{}))audit({goal:g,scope:'sale'},p,p.children[0],null);
+}
+for(const g of ['presale','consult','partner','course']){
+ for(const a of D.start[g])for(const b of a.children||[])for(const id of b.dest||[]){
+  const d=shared.owns(b)?shared.destination(D,g,b,id):g==='presale'?presale.destination(b,id):{id};
+  audit({goal:g,scope:'promotion'},a,b,d);
+ }
+}
+assert.equal(C.spec({goal:'presale',scope:'promotion'},{id:'list'},{id:'p-wl-form'},{id:'plsite',routeResult:'signup'}),null);
+const ref=allMethods.find(n=>n.id==='cl-base-auto'),ref2=allMethods.find(n=>n.id==='cl-tg-bot');
+assert(ref.v75Reference&&ref2.v75Reference);
+assert(C.methodCards([ref],ref.id,(n)=>n.id).includes('data-v75-references open'));
+assert(C.blocks(D,{goal:'club',scope:'promotion'},{id:'base'},ref,null).some(x=>x[0].includes('вне продвижения')));
+assert(cases>=30&&states>=150);
+console.log('PASS v75.3: '+cases+' context routes, '+states+' selection states; 412 active cards + 2 references, 559 transitions, all IDs and risks preserved.');
