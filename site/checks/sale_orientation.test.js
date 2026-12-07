@@ -44,3 +44,6 @@ assert(html.includes('const sel = selected === n.id, saleNode=!!n.saleNode;')&&h
 assert(css.includes('.route-board.sale-board')&&css.includes('#685ad4')&&css.includes('#8A63DE'));
 assert(!html.includes('sale-choice'),'Old non-matching button grid must not return');
 console.log(JSON.stringify({status:'PASS',goals:10,places,modeCases,promotionHandoffs:edges.length,kinds:{sale:419,intermediate:88,no_purchase:1,unresolved:0}}));
+
+// v75 activation is tested separately from the historical inventory.
+require('./v75_practical.test.js');
