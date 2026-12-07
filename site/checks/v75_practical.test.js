@@ -45,3 +45,45 @@ assert(html.includes('window.PracticalV75?.refine(S.goal,n,p)'));
 assert.equal((html.match(/window\.PracticalV75\?\.blocks/g)||[]).length,2);
 for(const m of html.matchAll(/<script>([\s\S]*?)<\/script>/g))new vm.Script(m[1]);
 console.log('PASS v75.1: 400 methods, 538 transitions, 83 terminal methods, 9 exact additions, preserved risk and IDs, signup outcomes, source/summary hooks.');
+
+const shared=w.SharedV75;
+const earlier=inventory();shared.apply(D);shared.apply(D);
+const combined=inventory();
+const existing=new Map(combined.map(row=>[row.slice(0,3).join('|'),row]));
+assert.equal(combined.length,414);
+assert.equal(combined.reduce((s,n)=>s+n[4].length,0),559);
+assert.equal(combined.filter(n=>!n[4].length).length,83);
+for(const row of earlier)assert.deepEqual(existing.get(row.slice(0,3).join('|')),row);
+assert.equal(shared.entries.length,14);
+assert.equal(shared.entries.filter(e=>e.task==='B01').length,7);
+assert.equal(shared.entries.filter(e=>e.task==='B02').length,3);
+assert.equal(shared.entries.filter(e=>e.task==='B03').length,4);
+let tested=0;
+for(const e of shared.entries){
+ const a=D.start[e.goal].find(p=>p.id===e.platform),n=a.children.find(n=>n.id===e.id);
+ assert(shared.owns(n));assert.equal(n.risk,'y');
+ assert(n.fines.every(k=>D.fines[k]),e.id+' unknown fine');
+ assert(shared.guide(n).examples.length===2);
+ for(const d of e.dest){
+  const p=shared.destination(D,e.goal,n,d);assert.equal(p.id,d);
+  assert.equal(p.routeResult,e.goal==='consult'?'contact':'offer');
+  assert.equal(p.risk,D.places[d].risk==='r'?'r':'y');
+  for(const form of D.forms){
+   const out=shared.summary(D,e.goal,a,n,p,form.id);
+   assert(out.path.includes(n.name)&&out.path.includes(p.name));
+   assert(out.title.includes(form.name));
+   assert(out.blocks.every(b=>b[1].length&&b[1].every(x=>typeof x==='string'&&x.trim())));
+   assert(out.legal.includes('не разрешение'));
+   const s=JSON.stringify(out);
+   assert(!/undefined|null/.test(s),e.id);
+   if(e.type==='mail')assert(s.includes('согласи')&&s.includes('1362-р')&&s.includes('уведомление'));
+   if(e.type==='retarget')assert(s.includes('Контакты:')&&s.includes('Посетители:'));
+   if(e.goal==='consult')assert(s.includes('лицензию')&&s.includes('не подтверждение записи'));
+   tested++;
+  }
+ }
+}
+assert.equal(tested,126);
+assert(html.includes('window.SharedV75.apply(D)'));
+assert(html.includes('window.SharedV75?.destination(D,S.goal,n,k)'));
+console.log('PASS v75.2: 414 methods, 559 transitions, 83 terminals, 14 shared cards, 21 routes, 126 result/form combinations; all earlier rows preserved.');
