@@ -349,7 +349,7 @@ const baseRoutePlace = (n, k) => {
   if (n.id === 'tg-bot' && k === 'site') return Object.assign(p, { short: 'Бот даёт ссылку на предложение материала на сайте.' });
   return p;
 };
-const routePlace = (n,k) => window.PracticalV75.refine(S.goal,n,baseRoutePlace(n,k));
+const routePlace = (n,k) => {const p=baseRoutePlace(n,k);return window.PracticalV75?.refine(S.goal,n,p)??p;};
 const resolve = (n) => (n.place ? place(n.place, n.id) : n);
 const level1 = () => S.scope === 'sale' ? window.SaleFlow.build(D,S.goal,{product:S.product,format:S.format,sample:S.sample}) : (window.DesktopBoard?.platforms((D.start[S.goal] || []).map(resolve), 'all', S.goal) || (D.start[S.goal] || []).map(resolve));
 // v56: legal/technical review is independent of route availability.
@@ -466,7 +466,7 @@ const landingReview = (destination) => {const base=S.goal==='presale'&&['signup'
 
 /* Итог пути. link — способ из шага 2, from — площадка шага 1, p — место шага 3 (или площадка шага 1, если пути дальше нет) */
 function finalPanel(link,p,from) {
-  const additions=window.PracticalV75.blocks(S.goal,link,p).map(([title,items])=>'<section class="note"><h3>'+esc(title)+'</h3>'+list(items)+'</section>').join('');
+  const additions=(window.PracticalV75?.blocks(S.goal,link,p)||[]).map(([title,items])=>'<section class="note"><h3>'+esc(title)+'</h3>'+list(items)+'</section>').join('');
   return additions+baseFinalPanel(link,p,from);
 }
 function baseFinalPanel(link, p, from) {
@@ -609,7 +609,7 @@ function summaryParts() {
   const out=baseSummaryParts();
   if(S.scope!=='sale'){
     const [,b,d]=chain();
-    out.blocks.unshift(...window.PracticalV75.blocks(S.goal,b,d));
+    out.blocks.unshift(...(window.PracticalV75?.blocks(S.goal,b,d)||[]));
     out.legal='Проект v75.1 на согласовании; основа v70, проект v71. '+out.legal;
   }
   return out;
