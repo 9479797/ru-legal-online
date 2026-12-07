@@ -124,7 +124,7 @@ async function checkTwoModeUI(page){
   const requirement=await page.evaluate(()=>window.SaleFlow.inspect(window.SCHEMA,'course','csite','info').destination.requirement);
   const exportText=await page.evaluate(html=>new DOMParser().parseFromString(html,'text/html').body.textContent,saleFile);
   assert(exportText.includes(requirement),'Sale HTML export lost legal requirement');
-  assert(exportText.includes('Главное условие') && exportText.includes('v76 · утверждена 07.12.2026'),'Sale export lost approved v76 status or structure');
+  assert(exportText.includes('Главное условие') && exportText.includes('v77 · утверждена 07.12.2026'),'Sale export lost approved v77 status or structure');
   await page.evaluate(()=>{window.print=()=>{};});
   await page.locator('#step-3 [data-save="print"]').click();
   assert((await page.locator('#print').textContent()).includes(requirement),'Sale print export lost legal requirement');
@@ -418,6 +418,35 @@ async function checkV753(page){
  }
  console.log('PASS v75.3: independent context choices, reports, export, persistence, two reference warnings.');
 }
+async function checkV77Usability(page){
+  await page.evaluate(()=>localStorage.clear());
+  await page.goto(new URL('index.html',page.url()).href);
+  await page.locator('#goal').selectOption('book');
+  await selectCard(page,0,'site');await selectCard(page,1,'book-site-page');await selectCard(page,2,'site');
+  await selectCard(page,0,'site');await selectCard(page,1,'book-site-page');
+  const state=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('skhema-state-all')));
+  assert.deepEqual((await state()).path,['site','book-site-page','site'],'Repeated selection lost route');
+  await page.locator('[data-open-result]').click();
+  const dialog=page.locator('dialog[open]');
+  const [download]=await Promise.all([page.waitForEvent('download'),dialog.locator('[data-save="file"]').click()]);
+  assert(await download.path(),'Promotion download missing');
+  assert((await dialog.locator('.savemsg').textContent()).includes('Запрос на скачивание'),'Notice must be visible in the dialog');
+  await dialog.locator('.x').click();
+  const form=await page.locator('#form option').first().getAttribute('value');
+  await page.locator('#form').selectOption(form);
+  await Promise.all([page.waitForURL(/markirovka\.html\?/, {waitUntil:'domcontentloaded'}),page.locator('#marking-link').click()]);
+  await page.locator('#form option').first().waitFor({state:'attached'});
+  assert.equal(await page.locator('#form').inputValue(),form);
+  assert.equal(await page.locator('#pl').inputValue(),'site');
+  assert.equal(await page.locator('#mt').inputValue(),'');
+  assert.equal(await page.locator('#classification').inputValue(),'unknown');
+  assert(await page.locator('#route-prefill').isVisible());
+  await Promise.all([page.waitForURL(/index\.html$/, {waitUntil:'domcontentloaded'}),page.locator('a[href="index.html"]').click()]);
+  await page.locator('#steps [data-pick="0"]').first().waitFor({state:'attached'});
+  assert.deepEqual((await state()).path,['site','book-site-page','site'],'Returning from marking lost route');
+  assert.equal(await page.locator('#form').inputValue(),form);
+  console.log('PASS v77: repeated selection, dialog download notice, marking context and route return.');
+}
 async function main(){
   const server=serverForSite();
   await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve);});
@@ -440,6 +469,7 @@ async function main(){
     await checkV75(page);
     await checkV752(page);
     await checkV753(page);
+    await checkV77Usability(page);
     await page.evaluate(()=>localStorage.clear());
     for (const width of [320,390,430]) {
       await page.setViewportSize({width,height:844});
