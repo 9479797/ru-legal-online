@@ -151,6 +151,7 @@ dialog::backdrop{background:rgba(20,21,34,.45)}
 <div><label for="classification">Что представляет собой материал</label><div class="sw"><select id="classification"><option value="ad">Реклама — учебный план</option><option value="info">Справочная информация</option><option value="unknown">Статус не определён</option></select></div></div>
 </div>
 </section>
+<p id="route-prefill" class="note" hidden></p>
 <div id="out" style="display:flex;flex-direction:column;gap:28px"></div>
 </main>
 
@@ -183,7 +184,24 @@ if (!['ad','info','unknown'].includes(S.classification)) S.classification='ad';
 if (!D.forms.some((f) => f.id === S.form)) S.form = 'ip';
 if (!M.platforms.some((p) => p.id === S.pl)) S.pl = 'vk';
 if (!M.methods.some((m) => m.id === S.mt)) S.mt = 'own';
-if (location.hash === '#publish-example') { S.mt = 'own'; S.pl = 'vk'; S.classification='ad'; }
+const incoming = new URLSearchParams(location.search);
+const fromScheme = incoming.get('from') === 'scheme';
+const example = location.hash === '#publish-example';
+if ((fromScheme || example) && D.forms.some(f=>f.id===incoming.get('form'))) S.form=incoming.get('form');
+if (fromScheme) {
+  S.pl=M.platforms.some(p=>p.id===incoming.get('pl'))?incoming.get('pl'):'';
+  S.mt=M.methods.some(m=>m.id===incoming.get('mt'))?incoming.get('mt'):'';
+  S.classification='unknown';
+  const notice=$('#route-prefill');
+  notice.hidden=false;
+  notice.textContent='Из схемы перенесены только известные параметры. Уточните фактическую площадку, способ размещения и характер материала. Яндекс Директ — кабинет: проверяйте фактическое место показа.';
+}
+if (example) {
+  S.mt='own'; S.pl='vk'; S.classification='ad';
+  const notice=$('#route-prefill');
+  notice.hidden=false;
+  notice.textContent='Учебный пример рекламного поста в VK, не оценка вашей публикации.';
+}
 
 function sec(num, title, body) {
   return '<section class="step" aria-labelledby="s' + num + '"><div class="sh"><span class="num" aria-hidden="true">0' + num + '</span><h2 id="s' + num + '">' + esc(title) + '</h2></div>' + body + '</section>';
@@ -196,6 +214,10 @@ function render() {
   const p = M.platforms.find((x) => x.id === S.pl);
   const m = M.methods.find((x) => x.id === S.mt);
   const who = D.formWho[S.form];
+  if (!p || !m) {
+    $('#out').innerHTML='<div class="note"><p>Выберите фактическую площадку и способ размещения, чтобы открыть соответствующий учебный план.</p></div>';
+    return;
+  }
   let html = '';
   const bg = 'var(--' + p.risk + ')';
   html += '<div class="status ' + p.risk + '" style="background:' + bg + '"><h3>' + esc(p.name) + ' · ' + RL[p.risk] + '</h3><p>' + esc(p.status) + '</p></div>';
@@ -254,8 +276,8 @@ function setTheme(m) {
 document.addEventListener('click', (e) => { const t = e.target.closest('[data-theme-set]'); if (t) setTheme(t.dataset.themeSet); });
 
 $('#form').innerHTML = D.forms.map((f) => '<option value="' + f.id + '">' + esc(f.name) + '</option>').join('');
-$('#pl').innerHTML = M.platforms.map((p) => '<option value="' + p.id + '">' + esc(p.name) + '</option>').join('');
-$('#mt').innerHTML = M.methods.map((m) => '<option value="' + m.id + '">' + esc(m.name) + '</option>').join('');
+$('#pl').innerHTML = (fromScheme?'<option value="">Выберите площадку</option>':'') + M.platforms.map((p) => '<option value="' + p.id + '">' + esc(p.name) + '</option>').join('');
+$('#mt').innerHTML = (fromScheme?'<option value="">Выберите способ размещения</option>':'') + M.methods.map((m) => '<option value="' + m.id + '">' + esc(m.name) + '</option>').join('');
 $('#form').value = S.form; $('#pl').value = S.pl; $('#mt').value = S.mt; $('#classification').value=S.classification;
 ['form', 'pl', 'mt','classification'].forEach((k) => $('#' + k).addEventListener('change', (e) => { S[k] = e.target.value; render(); }));
 $('#legal').textContent = 'Утверждённая редакция v64 · 06.12.2026. Это разбор, а не юридическое заключение. Порядок для конкретного формата и нерешённые условия требуют проверки.';
