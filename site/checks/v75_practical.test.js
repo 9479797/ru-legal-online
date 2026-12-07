@@ -41,7 +41,7 @@ for(const [g,id] of [['doula','d-tg-expert'],['partner','pt-promo'],['book','vk-
  assert(!n.dest.includes(g==='doula'?'dsite':g==='partner'?'pcontract':'market'));
 }
 assert(html.includes('window.PracticalV75.apply(D)'));
-assert(html.includes('window.PracticalV75.refine(S.goal,n,baseRoutePlace(n,k))'));
-assert.equal((html.match(/window\.PracticalV75\.blocks/g)||[]).length,2);
+assert(html.includes('window.PracticalV75?.refine(S.goal,n,p)'));
+assert.equal((html.match(/window\.PracticalV75\?\.blocks/g)||[]).length,2);
 for(const m of html.matchAll(/<script>([\s\S]*?)<\/script>/g))new vm.Script(m[1]);
 console.log('PASS v75.1: 400 methods, 538 transitions, 83 terminal methods, 9 exact additions, preserved risk and IDs, signup outcomes, source/summary hooks.');
