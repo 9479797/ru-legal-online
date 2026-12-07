@@ -337,6 +337,35 @@ async function checkV75(page){
   }
   console.log('PASS v75.1: all nine added transitions, visible result, print and reload.');
 }
+async function checkV752(page){
+ const entries=await page.evaluate(()=>window.SharedV75.entries);
+ assert.equal(entries.length,14);
+ let checked=0;
+ for(const e of entries){
+  for(const d of e.dest){
+   await page.evaluate(()=>localStorage.clear());
+   await page.reload({waitUntil:'domcontentloaded'});
+   await page.locator('#goal').selectOption(e.goal);
+   await selectCard(page,0,e.platform);
+   await selectCard(page,1,e.id);
+   await selectCard(page,2,d);
+   const expected='Условия исходного материала';
+   assert((await page.locator('#step-4').textContent()).includes(expected),e.id+' result missing');
+   await page.locator('#steps [data-open-result]').first().click();
+   const dialog=page.locator('dialog[open]');
+   assert((await dialog.textContent()).includes(expected),e.id+' dialog missing');
+   await page.evaluate(()=>{window.print=()=>{};});
+   await dialog.locator('[data-save="print"]').click();
+   assert((await page.locator('#print').textContent()).includes(expected),e.id+' print missing');
+   await dialog.locator('.x').click();
+   await page.reload({waitUntil:'domcontentloaded'});
+   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('skhema-state-all')).path),[e.platform,e.id,d]);
+   checked++;
+  }
+ }
+ assert.equal(checked,21);
+ console.log('PASS v75.2: all 21 shared routes, visible result, print and reload.');
+}
 async function main(){
   const server=serverForSite();
   await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve);});
@@ -357,6 +386,7 @@ async function main(){
     await checkPresaleDraft(page);
     await checkPromotionAudit(page);
     await checkV75(page);
+    await checkV752(page);
     await page.evaluate(()=>localStorage.clear());
     for (const width of [320,390,430]) {
       await page.setViewportSize({width,height:844});
