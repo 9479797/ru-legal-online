@@ -53,7 +53,7 @@ function blocks(goal,n,p){
 function refine(goal,n,p){
  if(!p||!n)return p;
  const out={...p},c=conditional(goal,n,p.id);
- if(c){out.risk='y';out.name=(goal==='book'?'Книжный сервис':goal==='presale'?'GetCourse: предложение курса':'Свой сайт: предложение курса')+' (условно)';out.short='Подтвердить фактическую страницу и возможность перехода; не подтверждает покупку.';out.details=(out.details||'')+' '+(goal==='book'?marketCheck:goal==='presale'?gcCheck:partnerCheck);}
+ if(c){out.risk=p.risk==='r'?'r':'y';out.name=(goal==='book'?'Книжный сервис':goal==='presale'?'GetCourse: предложение курса':'Свой сайт: предложение курса')+' (условно)';out.short='Подтвердить фактическую страницу и возможность перехода; не подтверждает покупку.';out.details=(out.details||'')+' '+(goal==='book'?marketCheck:goal==='presale'?gcCheck:partnerCheck);}
  if(goal==='presale'&&p.id==='prepay'){out.name=labels.prepay;out.short='Условие предложения, не отдельная площадка и не подтверждённая оплата.';}
  if(goal==='course'&&n.id==='c-web-reg'&&p.id==='csite'){out.name='Свой сайт: форма регистрации';out.short='Регистрация на вебинар — не покупка курса.';}
  if(goal==='consult'&&['conslay','consmed'].includes(p.id)){out.name=labels[p.id];out.short='Тип услуги, фактическое место предложения необходимо уточнить.';}
