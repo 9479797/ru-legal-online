@@ -434,13 +434,15 @@ async function checkV77Usability(page){
   await dialog.locator('.x').click();
   const form=await page.locator('#form option').first().getAttribute('value');
   await page.locator('#form').selectOption(form);
-  await page.locator('#marking-link').click();
+  await Promise.all([page.waitForURL(/markirovka\.html\?/, {waitUntil:'domcontentloaded'}),page.locator('#marking-link').click()]);
+  await page.locator('#form option').first().waitFor({state:'attached'});
   assert.equal(await page.locator('#form').inputValue(),form);
   assert.equal(await page.locator('#pl').inputValue(),'site');
   assert.equal(await page.locator('#mt').inputValue(),'');
   assert.equal(await page.locator('#classification').inputValue(),'unknown');
   assert(await page.locator('#route-prefill').isVisible());
-  await page.locator('a[href="index.html"]').click();
+  await Promise.all([page.waitForURL(/index\.html$/, {waitUntil:'domcontentloaded'}),page.locator('a[href="index.html"]').click()]);
+  await page.locator('#steps [data-pick="0"]').first().waitFor({state:'attached'});
   assert.deepEqual((await state()).path,['site','book-site-page','site'],'Returning from marking lost route');
   assert.equal(await page.locator('#form').inputValue(),form);
   console.log('PASS v77: repeated selection, dialog download notice, marking context and route return.');
