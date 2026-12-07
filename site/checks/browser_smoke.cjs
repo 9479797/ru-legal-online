@@ -310,6 +310,33 @@ async function checkPromotionAudit(page){
   assert.equal(await page.locator('#steps [data-pick="0"]').count()>0,true,'Approved presale goal lost');
 }
 
+async function checkV75(page){
+  const cases=await page.evaluate(()=>window.PracticalV75.extra);
+  assert.equal(cases.length,9);
+  for(const [goal,platform,method,destination,caseId] of cases){
+    await page.evaluate(()=>localStorage.clear());
+    await page.reload({waitUntil:'domcontentloaded'});
+    await page.locator('#goal').selectOption(goal);
+    await selectCard(page,0,platform);
+    await selectCard(page,1,method);
+    const pub=page.locator('#actual-blog-publisher');
+    if(await pub.count())await pub.selectOption('vk');
+    await selectCard(page,2,destination);
+    const expected=caseId==='P11'?'Результат: запрос уведомления':caseId==='P12'?'Регистрация и сервисное уведомление':'Условный переход — проверить до использования';
+    const result=page.locator('#step-4');
+    assert((await result.textContent()).includes(expected),caseId+' missing result');
+    await page.locator('#steps [data-open-result]').first().click();
+    const dialog=page.locator('dialog[open]');
+    assert((await dialog.textContent()).includes(expected),caseId+' missing visible result');
+    await page.evaluate(()=>{window.print=()=>{};});
+    await dialog.locator('[data-save="print"]').click();
+    assert((await page.locator('#print').textContent()).includes(expected),caseId+' missing export block');
+    await dialog.locator('.x').click();
+    await page.reload({waitUntil:'domcontentloaded'});
+    assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('skhema-state-all')).path),[platform,method,destination],caseId+' missing persisted path');
+  }
+  console.log('PASS v75.1: all nine added transitions, visible result, print and reload.');
+}
 async function main(){
   const server=serverForSite();
   await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve);});
@@ -329,6 +356,7 @@ async function main(){
     await checkCriticalTerminals(page);
     await checkPresaleDraft(page);
     await checkPromotionAudit(page);
+    await checkV75(page);
     await page.evaluate(()=>localStorage.clear());
     for (const width of [320,390,430]) {
       await page.setViewportSize({width,height:844});
