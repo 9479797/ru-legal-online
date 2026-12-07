@@ -86,7 +86,7 @@ function summary(D,g,a,n,p,form){
  const f=D.forms.find(x=>x.id===form)||D.forms.find(x=>x.name===form);
  const fines=n.fines.map(k=>D.fines[k]).filter(Boolean);
  if(fines.length)blocks.push(['Ответственность при установленном нарушении',fines.map(x=>x.title+': '+(x[f?.id]??x[f?.col]??'проверить субъект и состав')+' ('+x.law+'); применимость и актуальность проверяются отдельно.')]);
- return {title:goal.name+' · '+(f?.name||form),path:[a.name,n.name,p.name].join(' → '),blocks,legal:'Проект v75.2 на согласовании. Условный учебный маршрут, не разрешение рекламного размещения.'};
+ return {title:goal.name+' · '+(f?.name||form),path:[a.name,n.name,p.name].join(' → '),blocks,legal:'Редакция v76 утверждена 07.12.2026. Условный учебный маршрут, не разрешение рекламного размещения.'};
 }
 function guide(n){if(!owns(n))return null;const t=templates[n.v75Shared];return {explanation:t.details,examples:[{label:'Пример корректного действия',text:t.examples[0],why:t.why},{label:'Пример ошибки',text:t.examples[1],why:t.why}],links:t.links};}
 root.SharedV75={apply,owns,destination,summary,guide,entries};
