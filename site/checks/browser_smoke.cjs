@@ -124,7 +124,7 @@ async function checkTwoModeUI(page){
   const requirement=await page.evaluate(()=>window.SaleFlow.inspect(window.SCHEMA,'course','csite','info').destination.requirement);
   const exportText=await page.evaluate(html=>new DOMParser().parseFromString(html,'text/html').body.textContent,saleFile);
   assert(exportText.includes(requirement),'Sale HTML export lost legal requirement');
-  assert(exportText.includes('Главное условие') && exportText.includes('Редакция v70 · утверждена 06.12.2026'),'Sale export lost v70 structure or approval status');
+  assert(exportText.includes('Главное условие') && exportText.includes('v76 · утверждена 07.12.2026'),'Sale export lost approved v76 status or structure');
   await page.evaluate(()=>{window.print=()=>{};});
   await page.locator('#step-3 [data-save="print"]').click();
   assert((await page.locator('#print').textContent()).includes(requirement),'Sale print export lost legal requirement');
@@ -310,6 +310,114 @@ async function checkPromotionAudit(page){
   assert.equal(await page.locator('#steps [data-pick="0"]').count()>0,true,'Approved presale goal lost');
 }
 
+async function checkV75(page){
+  const cases=await page.evaluate(()=>window.PracticalV75.extra);
+  assert.equal(cases.length,9);
+  for(const [goal,platform,method,destination,caseId] of cases){
+    await page.evaluate(()=>localStorage.clear());
+    await page.reload({waitUntil:'domcontentloaded'});
+    await page.locator('#goal').selectOption(goal);
+    await selectCard(page,0,platform);
+    await selectCard(page,1,method);
+    const pub=page.locator('#actual-blog-publisher');
+    if(await pub.count())await pub.selectOption('vk');
+    await selectCard(page,2,destination);
+    const expected=caseId==='P11'?'Результат: запрос уведомления':caseId==='P12'?'Регистрация и сервисное уведомление':'Условный переход — проверить до использования';
+    const result=page.locator('#step-4');
+    assert((await result.textContent()).includes(expected),caseId+' missing result');
+    await page.locator('#steps [data-open-result]').first().click();
+    const dialog=page.locator('dialog[open]');
+    assert((await dialog.textContent()).includes(expected),caseId+' missing visible result');
+    await page.evaluate(()=>{window.print=()=>{};});
+    await dialog.locator('[data-save="print"]').click();
+    assert((await page.locator('#print').textContent()).includes(expected),caseId+' missing export block');
+    await dialog.locator('.x').click();
+    await page.reload({waitUntil:'domcontentloaded'});
+    assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('skhema-state-all')).path),[platform,method,destination],caseId+' missing persisted path');
+  }
+  console.log('PASS v75.1: all nine added transitions, visible result, print and reload.');
+}
+async function checkV752(page){
+ const entries=await page.evaluate(()=>window.SharedV75.entries);
+ assert.equal(entries.length,14);
+ let checked=0;
+ for(const e of entries){
+  for(const d of e.dest){
+   await page.evaluate(()=>localStorage.clear());
+   await page.reload({waitUntil:'domcontentloaded'});
+   await page.locator('#goal').selectOption(e.goal);
+   await selectCard(page,0,e.platform);
+   await selectCard(page,1,e.id);
+   await selectCard(page,2,d);
+   const expected='Условия исходного материала';
+   assert((await page.locator('#step-4').textContent()).includes(expected),e.id+' result missing');
+   await page.locator('#steps [data-open-result]').first().click();
+   const dialog=page.locator('dialog[open]');
+   assert((await dialog.textContent()).includes(expected),e.id+' dialog missing');
+   await page.evaluate(()=>{window.print=()=>{};});
+   await dialog.locator('[data-save="print"]').click();
+   assert((await page.locator('#print').textContent()).includes(expected),e.id+' print missing');
+   await dialog.locator('.x').click();
+   await page.reload({waitUntil:'domcontentloaded'});
+   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('skhema-state-all')).path),[e.platform,e.id,d]);
+   checked++;
+  }
+ }
+ assert.equal(checked,21);
+ console.log('PASS v75.2: all 21 shared routes, visible result, print and reload.');
+}
+async function checkV753(page){
+ async function reset(goal,scope){
+  await page.evaluate(()=>localStorage.clear());await page.reload({waitUntil:'domcontentloaded'});
+  await page.locator('#goal').selectOption(goal);
+  await page.locator('#scope').selectOption(scope);
+ }
+ async function set(k,v){await page.locator('#v75-context-'+k).selectOption(v);}
+ async function printHas(str,scope){
+  if(scope==='promotion')await page.locator('#steps [data-open-result]').first().click();
+  const panel=scope==='promotion'?page.locator('dialog[open]'):page.locator('#step-3');
+  assert((await panel.textContent()).includes(str),'context missing '+str);
+  await page.evaluate(()=>{window.print=()=>{};});
+  await panel.locator('[data-save="print"]').click();
+  assert((await page.locator('#print').textContent()).includes(str),'export missing '+str);
+  if(scope==='promotion')await panel.locator('.x').click();
+ }
+ await reset('presale','promotion');
+ await selectCard(page,0,'direct');await selectCard(page,1,'presale-dir-search');await selectCard(page,2,'prepay');
+ await set('actualOffer','gc');
+ await printHas('Фактическое место предложения: GetCourse.','promotion');
+ await page.locator('#scope').selectOption('sale');
+ await selectCard(page,0,'prepay');await set('actualOffer','site');await selectCard(page,1,'info');
+ await printHas('Фактическое место предложения: Свой сайт.','sale');
+ await page.locator('#scope').selectOption('promotion');
+ assert.equal(await page.locator('#v75-context-actualOffer').inputValue(),'gc');
+ await page.reload({waitUntil:'domcontentloaded'});
+ assert.equal(await page.locator('#v75-context-actualOffer').inputValue(),'gc');
+ await reset('consult','promotion');
+ await selectCard(page,0,'direct');await selectCard(page,1,'k-dir-search');await selectCard(page,2,'conscall');
+ await set('consultKind','med');await set('consultPlace','site');
+ await printHas('Медицинская консультация — обязательная отдельная проверка','promotion');
+ await reset('consult','sale');await selectCard(page,0,'conscall');await set('consultKind','lay');await set('consultPlace','chat');await selectCard(page,1,'info');
+ await printHas('Вид услуги: Немедицинская консультация.','sale');
+ await reset('partner','promotion');await selectCard(page,0,'pbloggers');await selectCard(page,1,'pt-link');
+ const pub=page.locator('#actual-blog-publisher');if(await pub.count())await pub.selectOption('vk');
+ await selectCard(page,2,'pcontract');await set('partnerRole','receive');
+ await printHas('Моя роль: Продвигаю чужой продукт, получаю вознаграждение.','promotion');
+ await reset('partner','sale');await selectCard(page,0,'gcpartner');await set('partnerRole','invite');await selectCard(page,1,'info');
+ await printHas('Моя роль: Приглашаю партнёра к сотрудничеству.','sale');
+ for(const [p,m] of [['tg','cl-tg-bot'],['base','cl-base-auto']]){
+  await reset('club','promotion');await selectCard(page,0,p);
+  const ref=page.locator('#step-2 [data-v75-references]');
+  assert.equal(await ref.count(),1);
+  assert.equal(await page.locator('#step-2 > .board-choices [data-id="'+m+'"]').count(),0);
+  await ref.locator('summary').click();await selectCard(page,1,m);
+  await page.locator('[data-open-terminal]').click();
+  const dialog=page.locator('dialog[open]');assert((await dialog.textContent()).includes('Смежная справка — вне продвижения'));
+  await dialog.locator('.x').click();await page.reload({waitUntil:'domcontentloaded'});
+  assert.equal(await page.locator('#step-2 [data-v75-references]').getAttribute('open'),'');
+ }
+ console.log('PASS v75.3: independent context choices, reports, export, persistence, two reference warnings.');
+}
 async function main(){
   const server=serverForSite();
   await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve);});
@@ -329,6 +437,9 @@ async function main(){
     await checkCriticalTerminals(page);
     await checkPresaleDraft(page);
     await checkPromotionAudit(page);
+    await checkV75(page);
+    await checkV752(page);
+    await checkV753(page);
     await page.evaluate(()=>localStorage.clear());
     for (const width of [320,390,430]) {
       await page.setViewportSize({width,height:844});
