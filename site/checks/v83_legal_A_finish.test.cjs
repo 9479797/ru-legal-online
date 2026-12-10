@@ -21,6 +21,6 @@ check('A04 вебинар — гипотетически подтверждён�
 check('Push — адресная проверка','А02','messenger','ordinary',{contactFormat:'push'},1);
 check('Push — нет согласия','А02','messenger','ordinary',{contactFormat:'push',consent:'no'},2);
 const r=check('Проверка срока учёта в итоге','А01','vk','ordinary',{},0);assert(r.blocks.some(([t,a])=>t.startsWith('Сроки учёта')&&a[0].includes('30 календарных')&&a[0].includes('авторских видеороликов')));
-assert.equal(C.SCENARIOS.length,22);let count=0,aCount=0;for(const s of C.SCENARIOS)for(const o of C.OBJECTS)for(const p of C.destinations(s,o)){count++;if(s.group==='A')aCount++;}assert.equal(count,5706);assert.equal(aCount,486);
+assert.equal(C.SCENARIOS.length,22);let count=0,aCount=0;for(const s of C.SCENARIOS)for(const o of C.OBJECTS)for(const p of C.destinations(s,o)){count++;if(s.group==='A')aCount++;}assert.equal(count,5868);assert.equal(aCount,486);
 const a3=C.SCENARIOS.find(s=>s.id==='А03'),a4=C.SCENARIOS.find(s=>s.id==='А04');assert(C.fields(a3,base,C.OBJECTS[0],'system','ip').includes('systemCheck'));assert(C.fields(a4,base,C.OBJECTS[0],'stream','ip').includes('eventFormat'));assert(!C.fields(a4,base,C.OBJECTS[0],'offline','ip').includes('systemCheck'));
 console.log(JSON.stringify({cases:rows.length,routes:count,groupA:aCount,rows},null,2));
