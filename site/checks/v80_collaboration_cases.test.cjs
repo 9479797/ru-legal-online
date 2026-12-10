@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs'),path=require('node:path');
 const ctx={window:{}};vm.runInNewContext(fs.readFileSync(path.join(__dirname,'..','collaboration-v78.js'),'utf8'),ctx);const C=ctx.window.CollaborationV78;
-const base={ad:'yes',pay:'fixed',profession:'other',company:'ordinary',image:'no',audience:'general',owner:'self',resource:'ok',material:'ok',checked:'yes',agent:'service',rights:'yes',consent:'yes',automatic:'no',commitment:'no',data:'ok'};
+const base={ad:'yes',pay:'fixed',profession:'other',company:'ordinary',image:'no',audience:'general',owner:'self',resource:'ok',material:'ok',checked:'yes',agent:'service',rights:'yes',consent:'yes',automatic:'no',commitment:'no',data:'ok',contractCheck:'ok',marking:'ok',levy:'ok'};
 const med={profession:'med',professionalContext:'yes',company:'device',exception:'none',referral:'no',conflict:'no',samples:'no'};
 const pharm={...med,profession:'pharm'};
 const cases=[
@@ -30,7 +30,7 @@ const cases=[
  ['Рекламное личное сообщение без согласия',['ordinary','Б02','messenger'],{consent:'no'},2],
  ['Контакты беременных: нет основания передачи',['ordinary','Б03','form'],{ad:'no',data:'no'},2,/Не собирать и не передавать/],
  ['Подарок вне профконтекста: не автоматическое разрешение',['bad','Ж01','none'],{...med,company:'bad',ad:'no',pay:'none',professionalContext:'no'},1],
- ['НПД: обычная реклама за процент',['ordinary','Б01','vk'],{pay:'result'},0,null,'self'],
+ ['НПД: обычная реклама за процент',['ordinary','Б01','vk'],{pay:'result',partnerCheck:'ok',dataFlow:'none',statusCheck:'ok'},0,null,'self'],
  ['НПД: агентирование',['ordinary','Б01','vk'],{pay:'result',agent:'agency'},2,null,'self'],
 ];
 for(const [title,route,overrides,expected,pattern,form] of cases){const r=C.inspect({path:route,values:{...base,...overrides}},form||'ip');assert.equal(r.severity,expected,title+' '+JSON.stringify(r.blocks[0]));if(pattern)assert.match(JSON.stringify(r.blocks),pattern,title);}
