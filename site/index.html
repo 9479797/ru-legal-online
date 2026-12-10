@@ -149,6 +149,8 @@ dialog::backdrop{background:rgba(20,21,34,.45)}
 
 </style>
 <link rel="stylesheet" href="frontend.css">
+<link rel="stylesheet" href="collaboration-palette.css">
+<style>body[data-route-scope="collaboration"] #steps{display:block;padding:0}body[data-route-scope="collaboration"] [data-collab-fields] label{display:block}body[data-route-scope="collaboration"] [data-collab-fields] select{max-width:100%;width:100%;white-space:normal}body[data-route-scope="collaboration"] [data-collab-fields] p{margin:8px 0}body[data-route-scope="collaboration"] [data-collab-fields] summary{cursor:pointer;font-weight:bold}</style>
 </head>
 <body data-route-mode="all">
 <svg class="geo" aria-hidden="true" viewBox="0 0 1440 1400" preserveAspectRatio="xMidYMin slice"><g fill="none" stroke-width="1.2"><polyline points="0,300 420,40 760,520 1200,180 1440,420"/><polyline points="0,840 360,560 820,900 1180,620 1440,880"/><polyline points="0,1300 480,1040 900,1360 1300,1080 1440,1220"/><line x1="420" y1="40" x2="360" y2="560"/><line x1="760" y1="520" x2="820" y2="900"/><line x1="1200" y1="180" x2="1180" y2="620"/><line x1="360" y1="560" x2="480" y2="1040"/><line x1="1180" y1="620" x2="1300" y2="1080"/></g></svg>
@@ -183,7 +185,7 @@ dialog::backdrop{background:rgba(20,21,34,.45)}
 
 </div>
 <div class="fields">
-<div><div class="label-help"><label for="scope">Что проверяем</label><button type="button" class="help-button" data-help="scope" aria-label="Чем отличаются продвижение и продажа" aria-haspopup="dialog">?</button></div><div class="sw"><select id="scope"><option value="promotion">Продвижение</option><option value="sale">Продажа</option></select></div></div>
+<div><div class="label-help"><label for="scope">Что проверяем</label><button type="button" class="help-button" data-help="scope" aria-label="Чем отличаются продвижение и продажа" aria-haspopup="dialog">?</button></div><div class="sw"><select id="scope"><option value="promotion">Продвижение</option><option value="sale">Продажа</option><option value="collaboration">Рекламное сотрудничество</option></select></div></div>
 <div><label for="form">Как вы оформлены</label><div class="sw"><select id="form"></select><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4F5BD5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div>
 <div><label for="goal" id="goal-label">Что рекламируем</label><div class="sw"><select id="goal"></select><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4F5BD5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div>
 <section class="note book-settings" id="book-settings" aria-label="Вид текстового продукта"><div><label for="product"><b>Вид текстового продукта</b></label><select id="product"><option value="material">Текстовые материалы</option><option value="site_access">«Гигиена беременности» — доступ к сайту</option></select></div><div id="format-setting"><label for="format"><b>Формат материала</b></label><select id="format"><option value="file">Цифровой файл</option><option value="print">Печатные материалы</option></select></div><div class="sample-with-help"><label class="sample-choice"><input type="checkbox" id="sample" aria-label="Предлагать бесплатный фрагмент перед покупкой">Бесплатный фрагмент</label><button type="button" class="help-button" data-help="sample" aria-label="Что означает бесплатный фрагмент" aria-haspopup="dialog">?</button></div></section>
@@ -194,12 +196,12 @@ dialog::backdrop{background:rgba(20,21,34,.45)}
 </main>
 <div id="print" aria-hidden="true"></div>
 
-<template id="scope-help"><p><b>Продвижение</b> — проверяем, как человек узнаёт о предложении: площадку, публикацию, рекламу, интеграцию и переходы.</p><p><b>Продажа</b> — проверяем место, где представлено само предложение, и характер размещённого материала: обычные сведения, отдельную рекламу или партнёрскую интеграцию.</p><p>В обоих разделах одинаковые шаги, карточки и итог. Различаются предмет проверки и цветовая тема. Оплата, возвраты и исполнение заказа сюда не входят.</p></template>
+<template id="scope-help"><p><b>Продвижение</b> — проверяем, как человек узнаёт о предложении: площадку, публикацию, рекламу, интеграцию и переходы.</p><p><b>Продажа</b> — проверяем место, где представлено само предложение, и характер размещённого материала: обычные сведения, отдельную рекламу или партнёрскую интеграцию.</p><p>Рекламное сотрудничество — проверяем предложение стороннего рекламодателя. Во всех разделах знакомые карточки, этапы и итог. Различаются предмет проверки и цветовая тема. Оплата, возвраты и исполнение заказа сюда не входят.</p></template>
 <template id="sample-help"><p>Это часть материала, с которой человек может ознакомиться до покупки: например, две страницы памятки или одна таблица из гайда.</p><p>Включите флажок, если предлагаете такой фрагмент в выбранной связке. Если сразу предлагаете полную версию, оставьте его выключенным. В маршрутах, где фрагмент уже выбран как способ знакомства, флажок включается автоматически.</p><p>Получение фрагмента и согласие на рекламную рассылку — отдельные действия.</p></template>
-<template id="navigation-help"><p>Схема помогает проверить рекламную связку: где и как продвигать продукт, куда вести аудиторию и что учесть перед размещением.</p><h4>Кнопки верхней панели</h4><ul><li><b>Маркировка по шагам</b> — когда нужна маркировка, как получить erid, оформить рекламу и отчитаться через ОРД.</li><li><b>Календарь обязанностей</b> — сроки отчётности, платежей и других обязанностей для выбранного статуса. Применимость сроков проверяется отдельно.</li><li><b>Сравнить статусы</b> — таблица возможных штрафов и последствий для ИП, организаций, самозанятых и других статусов.</li></ul><h4>Как пользоваться схемой</h4><p>Выберите свой статус и продукт. В режиме «Продвижение» соберите путь: площадка → способ → результат. В режиме «Продажа» выберите место предложения и характер материала. Для текстовых материалов уточните формат и наличие бесплатного фрагмента.</p><p><b>Цвет полосы:</b> зелёный — обычный порядок, жёлтый — проверьте условия, красный — запрет или высокий риск. Фиолетовая рамка — ваш выбор.</p><p><b>?</b> — пояснение и примеры; <b>весы</b> — возможная ответственность. Чтобы изменить маршрут, выберите другую карточку.</p><p>Даже обычный маршрут требует проверки конкретной публикации. Материалы о здоровье проверяйте отдельно. Оплата и исполнение заказа не входят в схему.</p></template>
+<template id="navigation-help"><p>Схема помогает проверить рекламную связку: где и как продвигать продукт, куда вести аудиторию и что учесть перед размещением.</p><h4>Кнопки верхней панели</h4><ul><li><b>Маркировка по шагам</b> — когда нужна маркировка, как получить erid, оформить рекламу и отчитаться через ОРД.</li><li><b>Календарь обязанностей</b> — сроки отчётности, платежей и других обязанностей для выбранного статуса. Применимость сроков проверяется отдельно.</li><li><b>Сравнить статусы</b> — таблица возможных штрафов и последствий для ИП, организаций, самозанятых и других статусов.</li></ul><h4>Как пользоваться схемой</h4><p>Выберите свой статус и продукт. В режиме «Продвижение» соберите путь: площадка → способ → результат. В режиме «Продажа» выберите место предложения и характер материала. В режиме «Рекламное сотрудничество» выберите вид сотрудничества, объект, действие и место использования; затем уточните условия. Для текстовых материалов уточните формат и наличие бесплатного фрагмента.</p><p><b>Цвет полосы:</b> зелёный — обычный порядок, жёлтый — проверьте условия, красный — запрет или высокий риск. Фиолетовая рамка — ваш выбор.</p><p><b>?</b> — пояснение и примеры; <b>весы</b> — возможная ответственность. Чтобы изменить маршрут, выберите другую карточку.</p><p>Даже обычный маршрут требует проверки конкретной публикации. Материалы о здоровье проверяйте отдельно. Оплата и исполнение заказа не входят в схему.</p></template>
 
 <footer>
-<details class="version-note"><summary>v77 — утверждена 07.12.2026 · справочная схема</summary><p>10 целей, 412 активных способов, 2 справочных предупреждения и 559 переходов. Правовые оценки v76 не изменены. Конкретный креатив, ресурс, участники, условия договора и дата проверяются отдельно. Цвет карточки не является юридическим заключением.</p><p><a href="checks/V75_README.md">Проверка маршрутов</a> · <a href="TASKS.md">Задачи и нерешённые вопросы</a> · <a href="version.json">История и технические сведения</a></p></details>
+<details class="version-note"><summary>v77 — утверждена 07.12.2026 · справочная схема</summary><p>«Рекламное сотрудничество» — отдельный рабочий режим v79 на согласовании; не входит в утверждённую v77.</p><p>10 целей, 412 активных способов, 2 справочных предупреждения и 559 переходов. Правовые оценки v76 не изменены. Конкретный креатив, ресурс, участники, условия договора и дата проверяются отдельно. Цвет карточки не является юридическим заключением.</p><p><a href="checks/V75_README.md">Проверка маршрутов</a> · <a href="TASKS.md">Задачи и нерешённые вопросы</a> · <a href="version.json">История и технические сведения</a></p></details>
 <div class="foot">
 <div style="flex:1 1 340px;display:flex;flex-direction:column;gap:10px">
 <span class="tag" style="align-self:flex-start">Как пользоваться</span>
@@ -256,6 +258,7 @@ dialog::backdrop{background:rgba(20,21,34,.45)}
 <script src="frontend-motion.js"></script>
 <script src="desktop-board.js"></script>
 <script src="settings-layout.js"></script>
+<script src="collaboration-v78.js"></script>
 <script>
 {
 const D = window.SCHEMA;
@@ -559,6 +562,8 @@ function markingHref(c) {
 }
 
 function render() {
+  if (collaboration.active()) { store.set(stateKey,S); collaboration.renderMode(); return; }
+  if ($('#goal').dataset.collaboration==='yes') { $('#goal').innerHTML = D.goals.map(g=>'<option value="'+g.id+'">'+esc(g.name)+'</option>').join(''); delete $('#goal').dataset.collaboration; }
   const goal = D.goals.find((g) => g.id === S.goal);
   const sale = S.scope === 'sale';
   $('#scope').value = S.scope;
@@ -637,6 +642,7 @@ function saveBar() {
 }
 
 function summaryParts() {
+  if (typeof collaboration!=='undefined' && collaboration.active()) return collaboration.summary();
   const c=chain(),out=v752SummaryParts();
   const context=window.ContextV75?.blocks(D,S,...c)||[];
   if(context.length)out.blocks.unshift(...context);
@@ -703,7 +709,7 @@ function downloadsApi() {
 
 async function saveResult(kind, trigger) {
   const r = summaryParts();
-  const body = '<p class="pl">' + 'v77 · утверждена 07.12.2026' + ' · проверка кампании отдельно</p><h1>Итог: ' + esc(r.title) + '</h1><p><b>Путь:</b> ' + esc(r.path) + '</p>' + r.blocks.map(([t, items]) => '<h2>' + esc(t) + '</h2><ul>' + items.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul>').join('') + '<p class="pl">' + esc(r.legal) + '</p>';
+  const body = '<p class="pl">' + (typeof collaboration!=='undefined' && collaboration.active()?'v79 · рабочий проект на согласовании':'v77 · утверждена 07.12.2026') + ' · проверка кампании отдельно</p><h1>Итог: ' + esc(r.title) + '</h1><p><b>Путь:</b> ' + esc(r.path) + '</p>' + r.blocks.map(([t, items]) => '<h2>' + esc(t) + '</h2><ul>' + items.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul>').join('') + '<p class="pl">' + esc(r.legal) + '</p>';
   if (kind === 'file') {
     const html = '<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><title>Итог: ' + esc(r.title) + '</title><style>body{max-width:760px;margin:32px auto;padding:0 16px;font:15px/1.5 Arial,sans-serif;color:#111}h1{font-size:22px}h2{font-size:15px;margin:18px 0 6px;text-transform:uppercase}ul{padding-left:20px}.pl{margin-top:20px;font-size:13px;color:#555}</style></head><body>' + body + '<p class="pl">Чтобы сохранить в PDF, откройте файл в браузере и выберите «Печать» → «Сохранить как PDF».</p><\/body><\/html>';
     const msg = trigger?.closest('.savebar')?.querySelector('.savemsg');
@@ -795,6 +801,7 @@ function returnToChoice(num) {
 }
 
 document.addEventListener('click', (e) => {
+  if (collaboration.onClick(e)) return;
   if(e.target.closest('[data-open-result],[data-open-terminal]')) {
     const terminal=!!e.target.closest('[data-open-terminal]');
     const panel=terminal?$('#board-terminal'):$('#step-4');
@@ -881,6 +888,7 @@ if (typeof ResizeObserver !== 'undefined') { const routeObserver = new ResizeObs
 window.addEventListener('resize', () => {requestAnimationFrame(syncRouteLayout);window.SettingsLayout.fit();});
 if(document.fonts)document.fonts.ready.then(()=>window.SettingsLayout.fit());
 document.addEventListener('change', e => {
+  if (collaboration.onChange(e)) return;
   if(e.target.matches('[data-v75-context-field]')){
     const spec=window.ContextV75.spec(S,...chain());
     const id=e.target.id;
@@ -896,9 +904,9 @@ document.addEventListener('change', e => {
 $('#form').innerHTML = D.forms.map((f) => '<option value="' + f.id + '">' + esc(f.name) + '</option>').join('');
 $('#goal').innerHTML = D.goals.map((g) => '<option value="' + g.id + '">' + esc(g.name) + '</option>').join('');
 $('#scope').value=S.scope; $('#form').value = S.form; $('#goal').value = S.goal;
-$('#scope').addEventListener('change',(e)=>{saveCurrentPath();S.scope=e.target.value==='sale'?'sale':'promotion';restoreCurrentPath();render();});
+$('#scope').addEventListener('change',(e)=>{if(!collaboration.active())saveCurrentPath();if(e.target.value==='collaboration'){collaboration.setActive(true);render();return;}collaboration.setActive(false);S.scope=e.target.value==='sale'?'sale':'promotion';restoreCurrentPath();render();});
 $('#form').addEventListener('change', (e) => { S.form = e.target.value; render(); });
-$('#goal').addEventListener('change', (e) => { saveCurrentPath(); S.goal = e.target.value; restoreCurrentPath(); render(); });
+$('#goal').addEventListener('change', (e) => { if(collaboration.active()){collaboration.chooseGroup(e.target.value);return;} saveCurrentPath(); S.goal = e.target.value; restoreCurrentPath(); render(); });
 
 $('#format').addEventListener('change', e => {
   S.format = e.target.value === 'print' ? 'print' : 'file';
@@ -919,6 +927,7 @@ $('#product').addEventListener('change', e => {
 $('#sample').addEventListener('change', e => { S.sample = e.target.checked; render(); });
 $('#explain').innerHTML = D.explain.map((x) => '<button type="button" class="wbtn" data-explain="' + x.id + '">' + esc(x.title) + '</button>').join('');
 
+const collaboration = window.CollaborationV78.create({D,S,$,esc,store,card,head,openDlg,saveBar,render,formName:()=>curForm().name,motion});
 const savedTheme = store.get('skhema-theme', 'auto');
 if (savedTheme !== 'auto' || !document.documentElement.hasAttribute('data-theme')) setTheme(savedTheme);
 render();
