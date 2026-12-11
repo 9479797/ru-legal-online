@@ -205,7 +205,10 @@
     "checks/V92_README.md": "3f96c25e7419c321df6ea64d5b6ed35a4fa55479de605f09c3f180920ec9565e",
     "checks/v93_practical_audit.test.cjs": "05ac1f0558905de1879749a3931c5dfdcfc97e6c1c6073f7be7f8741edb1cc11",
     "checks/v93_practical_audit_results.json": "c041e78574f522907a16cdb217789af5d19b216216818ad2b051d9285dc21726",
-    "checks/V93_README.md": "eb3203462f958f0d09d3f653316f5bb298183052218ed4630ee4568906614c83"
+    "checks/V93_README.md": "a9af4b260f8b16bae820af6cd1dfe0a7c475b1cfd6d8ffcdb8f8eff1284bad8f",
+    "checks/v93_form_sequence.test.cjs": "c696251e910cf0e043d859c969fa17a1a30c8af8619727c2e57a0eb0822b511d",
+    "checks/v93_form_sequence_results.json": "bbd676abedbf58ae086f17be2e6544399bd4728d3ff44588a126846711ce1877",
+    "checks/v93_browser_file.py": "6e7d7542baff5d14dcb5855d0d70d52e1afe3b223c91b5717fec2ad9e3146685"
   },
   "canonical_main_modified": false,
   "backup_location": "reviews/ru-reklama-online/site-audit-2026-11-23/ in pravka/reklama-audit-checkpoint-2026-11",
@@ -335,7 +338,7 @@
   "youtube_methods": 14,
   "tiktok_methods": 15,
   "checksum_scheme": "SHA-256 UTF-8 source files in working branch (excluding version.json and sync-manifest.json to avoid self-reference)",
-  "working_file_count": 199,
+  "working_file_count": 202,
   "telegram_methods": 16,
   "working_archive_drive_url": null,
   "p0_review": {
@@ -1017,6 +1020,12 @@
     "publication_approved": false,
     "report": "checks/V93_README.md",
     "test": "checks/v93_practical_audit.test.cjs",
-    "test_results": "checks/v93_practical_audit_results.json"
+    "test_results": "checks/v93_practical_audit_results.json",
+    "form_sequence_cases": 24,
+    "form_sequence_passed": 24,
+    "form_sequence_resets": 0,
+    "form_sequence_test": "checks/v93_form_sequence.test.cjs",
+    "form_sequence_results": "checks/v93_form_sequence_results.json",
+    "browser_test_prepared": "checks/v93_browser_file.py"
   }
 }
