@@ -201,10 +201,13 @@
     "checks/V92_README.md": "3f96c25e7419c321df6ea64d5b6ed35a4fa55479de605f09c3f180920ec9565e",
     "checks/v93_practical_audit.test.cjs": "05ac1f0558905de1879749a3931c5dfdcfc97e6c1c6073f7be7f8741edb1cc11",
     "checks/v93_practical_audit_results.json": "c041e78574f522907a16cdb217789af5d19b216216818ad2b051d9285dc21726",
-    "checks/V93_README.md": "a9af4b260f8b16bae820af6cd1dfe0a7c475b1cfd6d8ffcdb8f8eff1284bad8f",
+    "checks/V93_README.md": "6676de1583a867965160ee6341bd60a22be40a9fd57f5b7d4a2c29820a5a33a5",
     "checks/v93_form_sequence.test.cjs": "c696251e910cf0e043d859c969fa17a1a30c8af8619727c2e57a0eb0822b511d",
     "checks/v93_form_sequence_results.json": "bbd676abedbf58ae086f17be2e6544399bd4728d3ff44588a126846711ce1877",
-    "checks/v93_browser_file.py": "6e7d7542baff5d14dcb5855d0d70d52e1afe3b223c91b5717fec2ad9e3146685"
+    "checks/v93_browser_file.py": "6e7d7542baff5d14dcb5855d0d70d52e1afe3b223c91b5717fec2ad9e3146685",
+    "checks/v93_browser_inline.py": "a3020153fa84fafa045561b1f5d4d92ecfd969850330ac30082c66df4059b93a",
+    "checks/v93_navigation_browser.py": "3ef2fdb6b0f58d467b7e1435309f6071b0f3095148594bb02dc4a99ee66a7233",
+    "checks/v93_browser_results.txt": "f2039f6a98fb6437583412fe7d8214b76b267cfd0466946e8dd2d34f7be491a4"
   },
   "source_ref": "work/v79-collaboration",
   "source_commit_before_manifest": "c7a67ac05d5622a79db18d669dd6f873643a6992",

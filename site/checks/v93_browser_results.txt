@@ -1,0 +1,8 @@
+Chromium 144.0.7559.96 built on Debian GNU/Linux 13 (trixie)
+Input archive commit: 390533433c8748df4b25f4c2125f79642a8fb483
+202/202 original manifest checksums matched.
+file://: ERR_BLOCKED_BY_ADMINISTRATOR
+PASS: inline Chromium; 11 composition fixtures / 24 actions, real inputs, reload, review, removal, draft navigation, export, mode switch and narrow layout; no pageerror.
+PASS: 22 scenario routes; three modes, palettes and preserved selections; repeated choice, back, dialogs, combined verdict, export, storage restoration (in-memory when necessary), mobile and dark; 0 JS errors.
+Node.js historical: {"total":351,"matched":351,"additionalFacts":10}
+Node.js form sequence: {"cases":24,"matched":24,"withResets":0,"missing":0}

@@ -1,6 +1,6 @@
 {
   "version": "v93-DRAFT-2026-12-11",
-  "status": "v93 — практический аудит составных предложений; проект.",
+  "status": "v93 — практический аудит и проверка Chromium (inline); проект на согласовании.",
   "base_repository": "9479797/ru-legal-online",
   "base_commit": "632e56fdc3e6878ed185135d01df8aa633276256",
   "old_book_links_preserved": 56,
@@ -205,10 +205,13 @@
     "checks/V92_README.md": "3f96c25e7419c321df6ea64d5b6ed35a4fa55479de605f09c3f180920ec9565e",
     "checks/v93_practical_audit.test.cjs": "05ac1f0558905de1879749a3931c5dfdcfc97e6c1c6073f7be7f8741edb1cc11",
     "checks/v93_practical_audit_results.json": "c041e78574f522907a16cdb217789af5d19b216216818ad2b051d9285dc21726",
-    "checks/V93_README.md": "a9af4b260f8b16bae820af6cd1dfe0a7c475b1cfd6d8ffcdb8f8eff1284bad8f",
+    "checks/V93_README.md": "6676de1583a867965160ee6341bd60a22be40a9fd57f5b7d4a2c29820a5a33a5",
     "checks/v93_form_sequence.test.cjs": "c696251e910cf0e043d859c969fa17a1a30c8af8619727c2e57a0eb0822b511d",
     "checks/v93_form_sequence_results.json": "bbd676abedbf58ae086f17be2e6544399bd4728d3ff44588a126846711ce1877",
-    "checks/v93_browser_file.py": "6e7d7542baff5d14dcb5855d0d70d52e1afe3b223c91b5717fec2ad9e3146685"
+    "checks/v93_browser_file.py": "6e7d7542baff5d14dcb5855d0d70d52e1afe3b223c91b5717fec2ad9e3146685",
+    "checks/v93_browser_inline.py": "a3020153fa84fafa045561b1f5d4d92ecfd969850330ac30082c66df4059b93a",
+    "checks/v93_navigation_browser.py": "3ef2fdb6b0f58d467b7e1435309f6071b0f3095148594bb02dc4a99ee66a7233",
+    "checks/v93_browser_results.txt": "f2039f6a98fb6437583412fe7d8214b76b267cfd0466946e8dd2d34f7be491a4"
   },
   "canonical_main_modified": false,
   "backup_location": "reviews/ru-reklama-online/site-audit-2026-11-23/ in pravka/reklama-audit-checkpoint-2026-11",
@@ -334,11 +337,11 @@
   "site_backup_drive_folder": "https://drive.google.com/drive/folders/10BkTBIjl9sIcI2GvyHU4arxgByXkQ8gp",
   "working_preview_file": null,
   "working_archive": null,
-  "sync_state": "draft; source branch saved, archive and Drive not synchronized",
+  "sync_state": "draft; browser inline verified; file URL not verified; source branch saved, archive and Drive pending",
   "youtube_methods": 14,
   "tiktok_methods": 15,
   "checksum_scheme": "SHA-256 UTF-8 source files in working branch (excluding version.json and sync-manifest.json to avoid self-reference)",
-  "working_file_count": 202,
+  "working_file_count": 205,
   "telegram_methods": 16,
   "working_archive_drive_url": null,
   "p0_review": {
@@ -1015,7 +1018,7 @@
     "handler_state_tests": 7,
     "targeted_cases": 69,
     "outcome_field_comparisons": 142128,
-    "browser_inline_verified": false,
+    "browser_inline_verified": true,
     "browser_file_url_verified": false,
     "publication_approved": false,
     "report": "checks/V93_README.md",
@@ -1026,6 +1029,18 @@
     "form_sequence_resets": 0,
     "form_sequence_test": "checks/v93_form_sequence.test.cjs",
     "form_sequence_results": "checks/v93_form_sequence_results.json",
-    "browser_test_prepared": "checks/v93_browser_file.py"
+    "browser_test_prepared": "checks/v93_browser_file.py",
+    "browser_tested_commit": "390533433c8748df4b25f4c2125f79642a8fb483",
+    "browser_version": "Chromium 144.0.7559.96",
+    "browser_compound_fixtures": 11,
+    "browser_actions": 24,
+    "browser_scenario_navigation": 22,
+    "browser_page_errors": 0,
+    "browser_storage_restoration": "serialized-state transfer; native file:// reload unverified",
+    "browser_results": "checks/v93_browser_results.txt",
+    "browser_inline_test": "checks/v93_browser_inline.py",
+    "browser_navigation_test": "checks/v93_navigation_browser.py",
+    "node_historical_cases": 351,
+    "node_form_sequence_cases": 24
   }
 }
