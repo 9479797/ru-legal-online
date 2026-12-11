@@ -258,6 +258,7 @@ dialog::backdrop{background:rgba(20,21,34,.45)}
 <script src="frontend-motion.js"></script>
 <script src="desktop-board.js"></script>
 <script src="settings-layout.js"></script>
+<script src="collaboration-help-v94.js"></script>
 <script src="collaboration-v78.js"></script>
 <script>
 {
@@ -396,12 +397,12 @@ function chain() {
 
 function card(n, level, selected) {
   const sel = selected === n.id, saleNode=!!n.saleNode;
-  const header = saleNode ? (n.saleKind==='place'?'Вариант места или этапа':'Характер материала') : (n.scenarioOnly ? (['vk','direct','rutube','site'].includes(n.id) ? 'Площадка разрешена · риск отдельного объявления' : 'Риск отдельных действий') : RL[n.risk]);
+  const header = saleNode ? (n.saleKind==='place'?'Вариант места или этапа':'Характер материала') : (n.scenarioOnly ? (['vk','direct','rutube','site'].includes(n.id) ? 'Площадка разрешена · риск отдельного объявления' : 'Риск отдельных действий') : n.collabRisk ? ({g:'Обычный порядок',y:'Специальные условия',r:'Запрет рекламы'}[n.risk]) : RL[n.risk]);
   const footer = saleNode ? 'Правовые условия' : 'Ответственность';
   return '<div class="opt ' + n.risk + (saleNode?' sale-node':'') + (sel ? ' sel' : '') + '"' + (level===0&&!saleNode?' data-brand="'+esc(n.id)+'"':'') + '>' +
     (sel ? '<div class="selection-label">✓ Шаг ' + (level + 1) + ' · Ваш выбор</div>' : '') +
     '<div class="hd">' + (saleNode?'<span class="sale-card-mark" aria-hidden="true">●</span>':ico(n.risk)) + header + '</div>' +
-    '<button class="bd" type="button" data-pick="' + level + '" data-id="' + esc(n.id) + '" aria-pressed="' + sel + '"><span class="t">' + esc(n.name) + (n.risk!=='g'&&!saleNode ? '<span class="platform-risk '+n.risk+'">'+(n.risk==='r'?'Высокий риск':'Есть условия')+'</span>' : '') + '</span><span class="d">' + esc(n.short) + '</span></button>' +
+    '<button class="bd" type="button" data-pick="' + level + '" data-id="' + esc(n.id) + '" aria-pressed="' + sel + '"><span class="t">' + esc(n.name) + (n.risk!=='g'&&!saleNode ? '<span class="platform-risk '+n.risk+'">'+(n.collabRisk?(n.risk==='r'?'Запрет рекламы':'Специальные условия'):(n.risk==='r'?'Высокий риск':'Есть условия'))+'</span>' : '') + '</span><span class="d">' + esc(n.short) + '</span></button>' +
     '<div class="ft"><button class="lnk" type="button" title="Подробнее: ' + esc(n.name) + '" data-more="' + level + '" data-id="' + esc(n.id) + '" aria-haspopup="dialog" aria-controls="dlg">Подробнее</button>' +
     '<button class="lnk" type="button" title="' + footer + ': ' + esc(n.name) + '" data-fines="' + level + '" data-id="' + esc(n.id) + '">' + scale + footer + '</button></div></div>';
 }
@@ -709,7 +710,7 @@ function downloadsApi() {
 
 async function saveResult(kind, trigger) {
   const r = summaryParts();
-  const body = '<p class="pl">' + (typeof collaboration!=='undefined' && collaboration.active()?'v93 · рабочий проект на согласовании':'v77 · утверждена 07.12.2026') + ' · проверка кампании отдельно</p><h1>Итог: ' + esc(r.title) + '</h1><p><b>Путь:</b> ' + esc(r.path) + '</p>' + r.blocks.map(([t, items]) => '<h2>' + esc(t) + '</h2><ul>' + items.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul>').join('') + '<p class="pl">' + esc(r.legal) + '</p>';
+  const body = '<p class="pl">' + (typeof collaboration!=='undefined' && collaboration.active()?'v94 · рабочий проект на согласовании':'v77 · утверждена 07.12.2026') + ' · проверка кампании отдельно</p><h1>Итог: ' + esc(r.title) + '</h1><p><b>Путь:</b> ' + esc(r.path) + '</p>' + r.blocks.map(([t, items]) => '<h2>' + esc(t) + '</h2><ul>' + items.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul>').join('') + '<p class="pl">' + esc(r.legal) + '</p>';
   if (kind === 'file') {
     const html = '<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><title>Итог: ' + esc(r.title) + '</title><style>body{max-width:760px;margin:32px auto;padding:0 16px;font:15px/1.5 Arial,sans-serif;color:#111}h1{font-size:22px}h2{font-size:15px;margin:18px 0 6px;text-transform:uppercase}ul{padding-left:20px}.pl{margin-top:20px;font-size:13px;color:#555}</style></head><body>' + body + '<p class="pl">Чтобы сохранить в PDF, откройте файл в браузере и выберите «Печать» → «Сохранить как PDF».</p><\/body><\/html>';
     const msg = trigger?.closest('.savebar')?.querySelector('.savemsg');

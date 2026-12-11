@@ -1,5 +1,5 @@
 {
-  "site_version": "v93-DRAFT-2026-12-11",
+  "site_version": "v94-DRAFT-2026-12-11",
   "published_url": null,
   "synchronized_at": null,
   "files": {
@@ -122,7 +122,7 @@
     "checks/v85_legal_C_registry.json": "c1a2f39ce29754cef0015c2589acd54165498ae587d878b5913296353813c4c1",
     "checks/v85_legal_C_results.json": "06ac6282f623854a2afab0333075c90adfb2eccb8518358bffdba7453e0cddda",
     "collaboration-palette.css": "ff484a9ab226542a3e0938cba3bedb13c98ebaa49d82a8f54f854a01e165000f",
-    "collaboration-v78.js": "78d840f47e4764d64f6fbdd3735c449107953115c37388701e94853b043d158f",
+    "collaboration-v78.js": "b2c4daee04b3c225ca0cd05580770eb7608671bd8f4fe456a572c74846c90934",
     "consult-legal.js": "365e7c02b18c4dfb10c93f25a4c5da92db86ede881e1e1150e69e3371a9e557f",
     "context-v75.js": "aae53000d0a88e155e1e8d164cfa68cb4d2783c92c4a58e74a5f10967b39dbd3",
     "cross-v54.js": "975a27762e3098aaa5d78fa2a6d226b581e741abbd604d4d6c0ce9142cfc3476",
@@ -149,7 +149,7 @@
     "goal7-v50.js": "dc1b676924a18eaa3f50f3110c0d666c5d84a7a1b94aff2e1f60f92e0219508f",
     "goal8-v51.js": "c53215ea0c102b368692ade9ba53521a4c3593a915868d358962afb9ae9aafd8",
     "goal9-v52.js": "729f589343943381c735e81deb3767561ecf339cefb2598dd28377e0796b1525",
-    "index.html": "ac6dad3c177c584158aa2f9cc5b26ecfcb78db3a0c6a3783fdbe0d397d38aaad",
+    "index.html": "df64258647f4a24fbf370dc1af43c6973fcd53fc7de09abc5024be5ceb572a0c",
     "instagram-legal.js": "d716c7a39994c53a0f06d81551973255e88ec0e06560f06f7c260e72af282014",
     "landing-review.js": "5516038949b6081104a5f4638cbac930823ee53a5c324ead92ea0a87f536c9f6",
     "markirovka.html": "58850caf2d5a04468bc68fcc4ce2afd7f9b1a11a7351159aa67ed7e574c67ac8",
@@ -207,7 +207,13 @@
     "checks/v93_browser_file.py": "6e7d7542baff5d14dcb5855d0d70d52e1afe3b223c91b5717fec2ad9e3146685",
     "checks/v93_browser_inline.py": "a3020153fa84fafa045561b1f5d4d92ecfd969850330ac30082c66df4059b93a",
     "checks/v93_navigation_browser.py": "3ef2fdb6b0f58d467b7e1435309f6071b0f3095148594bb02dc4a99ee66a7233",
-    "checks/v93_browser_results.txt": "f2039f6a98fb6437583412fe7d8214b76b267cfd0466946e8dd2d34f7be491a4"
+    "checks/v93_browser_results.txt": "f2039f6a98fb6437583412fe7d8214b76b267cfd0466946e8dd2d34f7be491a4",
+    "collaboration-help-v94.js": "d5e687510195975717f0194b102f3bb4e039e830b1e48543342c590862cdeba5",
+    "checks/v94_help.test.cjs": "8a8aa9d80d7b24fa4b9756863e78621510487497f26f107fefcaa6938378260b",
+    "checks/v94_help_results.json": "dfbb2e1d1ddd0ccab14f93becf41bd994da4e3c35ec9388d152c35d479414ba0",
+    "checks/v94_help_browser.py": "014bbc48fd6e1378be5cbde0f46e32056f80d3d6a1c3f80f8377120a022069d2",
+    "checks/v94_help_browser_results.json": "3a7b6611623a560a309aeba91ea75b9a2f4574d1731af99dc04be06aab91eed4",
+    "checks/V94_README.md": "b21ac92dc9ced77675cc2785c6e684b797c51d1169b5f8db8ea5ebf1f03a54a3"
   },
   "source_ref": "work/v79-collaboration",
   "source_commit_before_manifest": "c7a67ac05d5622a79db18d669dd6f873643a6992",
