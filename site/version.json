@@ -1,6 +1,6 @@
 {
-  "version": "v90-DRAFT-2026-12-11",
-  "status": "v90 — согласование общих правовых условий; проект, не утверждён.",
+  "version": "v91-DRAFT-2026-12-11",
+  "status": "v91 — согласование профессиональных ограничений; проект.",
   "base_repository": "9479797/ru-legal-online",
   "base_commit": "632e56fdc3e6878ed185135d01df8aa633276256",
   "old_book_links_preserved": 56,
@@ -126,7 +126,7 @@
     "checks/v85_legal_C_registry.json": "c1a2f39ce29754cef0015c2589acd54165498ae587d878b5913296353813c4c1",
     "checks/v85_legal_C_results.json": "06ac6282f623854a2afab0333075c90adfb2eccb8518358bffdba7453e0cddda",
     "collaboration-palette.css": "ff484a9ab226542a3e0938cba3bedb13c98ebaa49d82a8f54f854a01e165000f",
-    "collaboration-v78.js": "fa5fda38d2b345c304bf43a4d87f15c40bd3a5cafab9d1351f8fefc90d5f2441",
+    "collaboration-v78.js": "17f30512ea14e709ea08e8cf70b13bb82810265191291ab35abd8c6fc31e27bd",
     "consult-legal.js": "365e7c02b18c4dfb10c93f25a4c5da92db86ede881e1e1150e69e3371a9e557f",
     "context-v75.js": "aae53000d0a88e155e1e8d164cfa68cb4d2783c92c4a58e74a5f10967b39dbd3",
     "cross-v54.js": "975a27762e3098aaa5d78fa2a6d226b581e741abbd604d4d6c0ce9142cfc3476",
@@ -153,7 +153,7 @@
     "goal7-v50.js": "dc1b676924a18eaa3f50f3110c0d666c5d84a7a1b94aff2e1f60f92e0219508f",
     "goal8-v51.js": "c53215ea0c102b368692ade9ba53521a4c3593a915868d358962afb9ae9aafd8",
     "goal9-v52.js": "729f589343943381c735e81deb3767561ecf339cefb2598dd28377e0796b1525",
-    "index.html": "1bd5f55ec87b164c1b2628b5a691a9af2527f43cf499ee4f35311c549e61b5f4",
+    "index.html": "497492dcb15bbe66c1fd116f6f63075d823aed337534cbc1d366267616ca1aa5",
     "instagram-legal.js": "d716c7a39994c53a0f06d81551973255e88ec0e06560f06f7c260e72af282014",
     "landing-review.js": "5516038949b6081104a5f4638cbac930823ee53a5c324ead92ea0a87f536c9f6",
     "markirovka.html": "58850caf2d5a04468bc68fcc4ce2afd7f9b1a11a7351159aa67ed7e574c67ac8",
@@ -193,7 +193,11 @@
     "checks/v90_consistency.test.cjs": "b53733c9c8b9fac217c84fe874672d5ea1b95496695bcbe6974ff2155f80a132",
     "checks/v90_consistency_results.json": "e3082ab699fb9c949a5c937dcf1338c10d7fb92fdc973c8e9a4379e6b7859001",
     "checks/v90_consistency_registry.json": "bbbff170c20ec4bd194d257eaf29c7ad2fae84df9cac19eed0012280806a2c59",
-    "checks/V90_README.md": "b3d068fb9f0ab32769987a47ec6f3a6d81e79664bd4b2f5d282fc58713839858"
+    "checks/V90_README.md": "b3d068fb9f0ab32769987a47ec6f3a6d81e79664bd4b2f5d282fc58713839858",
+    "checks/v91_medical_consistency.test.cjs": "38efe790ad3188d34cedddd79d8754e742ebf4b6e203a82d0b15ca61862ec46f",
+    "checks/v91_medical_consistency_results.json": "8d9018a84f253d397c835c3ed28bf9dda16d5c9e6331003391f25de241640b20",
+    "checks/v91_medical_consistency_registry.json": "ba22c7496f178b8d9b40d1bcfa2cfc00ab32fb4b071769174b5081511c03b9d9",
+    "checks/V91_README.md": "3257ede52576753623d77241bdcf5ace7a8c412539ec0fccc72813d3472e1397"
   },
   "canonical_main_modified": false,
   "backup_location": "reviews/ru-reklama-online/site-audit-2026-11-23/ in pravka/reklama-audit-checkpoint-2026-11",
@@ -312,7 +316,7 @@
     "limitations": "Не проводилась полная медицинская правовая проверка и полноценный браузерный тест"
   },
   "derived_from": "v76-APPROVED-2026-12-07",
-  "working_branch": "work/v90-collaboration-consistency",
+  "working_branch": "work/v91-medical-consistency",
   "pull_request": null,
   "main_merged": false,
   "last_checked": "2026-12-11",
@@ -323,7 +327,7 @@
   "youtube_methods": 14,
   "tiktok_methods": 15,
   "checksum_scheme": "SHA-256 UTF-8 source files in working branch (excluding version.json and sync-manifest.json to avoid self-reference)",
-  "working_file_count": 187,
+  "working_file_count": 191,
   "telegram_methods": 16,
   "working_archive_drive_url": null,
   "p0_review": {
@@ -348,7 +352,7 @@
   },
   "site_approved": false,
   "site_approval_date": null,
-  "site_approval_scope": "v77 утверждена; 7 групп и 22 сценария согласованы; v90 — проект.",
+  "site_approval_scope": "v77 утверждена; 7 групп и 22 сценария согласованы; v91 — проект.",
   "merged_pull_requests": [
     42,
     43,
@@ -944,5 +948,25 @@
     "test": "checks/v90_consistency.test.cjs",
     "test_results": "checks/v90_consistency_results.json",
     "registry": "checks/v90_consistency_registry.json"
+  },
+  "v91": {
+    "status": "draft",
+    "base_commit": "606ea3e183e305a07d727da10fc13a5582cce102",
+    "structure_approved": true,
+    "groups": 7,
+    "scenarios": 22,
+    "all_routes": 5922,
+    "new_routes": 0,
+    "targeted_cases": 69,
+    "program_calls": 177660,
+    "field_visibility_checks": 35532,
+    "nonmedical_comparisons": 35532,
+    "browser_inline_verified": false,
+    "browser_file_url_verified": false,
+    "publication_approved": false,
+    "report": "checks/V91_README.md",
+    "test": "checks/v91_medical_consistency.test.cjs",
+    "test_results": "checks/v91_medical_consistency_results.json",
+    "registry": "checks/v91_medical_consistency_registry.json"
   }
 }
