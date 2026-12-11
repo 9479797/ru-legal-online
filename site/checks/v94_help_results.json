@@ -1,0 +1,19 @@
+{
+  "groups": 7,
+  "scenarios": 22,
+  "objects": 18,
+  "places": 5922,
+  "counts": {
+    "g": 460,
+    "y": 4517,
+    "r": 945
+  },
+  "scenarioCardCounts": {
+    "g": 45,
+    "y": 351,
+    "r": 0
+  },
+  "dialogs": 12672,
+  "comparisons": 177660,
+  "legal": 69
+}

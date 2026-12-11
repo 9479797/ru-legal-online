@@ -1,0 +1,37 @@
+/* v79: a small chromatic shift, exclusively for the collaboration mode.
+   Same component geometry and risk semantics; no filters or opacity on content. */
+body[data-route-scope="collaboration"] {
+  --bg:light-dark(#F5F7FC,#11141D);
+  --ink:light-dark(#202337,#F1F4FA);
+  --muted:light-dark(#5B627A,#ADB7CB);
+  --card:light-dark(#FFFFFF,#1C2231);
+  --line:light-dark(rgba(76,112,218,.28),rgba(166,187,255,.30));
+  --pillink:light-dark(#455FCC,#ACBDFF);
+  --stroke:light-dark(rgba(76,112,218,.08),rgba(166,187,255,.06));
+  --bar:light-dark(rgba(245,247,252,.94),rgba(17,20,29,.94));
+  --sh:light-dark(rgba(63,94,180,.11),rgba(0,0,0,.45));
+  --soft:light-dark(#EDF2FC,#252D41);
+  --brand:linear-gradient(120deg,#4E73D9 0%,#7B61DB 55%,#B951B0 100%);
+  --bright:linear-gradient(90deg,#819FFF 0%,#AA98F6 35%,#E6A1F0 70%,#F344A0 100%);
+  --g:linear-gradient(120deg,#088A76 0%,#0B7D90 100%);
+  --y:linear-gradient(120deg,#FFCD57 0%,#FFAF48 100%);
+  --r:linear-gradient(120deg,#D63757 0%,#C32976 100%);
+  --selection:light-dark(#434FC2,#B2C0FF);
+  --selection-bg:light-dark(#EEF1FF,#262D46);
+  --collab-action:#CC247E;
+  --collab-focus:#819FFF;
+}
+body[data-route-scope="collaboration"] :is(.hero,.foot){box-shadow:0 16px 40px rgba(76,112,218,.27)}
+body[data-route-scope="collaboration"] .num{background-image:linear-gradient(120deg,#6289F0,#CD5BC7)}
+body[data-route-scope="collaboration"] :is(.cta,.cmpt thead th.cur){background:var(--collab-action)}
+body[data-route-scope="collaboration"] :is(.wbtn,.brand .x){color:#455FCC}
+body[data-route-scope="collaboration"] :is(.sw svg){stroke:#455FCC}
+body[data-route-scope="collaboration"] :is(button,select,a):focus-visible{outline-color:var(--collab-focus)}
+body[data-route-scope="collaboration"] .risk-tag{color:light-dark(#A81951,#F9ACCE)}
+body[data-route-scope="collaboration"] .platform-risk{background:light-dark(#FFEDC3,#493614);color:light-dark(#704500,#FFE098)}
+body[data-route-scope="collaboration"] .platform-risk.r{background:light-dark(#FFE1ED,#4D253B);color:light-dark(#A51951,#FFB9D8)}
+body[data-route-scope="collaboration"] .journey-path li::before,body[data-route-scope="collaboration"] .journey-nav button[aria-pressed=true]{background:var(--selection);color:var(--bg)}
+body[data-route-scope="collaboration"] [data-collab-fields] select{background-color:var(--card);color:var(--ink);border-color:var(--line)}
+body[data-route-scope="collaboration"] .foot [role="listitem"]:nth-child(1){color:#087262!important}
+body[data-route-scope="collaboration"] .foot [role="listitem"]:nth-child(2){color:#805000!important}
+body[data-route-scope="collaboration"] .foot [role="listitem"]:nth-child(3){color:#B31D50!important}

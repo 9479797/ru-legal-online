@@ -1,0 +1,11 @@
+{
+  "routes": 5922,
+  "counts": {
+    "g": 460,
+    "y": 4826,
+    "r": 636
+  },
+  "dialogs": 12672,
+  "focusedLegalCases": 6,
+  "medicalIndirect": 63
+}
