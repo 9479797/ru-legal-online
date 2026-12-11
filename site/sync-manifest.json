@@ -193,7 +193,9 @@
     "checks/v91_medical_consistency.test.cjs": "38efe790ad3188d34cedddd79d8754e742ebf4b6e203a82d0b15ca61862ec46f",
     "checks/v91_medical_consistency_results.json": "8d9018a84f253d397c835c3ed28bf9dda16d5c9e6331003391f25de241640b20",
     "checks/v91_medical_consistency_registry.json": "ba22c7496f178b8d9b40d1bcfa2cfc00ab32fb4b071769174b5081511c03b9d9",
-    "checks/V91_README.md": "3257ede52576753623d77241bdcf5ace7a8c412539ec0fccc72813d3472e1397"
+    "checks/V91_README.md": "8886815004eac8cdb6c4b4415894b3f7b87e954d9febd8406ad993d5e5b00543",
+    "checks/v91_historical_regression.test.cjs": "4e1eb417cf5fd60776b8e6783d3dd8334e993b9765408f3fd89e9969650fce8e",
+    "checks/v91_historical_regression_results.json": "afbfd53c344fb0c7532fef44c01f402ab3047c6b78f4f674979f2f4b0a0fdbe6"
   },
   "source_ref": "work/v79-collaboration",
   "source_commit_before_manifest": "c7a67ac05d5622a79db18d669dd6f873643a6992",
