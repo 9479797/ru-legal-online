@@ -710,7 +710,7 @@ function downloadsApi() {
 
 async function saveResult(kind, trigger) {
   const r = summaryParts();
-  const body = '<p class="pl">' + (typeof collaboration!=='undefined' && collaboration.active()?'v94 · рабочий проект на согласовании':'v77 · утверждена 07.12.2026') + ' · проверка кампании отдельно</p><h1>Итог: ' + esc(r.title) + '</h1><p><b>Путь:</b> ' + esc(r.path) + '</p>' + r.blocks.map(([t, items]) => '<h2>' + esc(t) + '</h2><ul>' + items.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul>').join('') + '<p class="pl">' + esc(r.legal) + '</p>';
+  const body = '<p class="pl">' + (typeof collaboration!=='undefined' && collaboration.active()?'v100 · рабочий проект на согласовании':'v77 · утверждена 07.12.2026') + ' · проверка кампании отдельно</p><h1>Итог: ' + esc(r.title) + '</h1><p><b>Путь:</b> ' + esc(r.path) + '</p>' + r.blocks.map(([t, items]) => '<h2>' + esc(t) + '</h2><ul>' + items.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul>').join('') + '<p class="pl">' + esc(r.legal) + '</p>';
   if (kind === 'file') {
     const html = '<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><title>Итог: ' + esc(r.title) + '</title><style>body{max-width:760px;margin:32px auto;padding:0 16px;font:15px/1.5 Arial,sans-serif;color:#111}h1{font-size:22px}h2{font-size:15px;margin:18px 0 6px;text-transform:uppercase}ul{padding-left:20px}.pl{margin-top:20px;font-size:13px;color:#555}</style></head><body>' + body + '<p class="pl">Чтобы сохранить в PDF, откройте файл в браузере и выберите «Печать» → «Сохранить как PDF».</p><\/body><\/html>';
     const msg = trigger?.closest('.savebar')?.querySelector('.savemsg');
