@@ -1,6 +1,6 @@
 {
-  "version": "v89-DRAFT-2026-12-10",
-  "status": "v89 — углублённая правовая проверка группы Ж; проект, не утверждён.",
+  "version": "v90-DRAFT-2026-12-11",
+  "status": "v90 — согласование общих правовых условий; проект, не утверждён.",
   "base_repository": "9479797/ru-legal-online",
   "base_commit": "632e56fdc3e6878ed185135d01df8aa633276256",
   "old_book_links_preserved": 56,
@@ -126,7 +126,7 @@
     "checks/v85_legal_C_registry.json": "c1a2f39ce29754cef0015c2589acd54165498ae587d878b5913296353813c4c1",
     "checks/v85_legal_C_results.json": "06ac6282f623854a2afab0333075c90adfb2eccb8518358bffdba7453e0cddda",
     "collaboration-palette.css": "ff484a9ab226542a3e0938cba3bedb13c98ebaa49d82a8f54f854a01e165000f",
-    "collaboration-v78.js": "d43ad898ceb85ab7e354f04597cad22841c9ad154423008474432f30b562f8ea",
+    "collaboration-v78.js": "fa5fda38d2b345c304bf43a4d87f15c40bd3a5cafab9d1351f8fefc90d5f2441",
     "consult-legal.js": "365e7c02b18c4dfb10c93f25a4c5da92db86ede881e1e1150e69e3371a9e557f",
     "context-v75.js": "aae53000d0a88e155e1e8d164cfa68cb4d2783c92c4a58e74a5f10967b39dbd3",
     "cross-v54.js": "975a27762e3098aaa5d78fa2a6d226b581e741abbd604d4d6c0ce9142cfc3476",
@@ -153,7 +153,7 @@
     "goal7-v50.js": "dc1b676924a18eaa3f50f3110c0d666c5d84a7a1b94aff2e1f60f92e0219508f",
     "goal8-v51.js": "c53215ea0c102b368692ade9ba53521a4c3593a915868d358962afb9ae9aafd8",
     "goal9-v52.js": "729f589343943381c735e81deb3767561ecf339cefb2598dd28377e0796b1525",
-    "index.html": "99851fbc9ab990bcba9dab26ff840424eba3a27e147f24063016dee6706733ce",
+    "index.html": "1bd5f55ec87b164c1b2628b5a691a9af2527f43cf499ee4f35311c549e61b5f4",
     "instagram-legal.js": "d716c7a39994c53a0f06d81551973255e88ec0e06560f06f7c260e72af282014",
     "landing-review.js": "5516038949b6081104a5f4638cbac930823ee53a5c324ead92ea0a87f536c9f6",
     "markirovka.html": "58850caf2d5a04468bc68fcc4ce2afd7f9b1a11a7351159aa67ed7e574c67ac8",
@@ -189,7 +189,11 @@
     "checks/v89_legal_G.test.cjs": "1163c56e51859f8c7fd0de819497e6ac7fc0dcc977a6e4fb671a28c0cde0f4ae",
     "checks/v89_legal_G_results.json": "d24df0d177b1e5f37e17ba2ce2f2a39f0519edbcd71f9baf91d642fe52b00329",
     "checks/v89_legal_G_registry.json": "4892d8ba50e404d71ddaba75ce1f68ead70eef8f642242b6d0387a41fce87969",
-    "checks/V89_README.md": "fbc2a35b7d721ffa226a7954c11cf7eac66743256aeaea561b57e7bc7d1513dc"
+    "checks/V89_README.md": "fbc2a35b7d721ffa226a7954c11cf7eac66743256aeaea561b57e7bc7d1513dc",
+    "checks/v90_consistency.test.cjs": "b53733c9c8b9fac217c84fe874672d5ea1b95496695bcbe6974ff2155f80a132",
+    "checks/v90_consistency_results.json": "e3082ab699fb9c949a5c937dcf1338c10d7fb92fdc973c8e9a4379e6b7859001",
+    "checks/v90_consistency_registry.json": "bbbff170c20ec4bd194d257eaf29c7ad2fae84df9cac19eed0012280806a2c59",
+    "checks/V90_README.md": "b3d068fb9f0ab32769987a47ec6f3a6d81e79664bd4b2f5d282fc58713839858"
   },
   "canonical_main_modified": false,
   "backup_location": "reviews/ru-reklama-online/site-audit-2026-11-23/ in pravka/reklama-audit-checkpoint-2026-11",
@@ -308,10 +312,10 @@
     "limitations": "Не проводилась полная медицинская правовая проверка и полноценный браузерный тест"
   },
   "derived_from": "v76-APPROVED-2026-12-07",
-  "working_branch": "work/v89-collaboration-G",
+  "working_branch": "work/v90-collaboration-consistency",
   "pull_request": null,
   "main_merged": false,
-  "last_checked": "2026-12-10",
+  "last_checked": "2026-12-11",
   "site_backup_drive_folder": "https://drive.google.com/drive/folders/10BkTBIjl9sIcI2GvyHU4arxgByXkQ8gp",
   "working_preview_file": null,
   "working_archive": null,
@@ -319,7 +323,7 @@
   "youtube_methods": 14,
   "tiktok_methods": 15,
   "checksum_scheme": "SHA-256 UTF-8 source files in working branch (excluding version.json and sync-manifest.json to avoid self-reference)",
-  "working_file_count": 183,
+  "working_file_count": 187,
   "telegram_methods": 16,
   "working_archive_drive_url": null,
   "p0_review": {
@@ -344,7 +348,7 @@
   },
   "site_approved": false,
   "site_approval_date": null,
-  "site_approval_scope": "v77 утверждена; v89 — проект всех групп А–Ж, комплексная проверка не завершена.",
+  "site_approval_scope": "v77 утверждена; 7 групп и 22 сценария согласованы; v90 — проект.",
   "merged_pull_requests": [
     42,
     43,
@@ -921,5 +925,24 @@
     "test": "checks/v89_legal_G.test.cjs",
     "test_results": "checks/v89_legal_G_results.json",
     "registry": "checks/v89_legal_G_registry.json"
+  },
+  "v90": {
+    "status": "draft",
+    "base_commit": "6d190fa4b1156b765e2b3c8f8959f2209e8b2e0d",
+    "structure_approved": true,
+    "groups": 7,
+    "scenarios": 22,
+    "all_routes": 5922,
+    "new_routes": 54,
+    "targeted_cases": 37,
+    "program_calls": 177660,
+    "field_visibility_checks": 35532,
+    "browser_inline_verified": false,
+    "browser_file_url_verified": false,
+    "publication_approved": false,
+    "report": "checks/V90_README.md",
+    "test": "checks/v90_consistency.test.cjs",
+    "test_results": "checks/v90_consistency_results.json",
+    "registry": "checks/v90_consistency_registry.json"
   }
 }
