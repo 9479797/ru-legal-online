@@ -85,7 +85,7 @@ async function checkBackAndPersistence(page){
 }
 async function checkTwoModeUI(page){
   await page.setViewportSize({width:1440,height:620});
-  assert.equal(await page.locator('#scope option').count(),2,'Both review modes must be available');
+  assert.deepEqual(await page.locator('#scope option').evaluateAll(options=>options.map(o=>o.value)),['promotion','sale','collaboration'],'All three review modes must remain available');
   assert.equal(await page.locator('#goal option').count(),10,'All ten products/goals must remain');
   assert.equal(await page.locator('.landing-review').count(),1,'Destination review missing from promotion result');
   assert((await page.locator('.landing-review').innerText()).includes('Проверка предложения'),'Promotion destination review absent');
@@ -249,7 +249,7 @@ async function checkPresaleDraft(page){
   await page.locator('#product').selectOption('site_access');
   assert(await page.locator('#format-setting').isHidden(), 'Site access must hide material format selector');
   assert.equal(await page.locator('#scope').count(),1,'Promotion/Sale selector is missing');
-  assert.equal(await page.locator('#scope option').count(),2,'Both review modes must remain available');
+  assert.deepEqual(await page.locator('#scope option').evaluateAll(options=>options.map(o=>o.value)),['promotion','sale','collaboration'],'All three review modes must remain available');
   assert.equal(await page.locator('#scope').inputValue(),'promotion','Promotion remains the default review mode');
   assert((await page.locator('#product').inputValue())==='site_access','Product access selector lost');
   await page.reload({waitUntil:'domcontentloaded'});
