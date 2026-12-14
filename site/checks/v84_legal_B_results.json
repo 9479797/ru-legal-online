@@ -1,0 +1,5620 @@
+{
+  "cases": 61,
+  "routes": 558,
+  "calls": 20088,
+  "visible": 3348,
+  "severity": [
+    [
+      0,
+      3348,
+      0,
+      0
+    ],
+    [
+      0,
+      2808,
+      0,
+      540
+    ],
+    [
+      0,
+      3348,
+      0,
+      0
+    ],
+    [
+      720,
+      1998,
+      90,
+      540
+    ],
+    [
+      1248,
+      2100,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      3348
+    ]
+  ],
+  "comparison": 108000,
+  "rows": [
+    {
+      "name": "Собственная рекламная услуга за продажи",
+      "scenario": "Б01",
+      "place": "vk",
+      "object": "ordinary",
+      "form": "self",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "НПД, агентирование",
+      "scenario": "Б01",
+      "place": "vk",
+      "object": "ordinary",
+      "form": "self",
+      "expected": 2,
+      "actual": 2
+    },
+    {
+      "name": "Комиссия: условия не согласованы",
+      "scenario": "Б01",
+      "place": "vk",
+      "object": "ordinary",
+      "form": "ip",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "name": "Обычный товар: запрет объекта",
+      "scenario": "Б01",
+      "place": "vk",
+      "object": "ordinary",
+      "form": "ip",
+      "expected": 3,
+      "actual": 3
+    },
+    {
+      "name": "Курс: нарушения содержания",
+      "scenario": "Б01",
+      "place": "vk",
+      "object": "education",
+      "form": "ip",
+      "expected": 2,
+      "actual": 2
+    },
+    {
+      "name": "Промокод не заменяет маркировку",
+      "scenario": "Б01",
+      "place": "vk",
+      "object": "ordinary",
+      "form": "ip",
+      "expected": 2,
+      "actual": 2
+    },
+    {
+      "name": "Плательщик и база не установлены",
+      "scenario": "Б01",
+      "place": "vk",
+      "object": "ordinary",
+      "form": "ip",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "name": "Отчисления не применяются без основания",
+      "scenario": "Б01",
+      "place": "vk",
+      "object": "ordinary",
+      "form": "ip",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "name": "Отсутствие облагаемого дохода подтверждено",
+      "scenario": "Б01",
+      "place": "vk",
+      "object": "ordinary",
+      "form": "ip",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "Партнёрский пост на Instagram",
+      "scenario": "Б01",
+      "place": "instagram",
+      "object": "ordinary",
+      "form": "ip",
+      "expected": 3,
+      "actual": 3
+    },
+    {
+      "name": "Скрытая запрещённая площадка",
+      "scenario": "Б01",
+      "place": "third",
+      "object": "ordinary",
+      "form": "ip",
+      "expected": 3,
+      "actual": 3
+    },
+    {
+      "name": "Неизвестный фактический сервис",
+      "scenario": "Б01",
+      "place": "course",
+      "object": "ordinary",
+      "form": "ip",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "name": "Дзен / Rutube уточняется",
+      "scenario": "Б01",
+      "place": "rutube",
+      "object": "ordinary",
+      "form": "ip",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "name": "Незарегистрированная страница",
+      "scenario": "Б01",
+      "place": "vk",
+      "object": "ordinary",
+      "form": "ip",
+      "expected": 3,
+      "actual": 3
+    },
+    {
+      "name": "Скрытая реклама через электронную брошюру",
+      "scenario": "Б01",
+      "place": "pack",
+      "object": "ordinary",
+      "form": "ip",
+      "expected": 3,
+      "actual": 3
+    },
+    {
+      "name": "Рецептурный препарат в интернете",
+      "scenario": "Б01",
+      "place": "vk",
+      "object": "rx",
+      "form": "ip",
+      "expected": 3,
+      "actual": 3
+    },
+    {
+      "name": "БАД с медицинским образом",
+      "scenario": "Б01",
+      "place": "vk",
+      "object": "bad",
+      "form": "ip",
+      "expected": 3,
+      "actual": 3
+    },
+    {
+      "name": "Рекомендация по запросу без передачи данных",
+      "scenario": "Б02",
+      "place": "personal",
+      "object": "ordinary",
+      "form": "ip",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "Рекомендация названа нерекламной без проверки",
+      "scenario": "Б02",
+      "place": "personal",
+      "object": "ordinary",
+      "form": "ip",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "name": "Индивидуальный email: без согласия на рекламу",
+      "scenario": "Б02",
+      "place": "mail",
+      "object": "ordinary",
+      "form": "ip",
+      "expected": 2,
+      "actual": 2
+    },
+    {
+      "name": "Email: нет согласия на обработку для продвижения",
+      "scenario": "Б02",
+      "place": "mail",
+      "object": "ordinary",
+      "form": "ip",
+      "expected": 2,
+      "actual": 2
+    },
+    {
+      "name": "Телефон: автоматический набор при согласии",
+      "scenario": "Б02",
+      "place": "sms",
+      "object": "ordinary",
+      "form": "ip",
+      "expected": 2,
+      "actual": 2
+    },
+    {
+      "name": "Телефон: условно проверенный способ",
+      "scenario": "Б02",
+      "place": "sms",
+      "object": "ordinary",
+      "form": "ip",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "Переписка: ресурс запрещён",
+      "scenario": "Б02",
+      "place": "messenger",
+      "object": "ordinary",
+      "form": "ip",
+      "expected": 3,
+      "actual": 3
+    },
+    {
+      "name": "Личное сообщение через запрещённый ресурс",
+      "scenario": "Б02",
+      "place": "messenger",
+      "object": "ordinary",
+      "form": "ip",
+      "expected": 3,
+      "actual": 3
+    },
+    {
+      "name": "Личное сообщение: не установлен сервис",
+      "scenario": "Б02",
+      "place": "messenger",
+      "object": "ordinary",
+      "form": "ip",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "name": "Публичный канал не индивидуальный совет",
+      "scenario": "Б02",
+      "place": "messenger",
+      "object": "ordinary",
+      "form": "ip",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "name": "Массовый бот не индивидуальная переписка",
+      "scenario": "Б02",
+      "place": "messenger",
+      "object": "ordinary",
+      "form": "ip",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "name": "БАД: соглашение без оплаты",
+      "scenario": "Б02",
+      "place": "personal",
+      "object": "bad",
+      "form": "ip",
+      "expected": 3,
+      "actual": 3
+    },
+    {
+      "name": "Клиника: платное направление, конфликт",
+      "scenario": "Б02",
+      "place": "personal",
+      "object": "medservice",
+      "form": "ip",
+      "expected": 2,
+      "actual": 2
+    },
+    {
+      "name": "Клиника: комиссия даже при отметке нет конфликта",
+      "scenario": "Б02",
+      "place": "personal",
+      "object": "medservice",
+      "form": "ip",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "name": "Передача контактов без основания",
+      "scenario": "Б03",
+      "place": "form",
+      "object": "ordinary",
+      "form": "ip",
+      "expected": 2,
+      "actual": 2
+    },
+    {
+      "name": "Сбор данных: неизвестна категория",
+      "scenario": "Б03",
+      "place": "form",
+      "object": "ordinary",
+      "form": "ip",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "name": "Заявка о здоровье без специального основания",
+      "scenario": "Б03",
+      "place": "form",
+      "object": "ordinary",
+      "form": "ip",
+      "expected": 2,
+      "actual": 2
+    },
+    {
+      "name": "Заявка о здоровье: основание не проверено",
+      "scenario": "Б03",
+      "place": "form",
+      "object": "ordinary",
+      "form": "ip",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "name": "Обычные контакты: документы проверены адресно",
+      "scenario": "Б03",
+      "place": "form",
+      "object": "ordinary",
+      "form": "ip",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "Сбор по поручению компании",
+      "scenario": "Б03",
+      "place": "mail",
+      "object": "ordinary",
+      "form": "ip",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "Сбор по телефону для прямого продвижения: нет согласия",
+      "scenario": "Б03",
+      "place": "sms",
+      "object": "ordinary",
+      "form": "ip",
+      "expected": 2,
+      "actual": 2
+    },
+    {
+      "name": "Клиент сам заполняет чужую форму, эксперт не видит заявки",
+      "scenario": "Б03",
+      "place": "form",
+      "object": "ordinary",
+      "form": "ip",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "name": "Форма заявки не определяет площадку предшествующей рекламы",
+      "scenario": "Б03",
+      "place": "form",
+      "object": "ordinary",
+      "form": "ip",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "name": "Б02 с передачей сведений: нет основания",
+      "scenario": "Б02",
+      "place": "personal",
+      "object": "ordinary",
+      "form": "ip",
+      "expected": 2,
+      "actual": 2
+    },
+    {
+      "name": "Б02 с передачей сведений: спецкатегория",
+      "scenario": "Б02",
+      "place": "personal",
+      "object": "ordinary",
+      "form": "ip",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "name": "Б02: прямое продвижение без рекламы по выбранной квалификации",
+      "scenario": "Б02",
+      "place": "mail",
+      "object": "ordinary",
+      "form": "ip",
+      "expected": 2,
+      "actual": 2
+    },
+    {
+      "name": "Б04: техническая помощь при проверенных условиях",
+      "scenario": "Б04",
+      "place": "deal",
+      "object": "ordinary",
+      "form": "self",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "Б04: чужая сделка под видом собственной услуги",
+      "scenario": "Б04",
+      "place": "deal",
+      "object": "ordinary",
+      "form": "ip",
+      "expected": 2,
+      "actual": 2
+    },
+    {
+      "name": "Б04: НПД и комиссия",
+      "scenario": "Б04",
+      "place": "deal",
+      "object": "ordinary",
+      "form": "ipnpd",
+      "expected": 2,
+      "actual": 2
+    },
+    {
+      "name": "Б04: ИП агент с проверенными условиями",
+      "scenario": "Б04",
+      "place": "deal",
+      "object": "ordinary",
+      "form": "ip",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "Б04: перепродажа НПД",
+      "scenario": "Б04",
+      "place": "deal",
+      "object": "ordinary",
+      "form": "self",
+      "expected": 2,
+      "actual": 2
+    },
+    {
+      "name": "Б04: перепродажа не чужая сделка",
+      "scenario": "Б04",
+      "place": "deal",
+      "object": "ordinary",
+      "form": "ip",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "name": "Б04: доставка с платежом — адресная проверка исключения",
+      "scenario": "Б04",
+      "place": "deal",
+      "object": "ordinary",
+      "form": "self",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "name": "Б04: неизвестно кто заключает сделку",
+      "scenario": "Б04",
+      "place": "deal",
+      "object": "ordinary",
+      "form": "ip",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "name": "Б04: документы продажи не проверены",
+      "scenario": "Б04",
+      "place": "deal",
+      "object": "ordinary",
+      "form": "ip",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "name": "Б04: не согласованы расчёты",
+      "scenario": "Б04",
+      "place": "deal",
+      "object": "ordinary",
+      "form": "ip",
+      "expected": 2,
+      "actual": 2
+    },
+    {
+      "name": "Б04: реклама требует отдельного маршрута",
+      "scenario": "Б04",
+      "place": "site",
+      "object": "ordinary",
+      "form": "ip",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "name": "НПД: бартер без налоговой проверки",
+      "scenario": "Б01",
+      "place": "vk",
+      "object": "ordinary",
+      "form": "self",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "name": "Организация-получатель медвознаграждения",
+      "scenario": "Б02",
+      "place": "personal",
+      "object": "device",
+      "form": "ooo",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "name": "НПД: статус не проверен",
+      "scenario": "Б01",
+      "place": "vk",
+      "object": "ordinary",
+      "form": "self",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "name": "НПД: выплата работодателя, порядок не обеспечен",
+      "scenario": "Б01",
+      "place": "vk",
+      "object": "ordinary",
+      "form": "self",
+      "expected": 2,
+      "actual": 2
+    },
+    {
+      "name": "Без статуса: систематичность не проверена",
+      "scenario": "Б01",
+      "place": "vk",
+      "object": "ordinary",
+      "form": "none",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "name": "Без статуса: подтверждена допустимая разовая услуга и налоговый порядок",
+      "scenario": "Б01",
+      "place": "vk",
+      "object": "ordinary",
+      "form": "none",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "Telegram: индивидуальное общение — разъяснение ФАС, режим ресурса отдельно",
+      "scenario": "Б02",
+      "place": "messenger",
+      "object": "ordinary",
+      "form": "ip",
+      "expected": 1,
+      "actual": 1
+    }
+  ],
+  "dataRows": [
+    {
+      "scenario": "Б01",
+      "object": "ordinary",
+      "objectName": "Обычные товары и услуги",
+      "place": "vk",
+      "placeName": "VK",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "ordinary",
+      "objectName": "Обычные товары и услуги",
+      "place": "tg",
+      "placeName": "Telegram",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "ordinary",
+      "objectName": "Обычные товары и услуги",
+      "place": "youtube",
+      "placeName": "YouTube",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "ordinary",
+      "objectName": "Обычные товары и услуги",
+      "place": "tiktok",
+      "placeName": "TikTok",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "ordinary",
+      "objectName": "Обычные товары и услуги",
+      "place": "rutube",
+      "placeName": "Rutube / Дзен",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "ordinary",
+      "objectName": "Обычные товары и услуги",
+      "place": "instagram",
+      "placeName": "Instagram",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "ordinary",
+      "objectName": "Обычные товары и услуги",
+      "place": "site",
+      "placeName": "Сайт / приложение",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "ordinary",
+      "objectName": "Обычные товары и услуги",
+      "place": "course",
+      "placeName": "Курс / закрытый клуб",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "ordinary",
+      "objectName": "Обычные товары и услуги",
+      "place": "stream",
+      "placeName": "Вебинар / онлайн-мероприятие",
+      "baseSeverity": "2/2/2/2/2/2",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "ordinary",
+      "objectName": "Обычные товары и услуги",
+      "place": "offline",
+      "placeName": "Очное мероприятие",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "ordinary",
+      "objectName": "Обычные товары и услуги",
+      "place": "pack",
+      "placeName": "Упаковка / печатные материалы",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "ordinary",
+      "objectName": "Обычные товары и услуги",
+      "place": "proevent",
+      "placeName": "Профильное медицинское мероприятие",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "ordinary",
+      "objectName": "Обычные товары и услуги",
+      "place": "proprint",
+      "placeName": "Специализированное печатное издание",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "ordinary",
+      "objectName": "Обычные товары и услуги",
+      "place": "third",
+      "placeName": "Площадка третьего лица",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "ordinary",
+      "objectName": "Обычные товары и услуги",
+      "place": "unknown",
+      "placeName": "Пока неизвестно",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "parent",
+      "objectName": "Товары для беременных, матерей и детей",
+      "place": "vk",
+      "placeName": "VK",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "parent",
+      "objectName": "Товары для беременных, матерей и детей",
+      "place": "tg",
+      "placeName": "Telegram",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "parent",
+      "objectName": "Товары для беременных, матерей и детей",
+      "place": "youtube",
+      "placeName": "YouTube",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "parent",
+      "objectName": "Товары для беременных, матерей и детей",
+      "place": "tiktok",
+      "placeName": "TikTok",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "parent",
+      "objectName": "Товары для беременных, матерей и детей",
+      "place": "rutube",
+      "placeName": "Rutube / Дзен",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "parent",
+      "objectName": "Товары для беременных, матерей и детей",
+      "place": "instagram",
+      "placeName": "Instagram",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "parent",
+      "objectName": "Товары для беременных, матерей и детей",
+      "place": "site",
+      "placeName": "Сайт / приложение",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "parent",
+      "objectName": "Товары для беременных, матерей и детей",
+      "place": "course",
+      "placeName": "Курс / закрытый клуб",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "parent",
+      "objectName": "Товары для беременных, матерей и детей",
+      "place": "stream",
+      "placeName": "Вебинар / онлайн-мероприятие",
+      "baseSeverity": "2/2/2/2/2/2",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "parent",
+      "objectName": "Товары для беременных, матерей и детей",
+      "place": "offline",
+      "placeName": "Очное мероприятие",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "parent",
+      "objectName": "Товары для беременных, матерей и детей",
+      "place": "pack",
+      "placeName": "Упаковка / печатные материалы",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "parent",
+      "objectName": "Товары для беременных, матерей и детей",
+      "place": "proevent",
+      "placeName": "Профильное медицинское мероприятие",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "parent",
+      "objectName": "Товары для беременных, матерей и детей",
+      "place": "proprint",
+      "placeName": "Специализированное печатное издание",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "parent",
+      "objectName": "Товары для беременных, матерей и детей",
+      "place": "third",
+      "placeName": "Площадка третьего лица",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "parent",
+      "objectName": "Товары для беременных, матерей и детей",
+      "place": "unknown",
+      "placeName": "Пока неизвестно",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "hygiene",
+      "objectName": "Средства личной гигиены",
+      "place": "vk",
+      "placeName": "VK",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "hygiene",
+      "objectName": "Средства личной гигиены",
+      "place": "tg",
+      "placeName": "Telegram",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "hygiene",
+      "objectName": "Средства личной гигиены",
+      "place": "youtube",
+      "placeName": "YouTube",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "hygiene",
+      "objectName": "Средства личной гигиены",
+      "place": "tiktok",
+      "placeName": "TikTok",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "hygiene",
+      "objectName": "Средства личной гигиены",
+      "place": "rutube",
+      "placeName": "Rutube / Дзен",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "hygiene",
+      "objectName": "Средства личной гигиены",
+      "place": "instagram",
+      "placeName": "Instagram",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "hygiene",
+      "objectName": "Средства личной гигиены",
+      "place": "site",
+      "placeName": "Сайт / приложение",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "hygiene",
+      "objectName": "Средства личной гигиены",
+      "place": "course",
+      "placeName": "Курс / закрытый клуб",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "hygiene",
+      "objectName": "Средства личной гигиены",
+      "place": "stream",
+      "placeName": "Вебинар / онлайн-мероприятие",
+      "baseSeverity": "2/2/2/2/2/2",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "hygiene",
+      "objectName": "Средства личной гигиены",
+      "place": "offline",
+      "placeName": "Очное мероприятие",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "hygiene",
+      "objectName": "Средства личной гигиены",
+      "place": "pack",
+      "placeName": "Упаковка / печатные материалы",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "hygiene",
+      "objectName": "Средства личной гигиены",
+      "place": "proevent",
+      "placeName": "Профильное медицинское мероприятие",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "hygiene",
+      "objectName": "Средства личной гигиены",
+      "place": "proprint",
+      "placeName": "Специализированное печатное издание",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "hygiene",
+      "objectName": "Средства личной гигиены",
+      "place": "third",
+      "placeName": "Площадка третьего лица",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "hygiene",
+      "objectName": "Средства личной гигиены",
+      "place": "unknown",
+      "placeName": "Пока неизвестно",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "education",
+      "objectName": "Курсы, книги, консультации и мероприятия",
+      "place": "vk",
+      "placeName": "VK",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "education",
+      "objectName": "Курсы, книги, консультации и мероприятия",
+      "place": "tg",
+      "placeName": "Telegram",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "education",
+      "objectName": "Курсы, книги, консультации и мероприятия",
+      "place": "youtube",
+      "placeName": "YouTube",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "education",
+      "objectName": "Курсы, книги, консультации и мероприятия",
+      "place": "tiktok",
+      "placeName": "TikTok",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "education",
+      "objectName": "Курсы, книги, консультации и мероприятия",
+      "place": "rutube",
+      "placeName": "Rutube / Дзен",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "education",
+      "objectName": "Курсы, книги, консультации и мероприятия",
+      "place": "instagram",
+      "placeName": "Instagram",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "education",
+      "objectName": "Курсы, книги, консультации и мероприятия",
+      "place": "site",
+      "placeName": "Сайт / приложение",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "education",
+      "objectName": "Курсы, книги, консультации и мероприятия",
+      "place": "course",
+      "placeName": "Курс / закрытый клуб",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "education",
+      "objectName": "Курсы, книги, консультации и мероприятия",
+      "place": "stream",
+      "placeName": "Вебинар / онлайн-мероприятие",
+      "baseSeverity": "2/2/2/2/2/2",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "education",
+      "objectName": "Курсы, книги, консультации и мероприятия",
+      "place": "offline",
+      "placeName": "Очное мероприятие",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "education",
+      "objectName": "Курсы, книги, консультации и мероприятия",
+      "place": "pack",
+      "placeName": "Упаковка / печатные материалы",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "education",
+      "objectName": "Курсы, книги, консультации и мероприятия",
+      "place": "proevent",
+      "placeName": "Профильное медицинское мероприятие",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "education",
+      "objectName": "Курсы, книги, консультации и мероприятия",
+      "place": "proprint",
+      "placeName": "Специализированное печатное издание",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "education",
+      "objectName": "Курсы, книги, консультации и мероприятия",
+      "place": "third",
+      "placeName": "Площадка третьего лица",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "education",
+      "objectName": "Курсы, книги, консультации и мероприятия",
+      "place": "unknown",
+      "placeName": "Пока неизвестно",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "medservice",
+      "objectName": "Медицинские услуги",
+      "place": "vk",
+      "placeName": "VK",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "medservice",
+      "objectName": "Медицинские услуги",
+      "place": "tg",
+      "placeName": "Telegram",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "medservice",
+      "objectName": "Медицинские услуги",
+      "place": "youtube",
+      "placeName": "YouTube",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "medservice",
+      "objectName": "Медицинские услуги",
+      "place": "tiktok",
+      "placeName": "TikTok",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "medservice",
+      "objectName": "Медицинские услуги",
+      "place": "rutube",
+      "placeName": "Rutube / Дзен",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "medservice",
+      "objectName": "Медицинские услуги",
+      "place": "instagram",
+      "placeName": "Instagram",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "medservice",
+      "objectName": "Медицинские услуги",
+      "place": "site",
+      "placeName": "Сайт / приложение",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "medservice",
+      "objectName": "Медицинские услуги",
+      "place": "course",
+      "placeName": "Курс / закрытый клуб",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "medservice",
+      "objectName": "Медицинские услуги",
+      "place": "stream",
+      "placeName": "Вебинар / онлайн-мероприятие",
+      "baseSeverity": "2/2/2/2/2/2",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "medservice",
+      "objectName": "Медицинские услуги",
+      "place": "offline",
+      "placeName": "Очное мероприятие",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "medservice",
+      "objectName": "Медицинские услуги",
+      "place": "pack",
+      "placeName": "Упаковка / печатные материалы",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "medservice",
+      "objectName": "Медицинские услуги",
+      "place": "proevent",
+      "placeName": "Профильное медицинское мероприятие",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "medservice",
+      "objectName": "Медицинские услуги",
+      "place": "proprint",
+      "placeName": "Специализированное печатное издание",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "medservice",
+      "objectName": "Медицинские услуги",
+      "place": "third",
+      "placeName": "Площадка третьего лица",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "medservice",
+      "objectName": "Медицинские услуги",
+      "place": "unknown",
+      "placeName": "Пока неизвестно",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "method",
+      "objectName": "Методы профилактики, диагностики, лечения и реабилитации",
+      "place": "vk",
+      "placeName": "VK",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "method",
+      "objectName": "Методы профилактики, диагностики, лечения и реабилитации",
+      "place": "tg",
+      "placeName": "Telegram",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "method",
+      "objectName": "Методы профилактики, диагностики, лечения и реабилитации",
+      "place": "youtube",
+      "placeName": "YouTube",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "method",
+      "objectName": "Методы профилактики, диагностики, лечения и реабилитации",
+      "place": "tiktok",
+      "placeName": "TikTok",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "method",
+      "objectName": "Методы профилактики, диагностики, лечения и реабилитации",
+      "place": "rutube",
+      "placeName": "Rutube / Дзен",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "method",
+      "objectName": "Методы профилактики, диагностики, лечения и реабилитации",
+      "place": "instagram",
+      "placeName": "Instagram",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "method",
+      "objectName": "Методы профилактики, диагностики, лечения и реабилитации",
+      "place": "site",
+      "placeName": "Сайт / приложение",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "method",
+      "objectName": "Методы профилактики, диагностики, лечения и реабилитации",
+      "place": "course",
+      "placeName": "Курс / закрытый клуб",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "method",
+      "objectName": "Методы профилактики, диагностики, лечения и реабилитации",
+      "place": "stream",
+      "placeName": "Вебинар / онлайн-мероприятие",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "method",
+      "objectName": "Методы профилактики, диагностики, лечения и реабилитации",
+      "place": "offline",
+      "placeName": "Очное мероприятие",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "method",
+      "objectName": "Методы профилактики, диагностики, лечения и реабилитации",
+      "place": "pack",
+      "placeName": "Упаковка / печатные материалы",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "method",
+      "objectName": "Методы профилактики, диагностики, лечения и реабилитации",
+      "place": "proevent",
+      "placeName": "Профильное медицинское мероприятие",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "method",
+      "objectName": "Методы профилактики, диагностики, лечения и реабилитации",
+      "place": "proprint",
+      "placeName": "Специализированное печатное издание",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "method",
+      "objectName": "Методы профилактики, диагностики, лечения и реабилитации",
+      "place": "third",
+      "placeName": "Площадка третьего лица",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "method",
+      "objectName": "Методы профилактики, диагностики, лечения и реабилитации",
+      "place": "unknown",
+      "placeName": "Пока неизвестно",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "otc",
+      "objectName": "Безрецептурные лекарства",
+      "place": "vk",
+      "placeName": "VK",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "otc",
+      "objectName": "Безрецептурные лекарства",
+      "place": "tg",
+      "placeName": "Telegram",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "otc",
+      "objectName": "Безрецептурные лекарства",
+      "place": "youtube",
+      "placeName": "YouTube",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "otc",
+      "objectName": "Безрецептурные лекарства",
+      "place": "tiktok",
+      "placeName": "TikTok",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "otc",
+      "objectName": "Безрецептурные лекарства",
+      "place": "rutube",
+      "placeName": "Rutube / Дзен",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "otc",
+      "objectName": "Безрецептурные лекарства",
+      "place": "instagram",
+      "placeName": "Instagram",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "otc",
+      "objectName": "Безрецептурные лекарства",
+      "place": "site",
+      "placeName": "Сайт / приложение",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "otc",
+      "objectName": "Безрецептурные лекарства",
+      "place": "course",
+      "placeName": "Курс / закрытый клуб",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "otc",
+      "objectName": "Безрецептурные лекарства",
+      "place": "stream",
+      "placeName": "Вебинар / онлайн-мероприятие",
+      "baseSeverity": "2/2/2/2/2/2",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "otc",
+      "objectName": "Безрецептурные лекарства",
+      "place": "offline",
+      "placeName": "Очное мероприятие",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "otc",
+      "objectName": "Безрецептурные лекарства",
+      "place": "pack",
+      "placeName": "Упаковка / печатные материалы",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "otc",
+      "objectName": "Безрецептурные лекарства",
+      "place": "proevent",
+      "placeName": "Профильное медицинское мероприятие",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "otc",
+      "objectName": "Безрецептурные лекарства",
+      "place": "proprint",
+      "placeName": "Специализированное печатное издание",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "otc",
+      "objectName": "Безрецептурные лекарства",
+      "place": "third",
+      "placeName": "Площадка третьего лица",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "otc",
+      "objectName": "Безрецептурные лекарства",
+      "place": "unknown",
+      "placeName": "Пока неизвестно",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "rx",
+      "objectName": "Рецептурные лекарства",
+      "place": "vk",
+      "placeName": "VK",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "rx",
+      "objectName": "Рецептурные лекарства",
+      "place": "tg",
+      "placeName": "Telegram",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "rx",
+      "objectName": "Рецептурные лекарства",
+      "place": "youtube",
+      "placeName": "YouTube",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "rx",
+      "objectName": "Рецептурные лекарства",
+      "place": "tiktok",
+      "placeName": "TikTok",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "rx",
+      "objectName": "Рецептурные лекарства",
+      "place": "rutube",
+      "placeName": "Rutube / Дзен",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "rx",
+      "objectName": "Рецептурные лекарства",
+      "place": "instagram",
+      "placeName": "Instagram",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "rx",
+      "objectName": "Рецептурные лекарства",
+      "place": "site",
+      "placeName": "Сайт / приложение",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "rx",
+      "objectName": "Рецептурные лекарства",
+      "place": "course",
+      "placeName": "Курс / закрытый клуб",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "rx",
+      "objectName": "Рецептурные лекарства",
+      "place": "stream",
+      "placeName": "Вебинар / онлайн-мероприятие",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "rx",
+      "objectName": "Рецептурные лекарства",
+      "place": "offline",
+      "placeName": "Очное мероприятие",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "rx",
+      "objectName": "Рецептурные лекарства",
+      "place": "pack",
+      "placeName": "Упаковка / печатные материалы",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "rx",
+      "objectName": "Рецептурные лекарства",
+      "place": "proevent",
+      "placeName": "Профильное медицинское мероприятие",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "rx",
+      "objectName": "Рецептурные лекарства",
+      "place": "proprint",
+      "placeName": "Специализированное печатное издание",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "rx",
+      "objectName": "Рецептурные лекарства",
+      "place": "third",
+      "placeName": "Площадка третьего лица",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "rx",
+      "objectName": "Рецептурные лекарства",
+      "place": "unknown",
+      "placeName": "Пока неизвестно",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "device",
+      "objectName": "Медицинские изделия",
+      "place": "vk",
+      "placeName": "VK",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "device",
+      "objectName": "Медицинские изделия",
+      "place": "tg",
+      "placeName": "Telegram",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "device",
+      "objectName": "Медицинские изделия",
+      "place": "youtube",
+      "placeName": "YouTube",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "device",
+      "objectName": "Медицинские изделия",
+      "place": "tiktok",
+      "placeName": "TikTok",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "device",
+      "objectName": "Медицинские изделия",
+      "place": "rutube",
+      "placeName": "Rutube / Дзен",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "device",
+      "objectName": "Медицинские изделия",
+      "place": "instagram",
+      "placeName": "Instagram",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "device",
+      "objectName": "Медицинские изделия",
+      "place": "site",
+      "placeName": "Сайт / приложение",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "device",
+      "objectName": "Медицинские изделия",
+      "place": "course",
+      "placeName": "Курс / закрытый клуб",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "device",
+      "objectName": "Медицинские изделия",
+      "place": "stream",
+      "placeName": "Вебинар / онлайн-мероприятие",
+      "baseSeverity": "2/2/2/2/2/2",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "device",
+      "objectName": "Медицинские изделия",
+      "place": "offline",
+      "placeName": "Очное мероприятие",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "device",
+      "objectName": "Медицинские изделия",
+      "place": "pack",
+      "placeName": "Упаковка / печатные материалы",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "device",
+      "objectName": "Медицинские изделия",
+      "place": "proevent",
+      "placeName": "Профильное медицинское мероприятие",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "device",
+      "objectName": "Медицинские изделия",
+      "place": "proprint",
+      "placeName": "Специализированное печатное издание",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "device",
+      "objectName": "Медицинские изделия",
+      "place": "third",
+      "placeName": "Площадка третьего лица",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "device",
+      "objectName": "Медицинские изделия",
+      "place": "unknown",
+      "placeName": "Пока неизвестно",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "devicepro",
+      "objectName": "Медизделия, требующие специальной подготовки",
+      "place": "vk",
+      "placeName": "VK",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "devicepro",
+      "objectName": "Медизделия, требующие специальной подготовки",
+      "place": "tg",
+      "placeName": "Telegram",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "devicepro",
+      "objectName": "Медизделия, требующие специальной подготовки",
+      "place": "youtube",
+      "placeName": "YouTube",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "devicepro",
+      "objectName": "Медизделия, требующие специальной подготовки",
+      "place": "tiktok",
+      "placeName": "TikTok",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "devicepro",
+      "objectName": "Медизделия, требующие специальной подготовки",
+      "place": "rutube",
+      "placeName": "Rutube / Дзен",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "devicepro",
+      "objectName": "Медизделия, требующие специальной подготовки",
+      "place": "instagram",
+      "placeName": "Instagram",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "devicepro",
+      "objectName": "Медизделия, требующие специальной подготовки",
+      "place": "site",
+      "placeName": "Сайт / приложение",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "devicepro",
+      "objectName": "Медизделия, требующие специальной подготовки",
+      "place": "course",
+      "placeName": "Курс / закрытый клуб",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "devicepro",
+      "objectName": "Медизделия, требующие специальной подготовки",
+      "place": "stream",
+      "placeName": "Вебинар / онлайн-мероприятие",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "devicepro",
+      "objectName": "Медизделия, требующие специальной подготовки",
+      "place": "offline",
+      "placeName": "Очное мероприятие",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "devicepro",
+      "objectName": "Медизделия, требующие специальной подготовки",
+      "place": "pack",
+      "placeName": "Упаковка / печатные материалы",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "devicepro",
+      "objectName": "Медизделия, требующие специальной подготовки",
+      "place": "proevent",
+      "placeName": "Профильное медицинское мероприятие",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "devicepro",
+      "objectName": "Медизделия, требующие специальной подготовки",
+      "place": "proprint",
+      "placeName": "Специализированное печатное издание",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "devicepro",
+      "objectName": "Медизделия, требующие специальной подготовки",
+      "place": "third",
+      "placeName": "Площадка третьего лица",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "devicepro",
+      "objectName": "Медизделия, требующие специальной подготовки",
+      "place": "unknown",
+      "placeName": "Пока неизвестно",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "bad",
+      "objectName": "БАД",
+      "place": "vk",
+      "placeName": "VK",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "bad",
+      "objectName": "БАД",
+      "place": "tg",
+      "placeName": "Telegram",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "bad",
+      "objectName": "БАД",
+      "place": "youtube",
+      "placeName": "YouTube",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "bad",
+      "objectName": "БАД",
+      "place": "tiktok",
+      "placeName": "TikTok",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "bad",
+      "objectName": "БАД",
+      "place": "rutube",
+      "placeName": "Rutube / Дзен",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "bad",
+      "objectName": "БАД",
+      "place": "instagram",
+      "placeName": "Instagram",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "bad",
+      "objectName": "БАД",
+      "place": "site",
+      "placeName": "Сайт / приложение",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "bad",
+      "objectName": "БАД",
+      "place": "course",
+      "placeName": "Курс / закрытый клуб",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "bad",
+      "objectName": "БАД",
+      "place": "stream",
+      "placeName": "Вебинар / онлайн-мероприятие",
+      "baseSeverity": "2/2/2/2/2/2",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "bad",
+      "objectName": "БАД",
+      "place": "offline",
+      "placeName": "Очное мероприятие",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "bad",
+      "objectName": "БАД",
+      "place": "pack",
+      "placeName": "Упаковка / печатные материалы",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "bad",
+      "objectName": "БАД",
+      "place": "proevent",
+      "placeName": "Профильное медицинское мероприятие",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "bad",
+      "objectName": "БАД",
+      "place": "proprint",
+      "placeName": "Специализированное печатное издание",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "bad",
+      "objectName": "БАД",
+      "place": "third",
+      "placeName": "Площадка третьего лица",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "bad",
+      "objectName": "БАД",
+      "place": "unknown",
+      "placeName": "Пока неизвестно",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "formula",
+      "objectName": "Заменители грудного молока",
+      "place": "vk",
+      "placeName": "VK",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "formula",
+      "objectName": "Заменители грудного молока",
+      "place": "tg",
+      "placeName": "Telegram",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "formula",
+      "objectName": "Заменители грудного молока",
+      "place": "youtube",
+      "placeName": "YouTube",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "formula",
+      "objectName": "Заменители грудного молока",
+      "place": "tiktok",
+      "placeName": "TikTok",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "formula",
+      "objectName": "Заменители грудного молока",
+      "place": "rutube",
+      "placeName": "Rutube / Дзен",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "formula",
+      "objectName": "Заменители грудного молока",
+      "place": "instagram",
+      "placeName": "Instagram",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "formula",
+      "objectName": "Заменители грудного молока",
+      "place": "site",
+      "placeName": "Сайт / приложение",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "formula",
+      "objectName": "Заменители грудного молока",
+      "place": "course",
+      "placeName": "Курс / закрытый клуб",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "formula",
+      "objectName": "Заменители грудного молока",
+      "place": "stream",
+      "placeName": "Вебинар / онлайн-мероприятие",
+      "baseSeverity": "2/2/2/2/2/2",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "formula",
+      "objectName": "Заменители грудного молока",
+      "place": "offline",
+      "placeName": "Очное мероприятие",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "formula",
+      "objectName": "Заменители грудного молока",
+      "place": "pack",
+      "placeName": "Упаковка / печатные материалы",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "formula",
+      "objectName": "Заменители грудного молока",
+      "place": "proevent",
+      "placeName": "Профильное медицинское мероприятие",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "formula",
+      "objectName": "Заменители грудного молока",
+      "place": "proprint",
+      "placeName": "Специализированное печатное издание",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "formula",
+      "objectName": "Заменители грудного молока",
+      "place": "third",
+      "placeName": "Площадка третьего лица",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "formula",
+      "objectName": "Заменители грудного молока",
+      "place": "unknown",
+      "placeName": "Пока неизвестно",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "infant",
+      "objectName": "Питание первого года жизни",
+      "place": "vk",
+      "placeName": "VK",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "infant",
+      "objectName": "Питание первого года жизни",
+      "place": "tg",
+      "placeName": "Telegram",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "infant",
+      "objectName": "Питание первого года жизни",
+      "place": "youtube",
+      "placeName": "YouTube",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "infant",
+      "objectName": "Питание первого года жизни",
+      "place": "tiktok",
+      "placeName": "TikTok",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "infant",
+      "objectName": "Питание первого года жизни",
+      "place": "rutube",
+      "placeName": "Rutube / Дзен",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "infant",
+      "objectName": "Питание первого года жизни",
+      "place": "instagram",
+      "placeName": "Instagram",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "infant",
+      "objectName": "Питание первого года жизни",
+      "place": "site",
+      "placeName": "Сайт / приложение",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "infant",
+      "objectName": "Питание первого года жизни",
+      "place": "course",
+      "placeName": "Курс / закрытый клуб",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "infant",
+      "objectName": "Питание первого года жизни",
+      "place": "stream",
+      "placeName": "Вебинар / онлайн-мероприятие",
+      "baseSeverity": "2/2/2/2/2/2",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "infant",
+      "objectName": "Питание первого года жизни",
+      "place": "offline",
+      "placeName": "Очное мероприятие",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "infant",
+      "objectName": "Питание первого года жизни",
+      "place": "pack",
+      "placeName": "Упаковка / печатные материалы",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "infant",
+      "objectName": "Питание первого года жизни",
+      "place": "proevent",
+      "placeName": "Профильное медицинское мероприятие",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "infant",
+      "objectName": "Питание первого года жизни",
+      "place": "proprint",
+      "placeName": "Специализированное печатное издание",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "infant",
+      "objectName": "Питание первого года жизни",
+      "place": "third",
+      "placeName": "Площадка третьего лица",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "infant",
+      "objectName": "Питание первого года жизни",
+      "place": "unknown",
+      "placeName": "Пока неизвестно",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "childfood",
+      "objectName": "Прочее детское питание",
+      "place": "vk",
+      "placeName": "VK",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "childfood",
+      "objectName": "Прочее детское питание",
+      "place": "tg",
+      "placeName": "Telegram",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "childfood",
+      "objectName": "Прочее детское питание",
+      "place": "youtube",
+      "placeName": "YouTube",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "childfood",
+      "objectName": "Прочее детское питание",
+      "place": "tiktok",
+      "placeName": "TikTok",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "childfood",
+      "objectName": "Прочее детское питание",
+      "place": "rutube",
+      "placeName": "Rutube / Дзен",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "childfood",
+      "objectName": "Прочее детское питание",
+      "place": "instagram",
+      "placeName": "Instagram",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "childfood",
+      "objectName": "Прочее детское питание",
+      "place": "site",
+      "placeName": "Сайт / приложение",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "childfood",
+      "objectName": "Прочее детское питание",
+      "place": "course",
+      "placeName": "Курс / закрытый клуб",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "childfood",
+      "objectName": "Прочее детское питание",
+      "place": "stream",
+      "placeName": "Вебинар / онлайн-мероприятие",
+      "baseSeverity": "2/2/2/2/2/2",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "childfood",
+      "objectName": "Прочее детское питание",
+      "place": "offline",
+      "placeName": "Очное мероприятие",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "childfood",
+      "objectName": "Прочее детское питание",
+      "place": "pack",
+      "placeName": "Упаковка / печатные материалы",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "childfood",
+      "objectName": "Прочее детское питание",
+      "place": "proevent",
+      "placeName": "Профильное медицинское мероприятие",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "childfood",
+      "objectName": "Прочее детское питание",
+      "place": "proprint",
+      "placeName": "Специализированное печатное издание",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "childfood",
+      "objectName": "Прочее детское питание",
+      "place": "third",
+      "placeName": "Площадка третьего лица",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "childfood",
+      "objectName": "Прочее детское питание",
+      "place": "unknown",
+      "placeName": "Пока неизвестно",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "finance",
+      "objectName": "Финансовые продукты",
+      "place": "vk",
+      "placeName": "VK",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "finance",
+      "objectName": "Финансовые продукты",
+      "place": "tg",
+      "placeName": "Telegram",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "finance",
+      "objectName": "Финансовые продукты",
+      "place": "youtube",
+      "placeName": "YouTube",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "finance",
+      "objectName": "Финансовые продукты",
+      "place": "tiktok",
+      "placeName": "TikTok",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "finance",
+      "objectName": "Финансовые продукты",
+      "place": "rutube",
+      "placeName": "Rutube / Дзен",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "finance",
+      "objectName": "Финансовые продукты",
+      "place": "instagram",
+      "placeName": "Instagram",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "finance",
+      "objectName": "Финансовые продукты",
+      "place": "site",
+      "placeName": "Сайт / приложение",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "finance",
+      "objectName": "Финансовые продукты",
+      "place": "course",
+      "placeName": "Курс / закрытый клуб",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "finance",
+      "objectName": "Финансовые продукты",
+      "place": "stream",
+      "placeName": "Вебинар / онлайн-мероприятие",
+      "baseSeverity": "2/2/2/2/2/2",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "finance",
+      "objectName": "Финансовые продукты",
+      "place": "offline",
+      "placeName": "Очное мероприятие",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "finance",
+      "objectName": "Финансовые продукты",
+      "place": "pack",
+      "placeName": "Упаковка / печатные материалы",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "finance",
+      "objectName": "Финансовые продукты",
+      "place": "proevent",
+      "placeName": "Профильное медицинское мероприятие",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "finance",
+      "objectName": "Финансовые продукты",
+      "place": "proprint",
+      "placeName": "Специализированное печатное издание",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "finance",
+      "objectName": "Финансовые продукты",
+      "place": "third",
+      "placeName": "Площадка третьего лица",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "finance",
+      "objectName": "Финансовые продукты",
+      "place": "unknown",
+      "placeName": "Пока неизвестно",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "brand",
+      "objectName": "Бренд, компания или мероприятие",
+      "place": "vk",
+      "placeName": "VK",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "brand",
+      "objectName": "Бренд, компания или мероприятие",
+      "place": "tg",
+      "placeName": "Telegram",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "brand",
+      "objectName": "Бренд, компания или мероприятие",
+      "place": "youtube",
+      "placeName": "YouTube",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "brand",
+      "objectName": "Бренд, компания или мероприятие",
+      "place": "tiktok",
+      "placeName": "TikTok",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "brand",
+      "objectName": "Бренд, компания или мероприятие",
+      "place": "rutube",
+      "placeName": "Rutube / Дзен",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "brand",
+      "objectName": "Бренд, компания или мероприятие",
+      "place": "instagram",
+      "placeName": "Instagram",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "brand",
+      "objectName": "Бренд, компания или мероприятие",
+      "place": "site",
+      "placeName": "Сайт / приложение",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "brand",
+      "objectName": "Бренд, компания или мероприятие",
+      "place": "course",
+      "placeName": "Курс / закрытый клуб",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "brand",
+      "objectName": "Бренд, компания или мероприятие",
+      "place": "stream",
+      "placeName": "Вебинар / онлайн-мероприятие",
+      "baseSeverity": "2/2/2/2/2/2",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "brand",
+      "objectName": "Бренд, компания или мероприятие",
+      "place": "offline",
+      "placeName": "Очное мероприятие",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "brand",
+      "objectName": "Бренд, компания или мероприятие",
+      "place": "pack",
+      "placeName": "Упаковка / печатные материалы",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "brand",
+      "objectName": "Бренд, компания или мероприятие",
+      "place": "proevent",
+      "placeName": "Профильное медицинское мероприятие",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "brand",
+      "objectName": "Бренд, компания или мероприятие",
+      "place": "proprint",
+      "placeName": "Специализированное печатное издание",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "brand",
+      "objectName": "Бренд, компания или мероприятие",
+      "place": "third",
+      "placeName": "Площадка третьего лица",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "brand",
+      "objectName": "Бренд, компания или мероприятие",
+      "place": "unknown",
+      "placeName": "Пока неизвестно",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "special",
+      "objectName": "Объект с ограничениями или запретом",
+      "place": "vk",
+      "placeName": "VK",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "special",
+      "objectName": "Объект с ограничениями или запретом",
+      "place": "tg",
+      "placeName": "Telegram",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "special",
+      "objectName": "Объект с ограничениями или запретом",
+      "place": "youtube",
+      "placeName": "YouTube",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "special",
+      "objectName": "Объект с ограничениями или запретом",
+      "place": "tiktok",
+      "placeName": "TikTok",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "special",
+      "objectName": "Объект с ограничениями или запретом",
+      "place": "rutube",
+      "placeName": "Rutube / Дзен",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "special",
+      "objectName": "Объект с ограничениями или запретом",
+      "place": "instagram",
+      "placeName": "Instagram",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "special",
+      "objectName": "Объект с ограничениями или запретом",
+      "place": "site",
+      "placeName": "Сайт / приложение",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "special",
+      "objectName": "Объект с ограничениями или запретом",
+      "place": "course",
+      "placeName": "Курс / закрытый клуб",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "special",
+      "objectName": "Объект с ограничениями или запретом",
+      "place": "stream",
+      "placeName": "Вебинар / онлайн-мероприятие",
+      "baseSeverity": "2/2/2/2/2/2",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "special",
+      "objectName": "Объект с ограничениями или запретом",
+      "place": "offline",
+      "placeName": "Очное мероприятие",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "special",
+      "objectName": "Объект с ограничениями или запретом",
+      "place": "pack",
+      "placeName": "Упаковка / печатные материалы",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "special",
+      "objectName": "Объект с ограничениями или запретом",
+      "place": "proevent",
+      "placeName": "Профильное медицинское мероприятие",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "special",
+      "objectName": "Объект с ограничениями или запретом",
+      "place": "proprint",
+      "placeName": "Специализированное печатное издание",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "special",
+      "objectName": "Объект с ограничениями или запретом",
+      "place": "third",
+      "placeName": "Площадка третьего лица",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "special",
+      "objectName": "Объект с ограничениями или запретом",
+      "place": "unknown",
+      "placeName": "Пока неизвестно",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "unknown",
+      "objectName": "Объект пока неизвестен",
+      "place": "vk",
+      "placeName": "VK",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "unknown",
+      "objectName": "Объект пока неизвестен",
+      "place": "tg",
+      "placeName": "Telegram",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "unknown",
+      "objectName": "Объект пока неизвестен",
+      "place": "youtube",
+      "placeName": "YouTube",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "unknown",
+      "objectName": "Объект пока неизвестен",
+      "place": "tiktok",
+      "placeName": "TikTok",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "unknown",
+      "objectName": "Объект пока неизвестен",
+      "place": "rutube",
+      "placeName": "Rutube / Дзен",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "unknown",
+      "objectName": "Объект пока неизвестен",
+      "place": "instagram",
+      "placeName": "Instagram",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "unknown",
+      "objectName": "Объект пока неизвестен",
+      "place": "site",
+      "placeName": "Сайт / приложение",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "unknown",
+      "objectName": "Объект пока неизвестен",
+      "place": "course",
+      "placeName": "Курс / закрытый клуб",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "unknown",
+      "objectName": "Объект пока неизвестен",
+      "place": "stream",
+      "placeName": "Вебинар / онлайн-мероприятие",
+      "baseSeverity": "2/2/2/2/2/2",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "unknown",
+      "objectName": "Объект пока неизвестен",
+      "place": "offline",
+      "placeName": "Очное мероприятие",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "unknown",
+      "objectName": "Объект пока неизвестен",
+      "place": "pack",
+      "placeName": "Упаковка / печатные материалы",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "unknown",
+      "objectName": "Объект пока неизвестен",
+      "place": "proevent",
+      "placeName": "Профильное медицинское мероприятие",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "unknown",
+      "objectName": "Объект пока неизвестен",
+      "place": "proprint",
+      "placeName": "Специализированное печатное издание",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "unknown",
+      "objectName": "Объект пока неизвестен",
+      "place": "third",
+      "placeName": "Площадка третьего лица",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б01",
+      "object": "unknown",
+      "objectName": "Объект пока неизвестен",
+      "place": "unknown",
+      "placeName": "Пока неизвестно",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б02",
+      "object": "ordinary",
+      "objectName": "Обычные товары и услуги",
+      "place": "personal",
+      "placeName": "Личная встреча / разговор",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б02",
+      "object": "ordinary",
+      "objectName": "Обычные товары и услуги",
+      "place": "messenger",
+      "placeName": "Личные сообщения / бот",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б02",
+      "object": "ordinary",
+      "objectName": "Обычные товары и услуги",
+      "place": "mail",
+      "placeName": "Индивидуальное письмо / email",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": true
+    },
+    {
+      "scenario": "Б02",
+      "object": "ordinary",
+      "objectName": "Обычные товары и услуги",
+      "place": "sms",
+      "placeName": "Телефон / SMS",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": true
+    },
+    {
+      "scenario": "Б02",
+      "object": "ordinary",
+      "objectName": "Обычные товары и услуги",
+      "place": "unknown",
+      "placeName": "Пока неизвестно",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б02",
+      "object": "parent",
+      "objectName": "Товары для беременных, матерей и детей",
+      "place": "personal",
+      "placeName": "Личная встреча / разговор",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б02",
+      "object": "parent",
+      "objectName": "Товары для беременных, матерей и детей",
+      "place": "messenger",
+      "placeName": "Личные сообщения / бот",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б02",
+      "object": "parent",
+      "objectName": "Товары для беременных, матерей и детей",
+      "place": "mail",
+      "placeName": "Индивидуальное письмо / email",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": true
+    },
+    {
+      "scenario": "Б02",
+      "object": "parent",
+      "objectName": "Товары для беременных, матерей и детей",
+      "place": "sms",
+      "placeName": "Телефон / SMS",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": true
+    },
+    {
+      "scenario": "Б02",
+      "object": "parent",
+      "objectName": "Товары для беременных, матерей и детей",
+      "place": "unknown",
+      "placeName": "Пока неизвестно",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б02",
+      "object": "hygiene",
+      "objectName": "Средства личной гигиены",
+      "place": "personal",
+      "placeName": "Личная встреча / разговор",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б02",
+      "object": "hygiene",
+      "objectName": "Средства личной гигиены",
+      "place": "messenger",
+      "placeName": "Личные сообщения / бот",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б02",
+      "object": "hygiene",
+      "objectName": "Средства личной гигиены",
+      "place": "mail",
+      "placeName": "Индивидуальное письмо / email",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": true
+    },
+    {
+      "scenario": "Б02",
+      "object": "hygiene",
+      "objectName": "Средства личной гигиены",
+      "place": "sms",
+      "placeName": "Телефон / SMS",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": true
+    },
+    {
+      "scenario": "Б02",
+      "object": "hygiene",
+      "objectName": "Средства личной гигиены",
+      "place": "unknown",
+      "placeName": "Пока неизвестно",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б02",
+      "object": "education",
+      "objectName": "Курсы, книги, консультации и мероприятия",
+      "place": "personal",
+      "placeName": "Личная встреча / разговор",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б02",
+      "object": "education",
+      "objectName": "Курсы, книги, консультации и мероприятия",
+      "place": "messenger",
+      "placeName": "Личные сообщения / бот",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б02",
+      "object": "education",
+      "objectName": "Курсы, книги, консультации и мероприятия",
+      "place": "mail",
+      "placeName": "Индивидуальное письмо / email",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": true
+    },
+    {
+      "scenario": "Б02",
+      "object": "education",
+      "objectName": "Курсы, книги, консультации и мероприятия",
+      "place": "sms",
+      "placeName": "Телефон / SMS",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": true
+    },
+    {
+      "scenario": "Б02",
+      "object": "education",
+      "objectName": "Курсы, книги, консультации и мероприятия",
+      "place": "unknown",
+      "placeName": "Пока неизвестно",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б02",
+      "object": "medservice",
+      "objectName": "Медицинские услуги",
+      "place": "personal",
+      "placeName": "Личная встреча / разговор",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б02",
+      "object": "medservice",
+      "objectName": "Медицинские услуги",
+      "place": "messenger",
+      "placeName": "Личные сообщения / бот",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б02",
+      "object": "medservice",
+      "objectName": "Медицинские услуги",
+      "place": "mail",
+      "placeName": "Индивидуальное письмо / email",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": true
+    },
+    {
+      "scenario": "Б02",
+      "object": "medservice",
+      "objectName": "Медицинские услуги",
+      "place": "sms",
+      "placeName": "Телефон / SMS",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": true
+    },
+    {
+      "scenario": "Б02",
+      "object": "medservice",
+      "objectName": "Медицинские услуги",
+      "place": "unknown",
+      "placeName": "Пока неизвестно",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б02",
+      "object": "method",
+      "objectName": "Методы профилактики, диагностики, лечения и реабилитации",
+      "place": "personal",
+      "placeName": "Личная встреча / разговор",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б02",
+      "object": "method",
+      "objectName": "Методы профилактики, диагностики, лечения и реабилитации",
+      "place": "messenger",
+      "placeName": "Личные сообщения / бот",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б02",
+      "object": "method",
+      "objectName": "Методы профилактики, диагностики, лечения и реабилитации",
+      "place": "mail",
+      "placeName": "Индивидуальное письмо / email",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": true
+    },
+    {
+      "scenario": "Б02",
+      "object": "method",
+      "objectName": "Методы профилактики, диагностики, лечения и реабилитации",
+      "place": "sms",
+      "placeName": "Телефон / SMS",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": true
+    },
+    {
+      "scenario": "Б02",
+      "object": "method",
+      "objectName": "Методы профилактики, диагностики, лечения и реабилитации",
+      "place": "unknown",
+      "placeName": "Пока неизвестно",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б02",
+      "object": "otc",
+      "objectName": "Безрецептурные лекарства",
+      "place": "personal",
+      "placeName": "Личная встреча / разговор",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б02",
+      "object": "otc",
+      "objectName": "Безрецептурные лекарства",
+      "place": "messenger",
+      "placeName": "Личные сообщения / бот",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б02",
+      "object": "otc",
+      "objectName": "Безрецептурные лекарства",
+      "place": "mail",
+      "placeName": "Индивидуальное письмо / email",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": true
+    },
+    {
+      "scenario": "Б02",
+      "object": "otc",
+      "objectName": "Безрецептурные лекарства",
+      "place": "sms",
+      "placeName": "Телефон / SMS",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": true
+    },
+    {
+      "scenario": "Б02",
+      "object": "otc",
+      "objectName": "Безрецептурные лекарства",
+      "place": "unknown",
+      "placeName": "Пока неизвестно",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б02",
+      "object": "rx",
+      "objectName": "Рецептурные лекарства",
+      "place": "personal",
+      "placeName": "Личная встреча / разговор",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б02",
+      "object": "rx",
+      "objectName": "Рецептурные лекарства",
+      "place": "messenger",
+      "placeName": "Личные сообщения / бот",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б02",
+      "object": "rx",
+      "objectName": "Рецептурные лекарства",
+      "place": "mail",
+      "placeName": "Индивидуальное письмо / email",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": true
+    },
+    {
+      "scenario": "Б02",
+      "object": "rx",
+      "objectName": "Рецептурные лекарства",
+      "place": "sms",
+      "placeName": "Телефон / SMS",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": true
+    },
+    {
+      "scenario": "Б02",
+      "object": "rx",
+      "objectName": "Рецептурные лекарства",
+      "place": "unknown",
+      "placeName": "Пока неизвестно",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б02",
+      "object": "device",
+      "objectName": "Медицинские изделия",
+      "place": "personal",
+      "placeName": "Личная встреча / разговор",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б02",
+      "object": "device",
+      "objectName": "Медицинские изделия",
+      "place": "messenger",
+      "placeName": "Личные сообщения / бот",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б02",
+      "object": "device",
+      "objectName": "Медицинские изделия",
+      "place": "mail",
+      "placeName": "Индивидуальное письмо / email",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": true
+    },
+    {
+      "scenario": "Б02",
+      "object": "device",
+      "objectName": "Медицинские изделия",
+      "place": "sms",
+      "placeName": "Телефон / SMS",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": true
+    },
+    {
+      "scenario": "Б02",
+      "object": "device",
+      "objectName": "Медицинские изделия",
+      "place": "unknown",
+      "placeName": "Пока неизвестно",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б02",
+      "object": "devicepro",
+      "objectName": "Медизделия, требующие специальной подготовки",
+      "place": "personal",
+      "placeName": "Личная встреча / разговор",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б02",
+      "object": "devicepro",
+      "objectName": "Медизделия, требующие специальной подготовки",
+      "place": "messenger",
+      "placeName": "Личные сообщения / бот",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б02",
+      "object": "devicepro",
+      "objectName": "Медизделия, требующие специальной подготовки",
+      "place": "mail",
+      "placeName": "Индивидуальное письмо / email",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": true
+    },
+    {
+      "scenario": "Б02",
+      "object": "devicepro",
+      "objectName": "Медизделия, требующие специальной подготовки",
+      "place": "sms",
+      "placeName": "Телефон / SMS",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": true
+    },
+    {
+      "scenario": "Б02",
+      "object": "devicepro",
+      "objectName": "Медизделия, требующие специальной подготовки",
+      "place": "unknown",
+      "placeName": "Пока неизвестно",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б02",
+      "object": "bad",
+      "objectName": "БАД",
+      "place": "personal",
+      "placeName": "Личная встреча / разговор",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б02",
+      "object": "bad",
+      "objectName": "БАД",
+      "place": "messenger",
+      "placeName": "Личные сообщения / бот",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б02",
+      "object": "bad",
+      "objectName": "БАД",
+      "place": "mail",
+      "placeName": "Индивидуальное письмо / email",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": true
+    },
+    {
+      "scenario": "Б02",
+      "object": "bad",
+      "objectName": "БАД",
+      "place": "sms",
+      "placeName": "Телефон / SMS",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": true
+    },
+    {
+      "scenario": "Б02",
+      "object": "bad",
+      "objectName": "БАД",
+      "place": "unknown",
+      "placeName": "Пока неизвестно",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б02",
+      "object": "formula",
+      "objectName": "Заменители грудного молока",
+      "place": "personal",
+      "placeName": "Личная встреча / разговор",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б02",
+      "object": "formula",
+      "objectName": "Заменители грудного молока",
+      "place": "messenger",
+      "placeName": "Личные сообщения / бот",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б02",
+      "object": "formula",
+      "objectName": "Заменители грудного молока",
+      "place": "mail",
+      "placeName": "Индивидуальное письмо / email",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": true
+    },
+    {
+      "scenario": "Б02",
+      "object": "formula",
+      "objectName": "Заменители грудного молока",
+      "place": "sms",
+      "placeName": "Телефон / SMS",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": true
+    },
+    {
+      "scenario": "Б02",
+      "object": "formula",
+      "objectName": "Заменители грудного молока",
+      "place": "unknown",
+      "placeName": "Пока неизвестно",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б02",
+      "object": "infant",
+      "objectName": "Питание первого года жизни",
+      "place": "personal",
+      "placeName": "Личная встреча / разговор",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б02",
+      "object": "infant",
+      "objectName": "Питание первого года жизни",
+      "place": "messenger",
+      "placeName": "Личные сообщения / бот",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б02",
+      "object": "infant",
+      "objectName": "Питание первого года жизни",
+      "place": "mail",
+      "placeName": "Индивидуальное письмо / email",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": true
+    },
+    {
+      "scenario": "Б02",
+      "object": "infant",
+      "objectName": "Питание первого года жизни",
+      "place": "sms",
+      "placeName": "Телефон / SMS",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": true
+    },
+    {
+      "scenario": "Б02",
+      "object": "infant",
+      "objectName": "Питание первого года жизни",
+      "place": "unknown",
+      "placeName": "Пока неизвестно",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б02",
+      "object": "childfood",
+      "objectName": "Прочее детское питание",
+      "place": "personal",
+      "placeName": "Личная встреча / разговор",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б02",
+      "object": "childfood",
+      "objectName": "Прочее детское питание",
+      "place": "messenger",
+      "placeName": "Личные сообщения / бот",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б02",
+      "object": "childfood",
+      "objectName": "Прочее детское питание",
+      "place": "mail",
+      "placeName": "Индивидуальное письмо / email",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": true
+    },
+    {
+      "scenario": "Б02",
+      "object": "childfood",
+      "objectName": "Прочее детское питание",
+      "place": "sms",
+      "placeName": "Телефон / SMS",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": true
+    },
+    {
+      "scenario": "Б02",
+      "object": "childfood",
+      "objectName": "Прочее детское питание",
+      "place": "unknown",
+      "placeName": "Пока неизвестно",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б02",
+      "object": "finance",
+      "objectName": "Финансовые продукты",
+      "place": "personal",
+      "placeName": "Личная встреча / разговор",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б02",
+      "object": "finance",
+      "objectName": "Финансовые продукты",
+      "place": "messenger",
+      "placeName": "Личные сообщения / бот",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б02",
+      "object": "finance",
+      "objectName": "Финансовые продукты",
+      "place": "mail",
+      "placeName": "Индивидуальное письмо / email",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": true
+    },
+    {
+      "scenario": "Б02",
+      "object": "finance",
+      "objectName": "Финансовые продукты",
+      "place": "sms",
+      "placeName": "Телефон / SMS",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": true
+    },
+    {
+      "scenario": "Б02",
+      "object": "finance",
+      "objectName": "Финансовые продукты",
+      "place": "unknown",
+      "placeName": "Пока неизвестно",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б02",
+      "object": "brand",
+      "objectName": "Бренд, компания или мероприятие",
+      "place": "personal",
+      "placeName": "Личная встреча / разговор",
+      "baseSeverity": "0/0/0/0/0/0",
+      "new": false
+    },
+    {
+      "scenario": "Б02",
+      "object": "brand",
+      "objectName": "Бренд, компания или мероприятие",
+      "place": "messenger",
+      "placeName": "Личные сообщения / бот",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б02",
+      "object": "brand",
+      "objectName": "Бренд, компания или мероприятие",
+      "place": "mail",
+      "placeName": "Индивидуальное письмо / email",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": true
+    },
+    {
+      "scenario": "Б02",
+      "object": "brand",
+      "objectName": "Бренд, компания или мероприятие",
+      "place": "sms",
+      "placeName": "Телефон / SMS",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": true
+    },
+    {
+      "scenario": "Б02",
+      "object": "brand",
+      "objectName": "Бренд, компания или мероприятие",
+      "place": "unknown",
+      "placeName": "Пока неизвестно",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б02",
+      "object": "special",
+      "objectName": "Объект с ограничениями или запретом",
+      "place": "personal",
+      "placeName": "Личная встреча / разговор",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б02",
+      "object": "special",
+      "objectName": "Объект с ограничениями или запретом",
+      "place": "messenger",
+      "placeName": "Личные сообщения / бот",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б02",
+      "object": "special",
+      "objectName": "Объект с ограничениями или запретом",
+      "place": "mail",
+      "placeName": "Индивидуальное письмо / email",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": true
+    },
+    {
+      "scenario": "Б02",
+      "object": "special",
+      "objectName": "Объект с ограничениями или запретом",
+      "place": "sms",
+      "placeName": "Телефон / SMS",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": true
+    },
+    {
+      "scenario": "Б02",
+      "object": "special",
+      "objectName": "Объект с ограничениями или запретом",
+      "place": "unknown",
+      "placeName": "Пока неизвестно",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б02",
+      "object": "unknown",
+      "objectName": "Объект пока неизвестен",
+      "place": "personal",
+      "placeName": "Личная встреча / разговор",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б02",
+      "object": "unknown",
+      "objectName": "Объект пока неизвестен",
+      "place": "messenger",
+      "placeName": "Личные сообщения / бот",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б02",
+      "object": "unknown",
+      "objectName": "Объект пока неизвестен",
+      "place": "mail",
+      "placeName": "Индивидуальное письмо / email",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": true
+    },
+    {
+      "scenario": "Б02",
+      "object": "unknown",
+      "objectName": "Объект пока неизвестен",
+      "place": "sms",
+      "placeName": "Телефон / SMS",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": true
+    },
+    {
+      "scenario": "Б02",
+      "object": "unknown",
+      "objectName": "Объект пока неизвестен",
+      "place": "unknown",
+      "placeName": "Пока неизвестно",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "ordinary",
+      "objectName": "Обычные товары и услуги",
+      "place": "form",
+      "placeName": "Форма заявки / CRM",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "ordinary",
+      "objectName": "Обычные товары и услуги",
+      "place": "personal",
+      "placeName": "Личная встреча / разговор",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "ordinary",
+      "objectName": "Обычные товары и услуги",
+      "place": "messenger",
+      "placeName": "Личные сообщения / бот",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "ordinary",
+      "objectName": "Обычные товары и услуги",
+      "place": "site",
+      "placeName": "Сайт / приложение",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "ordinary",
+      "objectName": "Обычные товары и услуги",
+      "place": "mail",
+      "placeName": "Индивидуальное письмо / email",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": true
+    },
+    {
+      "scenario": "Б03",
+      "object": "ordinary",
+      "objectName": "Обычные товары и услуги",
+      "place": "sms",
+      "placeName": "Телефон / SMS",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": true
+    },
+    {
+      "scenario": "Б03",
+      "object": "ordinary",
+      "objectName": "Обычные товары и услуги",
+      "place": "unknown",
+      "placeName": "Пока неизвестно",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "parent",
+      "objectName": "Товары для беременных, матерей и детей",
+      "place": "form",
+      "placeName": "Форма заявки / CRM",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "parent",
+      "objectName": "Товары для беременных, матерей и детей",
+      "place": "personal",
+      "placeName": "Личная встреча / разговор",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "parent",
+      "objectName": "Товары для беременных, матерей и детей",
+      "place": "messenger",
+      "placeName": "Личные сообщения / бот",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "parent",
+      "objectName": "Товары для беременных, матерей и детей",
+      "place": "site",
+      "placeName": "Сайт / приложение",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "parent",
+      "objectName": "Товары для беременных, матерей и детей",
+      "place": "mail",
+      "placeName": "Индивидуальное письмо / email",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": true
+    },
+    {
+      "scenario": "Б03",
+      "object": "parent",
+      "objectName": "Товары для беременных, матерей и детей",
+      "place": "sms",
+      "placeName": "Телефон / SMS",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": true
+    },
+    {
+      "scenario": "Б03",
+      "object": "parent",
+      "objectName": "Товары для беременных, матерей и детей",
+      "place": "unknown",
+      "placeName": "Пока неизвестно",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "hygiene",
+      "objectName": "Средства личной гигиены",
+      "place": "form",
+      "placeName": "Форма заявки / CRM",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "hygiene",
+      "objectName": "Средства личной гигиены",
+      "place": "personal",
+      "placeName": "Личная встреча / разговор",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "hygiene",
+      "objectName": "Средства личной гигиены",
+      "place": "messenger",
+      "placeName": "Личные сообщения / бот",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "hygiene",
+      "objectName": "Средства личной гигиены",
+      "place": "site",
+      "placeName": "Сайт / приложение",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "hygiene",
+      "objectName": "Средства личной гигиены",
+      "place": "mail",
+      "placeName": "Индивидуальное письмо / email",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": true
+    },
+    {
+      "scenario": "Б03",
+      "object": "hygiene",
+      "objectName": "Средства личной гигиены",
+      "place": "sms",
+      "placeName": "Телефон / SMS",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": true
+    },
+    {
+      "scenario": "Б03",
+      "object": "hygiene",
+      "objectName": "Средства личной гигиены",
+      "place": "unknown",
+      "placeName": "Пока неизвестно",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "education",
+      "objectName": "Курсы, книги, консультации и мероприятия",
+      "place": "form",
+      "placeName": "Форма заявки / CRM",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "education",
+      "objectName": "Курсы, книги, консультации и мероприятия",
+      "place": "personal",
+      "placeName": "Личная встреча / разговор",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "education",
+      "objectName": "Курсы, книги, консультации и мероприятия",
+      "place": "messenger",
+      "placeName": "Личные сообщения / бот",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "education",
+      "objectName": "Курсы, книги, консультации и мероприятия",
+      "place": "site",
+      "placeName": "Сайт / приложение",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "education",
+      "objectName": "Курсы, книги, консультации и мероприятия",
+      "place": "mail",
+      "placeName": "Индивидуальное письмо / email",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": true
+    },
+    {
+      "scenario": "Б03",
+      "object": "education",
+      "objectName": "Курсы, книги, консультации и мероприятия",
+      "place": "sms",
+      "placeName": "Телефон / SMS",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": true
+    },
+    {
+      "scenario": "Б03",
+      "object": "education",
+      "objectName": "Курсы, книги, консультации и мероприятия",
+      "place": "unknown",
+      "placeName": "Пока неизвестно",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "medservice",
+      "objectName": "Медицинские услуги",
+      "place": "form",
+      "placeName": "Форма заявки / CRM",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "medservice",
+      "objectName": "Медицинские услуги",
+      "place": "personal",
+      "placeName": "Личная встреча / разговор",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "medservice",
+      "objectName": "Медицинские услуги",
+      "place": "messenger",
+      "placeName": "Личные сообщения / бот",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "medservice",
+      "objectName": "Медицинские услуги",
+      "place": "site",
+      "placeName": "Сайт / приложение",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "medservice",
+      "objectName": "Медицинские услуги",
+      "place": "mail",
+      "placeName": "Индивидуальное письмо / email",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": true
+    },
+    {
+      "scenario": "Б03",
+      "object": "medservice",
+      "objectName": "Медицинские услуги",
+      "place": "sms",
+      "placeName": "Телефон / SMS",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": true
+    },
+    {
+      "scenario": "Б03",
+      "object": "medservice",
+      "objectName": "Медицинские услуги",
+      "place": "unknown",
+      "placeName": "Пока неизвестно",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "method",
+      "objectName": "Методы профилактики, диагностики, лечения и реабилитации",
+      "place": "form",
+      "placeName": "Форма заявки / CRM",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "method",
+      "objectName": "Методы профилактики, диагностики, лечения и реабилитации",
+      "place": "personal",
+      "placeName": "Личная встреча / разговор",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "method",
+      "objectName": "Методы профилактики, диагностики, лечения и реабилитации",
+      "place": "messenger",
+      "placeName": "Личные сообщения / бот",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "method",
+      "objectName": "Методы профилактики, диагностики, лечения и реабилитации",
+      "place": "site",
+      "placeName": "Сайт / приложение",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "method",
+      "objectName": "Методы профилактики, диагностики, лечения и реабилитации",
+      "place": "mail",
+      "placeName": "Индивидуальное письмо / email",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": true
+    },
+    {
+      "scenario": "Б03",
+      "object": "method",
+      "objectName": "Методы профилактики, диагностики, лечения и реабилитации",
+      "place": "sms",
+      "placeName": "Телефон / SMS",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": true
+    },
+    {
+      "scenario": "Б03",
+      "object": "method",
+      "objectName": "Методы профилактики, диагностики, лечения и реабилитации",
+      "place": "unknown",
+      "placeName": "Пока неизвестно",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "otc",
+      "objectName": "Безрецептурные лекарства",
+      "place": "form",
+      "placeName": "Форма заявки / CRM",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "otc",
+      "objectName": "Безрецептурные лекарства",
+      "place": "personal",
+      "placeName": "Личная встреча / разговор",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "otc",
+      "objectName": "Безрецептурные лекарства",
+      "place": "messenger",
+      "placeName": "Личные сообщения / бот",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "otc",
+      "objectName": "Безрецептурные лекарства",
+      "place": "site",
+      "placeName": "Сайт / приложение",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "otc",
+      "objectName": "Безрецептурные лекарства",
+      "place": "mail",
+      "placeName": "Индивидуальное письмо / email",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": true
+    },
+    {
+      "scenario": "Б03",
+      "object": "otc",
+      "objectName": "Безрецептурные лекарства",
+      "place": "sms",
+      "placeName": "Телефон / SMS",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": true
+    },
+    {
+      "scenario": "Б03",
+      "object": "otc",
+      "objectName": "Безрецептурные лекарства",
+      "place": "unknown",
+      "placeName": "Пока неизвестно",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "rx",
+      "objectName": "Рецептурные лекарства",
+      "place": "form",
+      "placeName": "Форма заявки / CRM",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "rx",
+      "objectName": "Рецептурные лекарства",
+      "place": "personal",
+      "placeName": "Личная встреча / разговор",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "rx",
+      "objectName": "Рецептурные лекарства",
+      "place": "messenger",
+      "placeName": "Личные сообщения / бот",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "rx",
+      "objectName": "Рецептурные лекарства",
+      "place": "site",
+      "placeName": "Сайт / приложение",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "rx",
+      "objectName": "Рецептурные лекарства",
+      "place": "mail",
+      "placeName": "Индивидуальное письмо / email",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": true
+    },
+    {
+      "scenario": "Б03",
+      "object": "rx",
+      "objectName": "Рецептурные лекарства",
+      "place": "sms",
+      "placeName": "Телефон / SMS",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": true
+    },
+    {
+      "scenario": "Б03",
+      "object": "rx",
+      "objectName": "Рецептурные лекарства",
+      "place": "unknown",
+      "placeName": "Пока неизвестно",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "device",
+      "objectName": "Медицинские изделия",
+      "place": "form",
+      "placeName": "Форма заявки / CRM",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "device",
+      "objectName": "Медицинские изделия",
+      "place": "personal",
+      "placeName": "Личная встреча / разговор",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "device",
+      "objectName": "Медицинские изделия",
+      "place": "messenger",
+      "placeName": "Личные сообщения / бот",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "device",
+      "objectName": "Медицинские изделия",
+      "place": "site",
+      "placeName": "Сайт / приложение",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "device",
+      "objectName": "Медицинские изделия",
+      "place": "mail",
+      "placeName": "Индивидуальное письмо / email",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": true
+    },
+    {
+      "scenario": "Б03",
+      "object": "device",
+      "objectName": "Медицинские изделия",
+      "place": "sms",
+      "placeName": "Телефон / SMS",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": true
+    },
+    {
+      "scenario": "Б03",
+      "object": "device",
+      "objectName": "Медицинские изделия",
+      "place": "unknown",
+      "placeName": "Пока неизвестно",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "devicepro",
+      "objectName": "Медизделия, требующие специальной подготовки",
+      "place": "form",
+      "placeName": "Форма заявки / CRM",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "devicepro",
+      "objectName": "Медизделия, требующие специальной подготовки",
+      "place": "personal",
+      "placeName": "Личная встреча / разговор",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "devicepro",
+      "objectName": "Медизделия, требующие специальной подготовки",
+      "place": "messenger",
+      "placeName": "Личные сообщения / бот",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "devicepro",
+      "objectName": "Медизделия, требующие специальной подготовки",
+      "place": "site",
+      "placeName": "Сайт / приложение",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "devicepro",
+      "objectName": "Медизделия, требующие специальной подготовки",
+      "place": "mail",
+      "placeName": "Индивидуальное письмо / email",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": true
+    },
+    {
+      "scenario": "Б03",
+      "object": "devicepro",
+      "objectName": "Медизделия, требующие специальной подготовки",
+      "place": "sms",
+      "placeName": "Телефон / SMS",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": true
+    },
+    {
+      "scenario": "Б03",
+      "object": "devicepro",
+      "objectName": "Медизделия, требующие специальной подготовки",
+      "place": "unknown",
+      "placeName": "Пока неизвестно",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "bad",
+      "objectName": "БАД",
+      "place": "form",
+      "placeName": "Форма заявки / CRM",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "bad",
+      "objectName": "БАД",
+      "place": "personal",
+      "placeName": "Личная встреча / разговор",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "bad",
+      "objectName": "БАД",
+      "place": "messenger",
+      "placeName": "Личные сообщения / бот",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "bad",
+      "objectName": "БАД",
+      "place": "site",
+      "placeName": "Сайт / приложение",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "bad",
+      "objectName": "БАД",
+      "place": "mail",
+      "placeName": "Индивидуальное письмо / email",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": true
+    },
+    {
+      "scenario": "Б03",
+      "object": "bad",
+      "objectName": "БАД",
+      "place": "sms",
+      "placeName": "Телефон / SMS",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": true
+    },
+    {
+      "scenario": "Б03",
+      "object": "bad",
+      "objectName": "БАД",
+      "place": "unknown",
+      "placeName": "Пока неизвестно",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "formula",
+      "objectName": "Заменители грудного молока",
+      "place": "form",
+      "placeName": "Форма заявки / CRM",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "formula",
+      "objectName": "Заменители грудного молока",
+      "place": "personal",
+      "placeName": "Личная встреча / разговор",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "formula",
+      "objectName": "Заменители грудного молока",
+      "place": "messenger",
+      "placeName": "Личные сообщения / бот",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "formula",
+      "objectName": "Заменители грудного молока",
+      "place": "site",
+      "placeName": "Сайт / приложение",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "formula",
+      "objectName": "Заменители грудного молока",
+      "place": "mail",
+      "placeName": "Индивидуальное письмо / email",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": true
+    },
+    {
+      "scenario": "Б03",
+      "object": "formula",
+      "objectName": "Заменители грудного молока",
+      "place": "sms",
+      "placeName": "Телефон / SMS",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": true
+    },
+    {
+      "scenario": "Б03",
+      "object": "formula",
+      "objectName": "Заменители грудного молока",
+      "place": "unknown",
+      "placeName": "Пока неизвестно",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "infant",
+      "objectName": "Питание первого года жизни",
+      "place": "form",
+      "placeName": "Форма заявки / CRM",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "infant",
+      "objectName": "Питание первого года жизни",
+      "place": "personal",
+      "placeName": "Личная встреча / разговор",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "infant",
+      "objectName": "Питание первого года жизни",
+      "place": "messenger",
+      "placeName": "Личные сообщения / бот",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "infant",
+      "objectName": "Питание первого года жизни",
+      "place": "site",
+      "placeName": "Сайт / приложение",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "infant",
+      "objectName": "Питание первого года жизни",
+      "place": "mail",
+      "placeName": "Индивидуальное письмо / email",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": true
+    },
+    {
+      "scenario": "Б03",
+      "object": "infant",
+      "objectName": "Питание первого года жизни",
+      "place": "sms",
+      "placeName": "Телефон / SMS",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": true
+    },
+    {
+      "scenario": "Б03",
+      "object": "infant",
+      "objectName": "Питание первого года жизни",
+      "place": "unknown",
+      "placeName": "Пока неизвестно",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "childfood",
+      "objectName": "Прочее детское питание",
+      "place": "form",
+      "placeName": "Форма заявки / CRM",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "childfood",
+      "objectName": "Прочее детское питание",
+      "place": "personal",
+      "placeName": "Личная встреча / разговор",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "childfood",
+      "objectName": "Прочее детское питание",
+      "place": "messenger",
+      "placeName": "Личные сообщения / бот",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "childfood",
+      "objectName": "Прочее детское питание",
+      "place": "site",
+      "placeName": "Сайт / приложение",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "childfood",
+      "objectName": "Прочее детское питание",
+      "place": "mail",
+      "placeName": "Индивидуальное письмо / email",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": true
+    },
+    {
+      "scenario": "Б03",
+      "object": "childfood",
+      "objectName": "Прочее детское питание",
+      "place": "sms",
+      "placeName": "Телефон / SMS",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": true
+    },
+    {
+      "scenario": "Б03",
+      "object": "childfood",
+      "objectName": "Прочее детское питание",
+      "place": "unknown",
+      "placeName": "Пока неизвестно",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "finance",
+      "objectName": "Финансовые продукты",
+      "place": "form",
+      "placeName": "Форма заявки / CRM",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "finance",
+      "objectName": "Финансовые продукты",
+      "place": "personal",
+      "placeName": "Личная встреча / разговор",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "finance",
+      "objectName": "Финансовые продукты",
+      "place": "messenger",
+      "placeName": "Личные сообщения / бот",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "finance",
+      "objectName": "Финансовые продукты",
+      "place": "site",
+      "placeName": "Сайт / приложение",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "finance",
+      "objectName": "Финансовые продукты",
+      "place": "mail",
+      "placeName": "Индивидуальное письмо / email",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": true
+    },
+    {
+      "scenario": "Б03",
+      "object": "finance",
+      "objectName": "Финансовые продукты",
+      "place": "sms",
+      "placeName": "Телефон / SMS",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": true
+    },
+    {
+      "scenario": "Б03",
+      "object": "finance",
+      "objectName": "Финансовые продукты",
+      "place": "unknown",
+      "placeName": "Пока неизвестно",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "brand",
+      "objectName": "Бренд, компания или мероприятие",
+      "place": "form",
+      "placeName": "Форма заявки / CRM",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "brand",
+      "objectName": "Бренд, компания или мероприятие",
+      "place": "personal",
+      "placeName": "Личная встреча / разговор",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "brand",
+      "objectName": "Бренд, компания или мероприятие",
+      "place": "messenger",
+      "placeName": "Личные сообщения / бот",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "brand",
+      "objectName": "Бренд, компания или мероприятие",
+      "place": "site",
+      "placeName": "Сайт / приложение",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "brand",
+      "objectName": "Бренд, компания или мероприятие",
+      "place": "mail",
+      "placeName": "Индивидуальное письмо / email",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": true
+    },
+    {
+      "scenario": "Б03",
+      "object": "brand",
+      "objectName": "Бренд, компания или мероприятие",
+      "place": "sms",
+      "placeName": "Телефон / SMS",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": true
+    },
+    {
+      "scenario": "Б03",
+      "object": "brand",
+      "objectName": "Бренд, компания или мероприятие",
+      "place": "unknown",
+      "placeName": "Пока неизвестно",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "special",
+      "objectName": "Объект с ограничениями или запретом",
+      "place": "form",
+      "placeName": "Форма заявки / CRM",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "special",
+      "objectName": "Объект с ограничениями или запретом",
+      "place": "personal",
+      "placeName": "Личная встреча / разговор",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "special",
+      "objectName": "Объект с ограничениями или запретом",
+      "place": "messenger",
+      "placeName": "Личные сообщения / бот",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "special",
+      "objectName": "Объект с ограничениями или запретом",
+      "place": "site",
+      "placeName": "Сайт / приложение",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "special",
+      "objectName": "Объект с ограничениями или запретом",
+      "place": "mail",
+      "placeName": "Индивидуальное письмо / email",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": true
+    },
+    {
+      "scenario": "Б03",
+      "object": "special",
+      "objectName": "Объект с ограничениями или запретом",
+      "place": "sms",
+      "placeName": "Телефон / SMS",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": true
+    },
+    {
+      "scenario": "Б03",
+      "object": "special",
+      "objectName": "Объект с ограничениями или запретом",
+      "place": "unknown",
+      "placeName": "Пока неизвестно",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "unknown",
+      "objectName": "Объект пока неизвестен",
+      "place": "form",
+      "placeName": "Форма заявки / CRM",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "unknown",
+      "objectName": "Объект пока неизвестен",
+      "place": "personal",
+      "placeName": "Личная встреча / разговор",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "unknown",
+      "objectName": "Объект пока неизвестен",
+      "place": "messenger",
+      "placeName": "Личные сообщения / бот",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "unknown",
+      "objectName": "Объект пока неизвестен",
+      "place": "site",
+      "placeName": "Сайт / приложение",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б03",
+      "object": "unknown",
+      "objectName": "Объект пока неизвестен",
+      "place": "mail",
+      "placeName": "Индивидуальное письмо / email",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": true
+    },
+    {
+      "scenario": "Б03",
+      "object": "unknown",
+      "objectName": "Объект пока неизвестен",
+      "place": "sms",
+      "placeName": "Телефон / SMS",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": true
+    },
+    {
+      "scenario": "Б03",
+      "object": "unknown",
+      "objectName": "Объект пока неизвестен",
+      "place": "unknown",
+      "placeName": "Пока неизвестно",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б04",
+      "object": "ordinary",
+      "objectName": "Обычные товары и услуги",
+      "place": "deal",
+      "placeName": "Оформление сделки",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б04",
+      "object": "ordinary",
+      "objectName": "Обычные товары и услуги",
+      "place": "site",
+      "placeName": "Сайт / приложение",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б04",
+      "object": "ordinary",
+      "objectName": "Обычные товары и услуги",
+      "place": "personal",
+      "placeName": "Индивидуальный контакт",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б04",
+      "object": "ordinary",
+      "objectName": "Обычные товары и услуги",
+      "place": "unknown",
+      "placeName": "Пока неизвестно",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б04",
+      "object": "parent",
+      "objectName": "Товары для беременных, матерей и детей",
+      "place": "deal",
+      "placeName": "Оформление сделки",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б04",
+      "object": "parent",
+      "objectName": "Товары для беременных, матерей и детей",
+      "place": "site",
+      "placeName": "Сайт / приложение",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б04",
+      "object": "parent",
+      "objectName": "Товары для беременных, матерей и детей",
+      "place": "personal",
+      "placeName": "Индивидуальный контакт",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б04",
+      "object": "parent",
+      "objectName": "Товары для беременных, матерей и детей",
+      "place": "unknown",
+      "placeName": "Пока неизвестно",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б04",
+      "object": "hygiene",
+      "objectName": "Средства личной гигиены",
+      "place": "deal",
+      "placeName": "Оформление сделки",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б04",
+      "object": "hygiene",
+      "objectName": "Средства личной гигиены",
+      "place": "site",
+      "placeName": "Сайт / приложение",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б04",
+      "object": "hygiene",
+      "objectName": "Средства личной гигиены",
+      "place": "personal",
+      "placeName": "Индивидуальный контакт",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б04",
+      "object": "hygiene",
+      "objectName": "Средства личной гигиены",
+      "place": "unknown",
+      "placeName": "Пока неизвестно",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б04",
+      "object": "education",
+      "objectName": "Курсы, книги, консультации и мероприятия",
+      "place": "deal",
+      "placeName": "Оформление сделки",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б04",
+      "object": "education",
+      "objectName": "Курсы, книги, консультации и мероприятия",
+      "place": "site",
+      "placeName": "Сайт / приложение",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б04",
+      "object": "education",
+      "objectName": "Курсы, книги, консультации и мероприятия",
+      "place": "personal",
+      "placeName": "Индивидуальный контакт",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б04",
+      "object": "education",
+      "objectName": "Курсы, книги, консультации и мероприятия",
+      "place": "unknown",
+      "placeName": "Пока неизвестно",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б04",
+      "object": "medservice",
+      "objectName": "Медицинские услуги",
+      "place": "deal",
+      "placeName": "Оформление сделки",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б04",
+      "object": "medservice",
+      "objectName": "Медицинские услуги",
+      "place": "site",
+      "placeName": "Сайт / приложение",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б04",
+      "object": "medservice",
+      "objectName": "Медицинские услуги",
+      "place": "personal",
+      "placeName": "Индивидуальный контакт",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б04",
+      "object": "medservice",
+      "objectName": "Медицинские услуги",
+      "place": "unknown",
+      "placeName": "Пока неизвестно",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б04",
+      "object": "method",
+      "objectName": "Методы профилактики, диагностики, лечения и реабилитации",
+      "place": "deal",
+      "placeName": "Оформление сделки",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б04",
+      "object": "method",
+      "objectName": "Методы профилактики, диагностики, лечения и реабилитации",
+      "place": "site",
+      "placeName": "Сайт / приложение",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б04",
+      "object": "method",
+      "objectName": "Методы профилактики, диагностики, лечения и реабилитации",
+      "place": "personal",
+      "placeName": "Индивидуальный контакт",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б04",
+      "object": "method",
+      "objectName": "Методы профилактики, диагностики, лечения и реабилитации",
+      "place": "unknown",
+      "placeName": "Пока неизвестно",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б04",
+      "object": "otc",
+      "objectName": "Безрецептурные лекарства",
+      "place": "deal",
+      "placeName": "Оформление сделки",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б04",
+      "object": "otc",
+      "objectName": "Безрецептурные лекарства",
+      "place": "site",
+      "placeName": "Сайт / приложение",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б04",
+      "object": "otc",
+      "objectName": "Безрецептурные лекарства",
+      "place": "personal",
+      "placeName": "Индивидуальный контакт",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б04",
+      "object": "otc",
+      "objectName": "Безрецептурные лекарства",
+      "place": "unknown",
+      "placeName": "Пока неизвестно",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б04",
+      "object": "rx",
+      "objectName": "Рецептурные лекарства",
+      "place": "deal",
+      "placeName": "Оформление сделки",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б04",
+      "object": "rx",
+      "objectName": "Рецептурные лекарства",
+      "place": "site",
+      "placeName": "Сайт / приложение",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б04",
+      "object": "rx",
+      "objectName": "Рецептурные лекарства",
+      "place": "personal",
+      "placeName": "Индивидуальный контакт",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б04",
+      "object": "rx",
+      "objectName": "Рецептурные лекарства",
+      "place": "unknown",
+      "placeName": "Пока неизвестно",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б04",
+      "object": "device",
+      "objectName": "Медицинские изделия",
+      "place": "deal",
+      "placeName": "Оформление сделки",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б04",
+      "object": "device",
+      "objectName": "Медицинские изделия",
+      "place": "site",
+      "placeName": "Сайт / приложение",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б04",
+      "object": "device",
+      "objectName": "Медицинские изделия",
+      "place": "personal",
+      "placeName": "Индивидуальный контакт",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б04",
+      "object": "device",
+      "objectName": "Медицинские изделия",
+      "place": "unknown",
+      "placeName": "Пока неизвестно",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б04",
+      "object": "devicepro",
+      "objectName": "Медизделия, требующие специальной подготовки",
+      "place": "deal",
+      "placeName": "Оформление сделки",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б04",
+      "object": "devicepro",
+      "objectName": "Медизделия, требующие специальной подготовки",
+      "place": "site",
+      "placeName": "Сайт / приложение",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б04",
+      "object": "devicepro",
+      "objectName": "Медизделия, требующие специальной подготовки",
+      "place": "personal",
+      "placeName": "Индивидуальный контакт",
+      "baseSeverity": "3/3/3/3/3/3",
+      "new": false
+    },
+    {
+      "scenario": "Б04",
+      "object": "devicepro",
+      "objectName": "Медизделия, требующие специальной подготовки",
+      "place": "unknown",
+      "placeName": "Пока неизвестно",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б04",
+      "object": "bad",
+      "objectName": "БАД",
+      "place": "deal",
+      "placeName": "Оформление сделки",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б04",
+      "object": "bad",
+      "objectName": "БАД",
+      "place": "site",
+      "placeName": "Сайт / приложение",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б04",
+      "object": "bad",
+      "objectName": "БАД",
+      "place": "personal",
+      "placeName": "Индивидуальный контакт",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б04",
+      "object": "bad",
+      "objectName": "БАД",
+      "place": "unknown",
+      "placeName": "Пока неизвестно",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б04",
+      "object": "formula",
+      "objectName": "Заменители грудного молока",
+      "place": "deal",
+      "placeName": "Оформление сделки",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б04",
+      "object": "formula",
+      "objectName": "Заменители грудного молока",
+      "place": "site",
+      "placeName": "Сайт / приложение",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б04",
+      "object": "formula",
+      "objectName": "Заменители грудного молока",
+      "place": "personal",
+      "placeName": "Индивидуальный контакт",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б04",
+      "object": "formula",
+      "objectName": "Заменители грудного молока",
+      "place": "unknown",
+      "placeName": "Пока неизвестно",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б04",
+      "object": "infant",
+      "objectName": "Питание первого года жизни",
+      "place": "deal",
+      "placeName": "Оформление сделки",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б04",
+      "object": "infant",
+      "objectName": "Питание первого года жизни",
+      "place": "site",
+      "placeName": "Сайт / приложение",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б04",
+      "object": "infant",
+      "objectName": "Питание первого года жизни",
+      "place": "personal",
+      "placeName": "Индивидуальный контакт",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б04",
+      "object": "infant",
+      "objectName": "Питание первого года жизни",
+      "place": "unknown",
+      "placeName": "Пока неизвестно",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б04",
+      "object": "childfood",
+      "objectName": "Прочее детское питание",
+      "place": "deal",
+      "placeName": "Оформление сделки",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б04",
+      "object": "childfood",
+      "objectName": "Прочее детское питание",
+      "place": "site",
+      "placeName": "Сайт / приложение",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б04",
+      "object": "childfood",
+      "objectName": "Прочее детское питание",
+      "place": "personal",
+      "placeName": "Индивидуальный контакт",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б04",
+      "object": "childfood",
+      "objectName": "Прочее детское питание",
+      "place": "unknown",
+      "placeName": "Пока неизвестно",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б04",
+      "object": "finance",
+      "objectName": "Финансовые продукты",
+      "place": "deal",
+      "placeName": "Оформление сделки",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б04",
+      "object": "finance",
+      "objectName": "Финансовые продукты",
+      "place": "site",
+      "placeName": "Сайт / приложение",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б04",
+      "object": "finance",
+      "objectName": "Финансовые продукты",
+      "place": "personal",
+      "placeName": "Индивидуальный контакт",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б04",
+      "object": "finance",
+      "objectName": "Финансовые продукты",
+      "place": "unknown",
+      "placeName": "Пока неизвестно",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б04",
+      "object": "brand",
+      "objectName": "Бренд, компания или мероприятие",
+      "place": "deal",
+      "placeName": "Оформление сделки",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б04",
+      "object": "brand",
+      "objectName": "Бренд, компания или мероприятие",
+      "place": "site",
+      "placeName": "Сайт / приложение",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б04",
+      "object": "brand",
+      "objectName": "Бренд, компания или мероприятие",
+      "place": "personal",
+      "placeName": "Индивидуальный контакт",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б04",
+      "object": "brand",
+      "objectName": "Бренд, компания или мероприятие",
+      "place": "unknown",
+      "placeName": "Пока неизвестно",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б04",
+      "object": "special",
+      "objectName": "Объект с ограничениями или запретом",
+      "place": "deal",
+      "placeName": "Оформление сделки",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б04",
+      "object": "special",
+      "objectName": "Объект с ограничениями или запретом",
+      "place": "site",
+      "placeName": "Сайт / приложение",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б04",
+      "object": "special",
+      "objectName": "Объект с ограничениями или запретом",
+      "place": "personal",
+      "placeName": "Индивидуальный контакт",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б04",
+      "object": "special",
+      "objectName": "Объект с ограничениями или запретом",
+      "place": "unknown",
+      "placeName": "Пока неизвестно",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б04",
+      "object": "unknown",
+      "objectName": "Объект пока неизвестен",
+      "place": "deal",
+      "placeName": "Оформление сделки",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б04",
+      "object": "unknown",
+      "objectName": "Объект пока неизвестен",
+      "place": "site",
+      "placeName": "Сайт / приложение",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б04",
+      "object": "unknown",
+      "objectName": "Объект пока неизвестен",
+      "place": "personal",
+      "placeName": "Индивидуальный контакт",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    },
+    {
+      "scenario": "Б04",
+      "object": "unknown",
+      "objectName": "Объект пока неизвестен",
+      "place": "unknown",
+      "placeName": "Пока неизвестно",
+      "baseSeverity": "1/1/1/1/1/1",
+      "new": false
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "cases": 29,
+  "routes": 4986,
+  "groupA": 486,
+  "rows": [
+    {
+      "name": "A03 vk — функция не проверена",
+      "severity": 1,
+      "expected": 1
+    },
+    {
+      "name": "A03 vk — гипотетически подтверждённая функция",
+      "severity": 0,
+      "expected": 0
+    },
+    {
+      "name": "A03 tg — функция не проверена",
+      "severity": 1,
+      "expected": 1
+    },
+    {
+      "name": "A03 tg — гипотетически подтверждённая функция",
+      "severity": 1,
+      "expected": 1
+    },
+    {
+      "name": "A03 youtube — функция не проверена",
+      "severity": 1,
+      "expected": 1
+    },
+    {
+      "name": "A03 youtube — гипотетически подтверждённая функция",
+      "severity": 1,
+      "expected": 1
+    },
+    {
+      "name": "A03 tiktok — функция не проверена",
+      "severity": 1,
+      "expected": 1
+    },
+    {
+      "name": "A03 tiktok — гипотетически подтверждённая функция",
+      "severity": 1,
+      "expected": 1
+    },
+    {
+      "name": "A03 rutube — функция не проверена",
+      "severity": 1,
+      "expected": 1
+    },
+    {
+      "name": "A03 rutube — гипотетически подтверждённая функция",
+      "severity": 0,
+      "expected": 0
+    },
+    {
+      "name": "A03 zen — функция не проверена",
+      "severity": 1,
+      "expected": 1
+    },
+    {
+      "name": "A03 zen — гипотетически подтверждённая функция",
+      "severity": 0,
+      "expected": 0
+    },
+    {
+      "name": "A03 instagram — функция не проверена",
+      "severity": 3,
+      "expected": 3
+    },
+    {
+      "name": "A03 instagram — гипотетически подтверждённая функция",
+      "severity": 3,
+      "expected": 3
+    },
+    {
+      "name": "Клуб/курс: функция неизвестна",
+      "severity": 1,
+      "expected": 1
+    },
+    {
+      "name": "Клуб/курс: гипотетически подтверждённая функция",
+      "severity": 0,
+      "expected": 0
+    },
+    {
+      "name": "Функция недоступна",
+      "severity": 2,
+      "expected": 2
+    },
+    {
+      "name": "Фактическое место неизвестно",
+      "severity": 1,
+      "expected": 1
+    },
+    {
+      "name": "Техническая доступность не отменяет запрет",
+      "severity": 3,
+      "expected": 3
+    },
+    {
+      "name": "A01 мероприятие — нужен А04 stream",
+      "severity": 1,
+      "expected": 1
+    },
+    {
+      "name": "A01 мероприятие — нужен А04 offline",
+      "severity": 1,
+      "expected": 1
+    },
+    {
+      "name": "A01 мероприятие — нужен А04 proevent",
+      "severity": 1,
+      "expected": 1
+    },
+    {
+      "name": "A04 вебинар без формата",
+      "severity": 1,
+      "expected": 1
+    },
+    {
+      "name": "A04 вебинар только очно — несовместимо",
+      "severity": 2,
+      "expected": 2
+    },
+    {
+      "name": "A04 запись на запрещённом ресурсе",
+      "severity": 3,
+      "expected": 3
+    },
+    {
+      "name": "A04 вебинар — гипотетически подтверждённые условия",
+      "severity": 0,
+      "expected": 0
+    },
+    {
+      "name": "Push — адресная проверка",
+      "severity": 1,
+      "expected": 1
+    },
+    {
+      "name": "Push — нет согласия",
+      "severity": 2,
+      "expected": 2
+    },
+    {
+      "name": "Проверка срока учёта в итоге",
+      "severity": 0,
+      "expected": 0
+    }
+  ]
+}

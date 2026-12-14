@@ -1,0 +1,10 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+const root=path.resolve(__dirname,'..'),w={window:{}}; for(const f of ['collaboration-help-v94.js','collaboration-v78.js'])vm.runInNewContext(fs.readFileSync(path.join(root,f),'utf8'),w);const C=w.window.CollaborationV78,H=w.window.CollaborationHelpV94;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const expected=new Map(JSON.parse(fs.readFileSync(path.join(__dirname,'v100_expected.json'),'utf8')).map(([s,o,p,c])=>[[s,o,p].join('/'),c]));const coverage=new Set(),counts={g:0,y:0,r:0};let routes=0,dialogs=0;
+for(const o of C.OBJECTS)for(const s of C.SCENARIOS)for(const p of C.destinations(s,o)){
+ const k=[s.id,o.id,p.id].join('/');assert(expected.has(k));const color=H.placeCard(p,s,o).risk;assert.equal(color,expected.get(k));counts[color]++;routes++;coverage.add(p.id);
+ for(const more of [true,false]){const args={s,o,p,more,form:'ip'},d=H.sections(args),html=H.html(args,esc);assert(d.sources.length);assert(d.items[0].title==='Вы выбрали');assert(d.items.some(x=>x.title==='Пример'));assert(d.items.some(x=>x.editorialDate));assert(d.items.every(x=>typeof x.text==='string'||x.table));assert(!/Дата и границы проверки|Как читать суммы|Не автоматический штраф|Практический контроль|Тексты матрицы v99|Почему (зелёный|жёлтый|красный)/.test(html),k);assert(!html.includes('undefined'),k);assert(html.includes('Источники'));if(more){const x=d.items.find(x=>x.title==='Что сделать перед сотрудничеством');assert(x.steps.length>=3&&x.steps.every(x=>typeof x==='string'&&x.length>5),k);}else{assert(d.items.some(x=>x.title==='Кто и за что отвечает'));for(const t of d.items.filter(x=>x.table).flatMap(x=>x.table)){assert.equal(t.length,6);assert(t[5].length>5);assert(t[1].includes('КоАП'));}}dialogs++;}
+}
+assert.equal(routes,5922);assert.equal(coverage.size,23);assert.deepEqual(counts,{g:460,y:4826,r:636});console.log(JSON.stringify({places:coverage.size,routes,dialogs,counts},null,2));

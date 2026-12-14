@@ -1,0 +1,622 @@
+[
+  {
+    "name": "Общий запрет объекта",
+    "id": "А01/ordinary/vk",
+    "form": "self",
+    "over": {
+      "material": "forbidden"
+    },
+    "actual": 0,
+    "expected": 3,
+    "fields": [
+      "ad",
+      "pay",
+      "profession",
+      "image",
+      "audience",
+      "owner",
+      "resource",
+      "checked"
+    ],
+    "result": [
+      "Можно принять при подтверждённых условиях (предварительная справочная оценка, не юридическое разрешение)."
+    ]
+  },
+  {
+    "name": "Запрет детского товара",
+    "id": "А01/parent/site",
+    "form": "ip",
+    "over": {
+      "material": "forbidden"
+    },
+    "actual": 0,
+    "expected": 3,
+    "fields": [
+      "ad",
+      "pay",
+      "profession",
+      "image",
+      "audience",
+      "owner",
+      "resource",
+      "checked"
+    ],
+    "result": [
+      "Можно принять при подтверждённых условиях (предварительная справочная оценка, не юридическое разрешение)."
+    ]
+  },
+  {
+    "name": "Запрет курса",
+    "id": "А01/education/site",
+    "form": "ip",
+    "over": {
+      "material": "forbidden"
+    },
+    "actual": 0,
+    "expected": 3,
+    "fields": [
+      "ad",
+      "pay",
+      "profession",
+      "image",
+      "audience",
+      "owner",
+      "resource",
+      "checked"
+    ],
+    "result": [
+      "Можно принять при подтверждённых условиях (предварительная справочная оценка, не юридическое разрешение)."
+    ]
+  },
+  {
+    "name": "Запрет средства гигиены",
+    "id": "А01/hygiene/site",
+    "form": "ip",
+    "over": {
+      "material": "forbidden"
+    },
+    "actual": 0,
+    "expected": 3,
+    "fields": [
+      "ad",
+      "pay",
+      "profession",
+      "image",
+      "audience",
+      "owner",
+      "resource",
+      "checked"
+    ],
+    "result": [
+      "Можно принять при подтверждённых условиях (предварительная справочная оценка, не юридическое разрешение)."
+    ]
+  },
+  {
+    "name": "Запрещённый ресурс",
+    "id": "А01/ordinary/vk",
+    "form": "ip",
+    "over": {
+      "resource": "blocked"
+    },
+    "actual": 3,
+    "expected": 3,
+    "fields": [
+      "ad",
+      "pay",
+      "profession",
+      "image",
+      "audience",
+      "owner",
+      "resource",
+      "checked"
+    ],
+    "result": [
+      "Отказаться от предложенного варианта (предварительная справочная оценка, не юридическое разрешение).",
+      "Фактическое рекламное размещение запрещено. Смените ресурс; маркировка не устраняет запрет."
+    ]
+  },
+  {
+    "name": "Страница не в перечне",
+    "id": "А01/ordinary/vk",
+    "form": "ip",
+    "over": {
+      "resource": "unregistered"
+    },
+    "actual": 3,
+    "expected": 3,
+    "fields": [
+      "ad",
+      "pay",
+      "profession",
+      "image",
+      "audience",
+      "owner",
+      "resource",
+      "checked"
+    ],
+    "result": [
+      "Отказаться от предложенного варианта (предварительная справочная оценка, не юридическое разрешение).",
+      "Реклама на странице, подлежащей включению в перечень РКН, но не включённой в него, не допускается (ст. 10.6 149-ФЗ)."
+    ]
+  },
+  {
+    "name": "Рецептурные препараты в закрытом курсе",
+    "id": "А01/rx/course",
+    "form": "ip",
+    "over": {
+      "audience": "professional"
+    },
+    "actual": 3,
+    "expected": 3,
+    "fields": [
+      "ad",
+      "pay",
+      "profession",
+      "image",
+      "audience",
+      "owner",
+      "resource",
+      "material",
+      "checked"
+    ],
+    "result": [
+      "Отказаться от предложенного варианта (предварительная справочная оценка, не юридическое разрешение).",
+      "Для выбранного объекта ч. 8 ст. 24 38-ФЗ ограничивает рекламу специальными мероприятиями и специализированными печатными изданиями. Выбранный способ не подтверждает исключение."
+    ]
+  },
+  {
+    "name": "Рецептурные препараты в профильном мероприятии",
+    "id": "А04/rx/proevent",
+    "form": "ip",
+    "over": {
+      "audience": "professional"
+    },
+    "actual": 1,
+    "expected": 1,
+    "fields": [
+      "ad",
+      "pay",
+      "profession",
+      "image",
+      "audience",
+      "owner",
+      "material",
+      "checked"
+    ],
+    "result": [
+      "Недостаточно данных (предварительная справочная оценка, не юридическое разрешение).",
+      "Подтвердить применимость специального исключения ст. 24 к месту и аудитории."
+    ]
+  },
+  {
+    "name": "Медицинский образ в рекламе обычного товара",
+    "id": "А01/ordinary/vk",
+    "form": "ip",
+    "over": {
+      "image": "yes"
+    },
+    "actual": 3,
+    "expected": 3,
+    "fields": [
+      "ad",
+      "pay",
+      "profession",
+      "image",
+      "audience",
+      "owner",
+      "resource",
+      "checked"
+    ],
+    "result": [
+      "Отказаться от предложенного варианта (предварительная справочная оценка, не юридическое разрешение).",
+      "Использование медицинского образа в рекламе для общей аудитории ограничено п. 4 ч. 5 ст. 5; для выбранного объекта применимое исключение не установлено."
+    ]
+  },
+  {
+    "name": "Медицинский образ в рекламе гигиены",
+    "id": "А01/hygiene/vk",
+    "form": "ip",
+    "over": {
+      "image": "yes"
+    },
+    "actual": 0,
+    "expected": 0,
+    "fields": [
+      "ad",
+      "pay",
+      "profession",
+      "image",
+      "audience",
+      "owner",
+      "resource",
+      "checked"
+    ],
+    "result": [
+      "Можно принять при подтверждённых условиях (предварительная справочная оценка, не юридическое разрешение)."
+    ]
+  },
+  {
+    "name": "Мессенджер: запрещённый ресурс (если запрет применим к фактическому формату)",
+    "id": "А02/ordinary/messenger",
+    "form": "ip",
+    "over": {
+      "resource": "blocked"
+    },
+    "actual": 0,
+    "expected": 3,
+    "fields": [
+      "ad",
+      "pay",
+      "profession",
+      "image",
+      "audience",
+      "owner",
+      "consent",
+      "automatic",
+      "checked"
+    ],
+    "result": [
+      "Можно принять при подтверждённых условиях (предварительная справочная оценка, не юридическое разрешение)."
+    ]
+  },
+  {
+    "name": "Рассылка: нет основания обработки контактов",
+    "id": "А02/ordinary/mail",
+    "form": "ip",
+    "over": {
+      "data": "no"
+    },
+    "actual": 0,
+    "expected": 2,
+    "fields": [
+      "ad",
+      "pay",
+      "profession",
+      "image",
+      "audience",
+      "owner",
+      "consent",
+      "automatic",
+      "checked"
+    ],
+    "result": [
+      "Можно принять при подтверждённых условиях (предварительная справочная оценка, не юридическое разрешение)."
+    ]
+  },
+  {
+    "name": "Рассылка: отсутствует согласие",
+    "id": "А02/ordinary/mail",
+    "form": "ip",
+    "over": {
+      "consent": "no"
+    },
+    "actual": 2,
+    "expected": 2,
+    "fields": [
+      "ad",
+      "pay",
+      "profession",
+      "image",
+      "audience",
+      "owner",
+      "consent",
+      "automatic",
+      "checked"
+    ],
+    "result": [
+      "Можно после изменения условий (предварительная справочная оценка, не юридическое разрешение).",
+      "До отправки получить доказуемое предварительное согласие адресата на рекламу либо отказаться от рассылки (ст. 18)."
+    ]
+  },
+  {
+    "name": "Автоматический набор номера",
+    "id": "А02/ordinary/sms",
+    "form": "ip",
+    "over": {
+      "automatic": "yes"
+    },
+    "actual": 2,
+    "expected": 2,
+    "fields": [
+      "ad",
+      "pay",
+      "profession",
+      "image",
+      "audience",
+      "owner",
+      "consent",
+      "automatic",
+      "checked"
+    ],
+    "result": [
+      "Можно после изменения условий (предварительная справочная оценка, не юридическое разрешение).",
+      "Не использовать способ автоматического выбора и/или набора абонентского номера без участия человека (ч. 2 ст. 18). Даже согласие адресата не снимает запрет."
+    ]
+  },
+  {
+    "name": "Известен лишь кабинет",
+    "id": "А03/ordinary/system",
+    "form": "ip",
+    "over": {},
+    "actual": 0,
+    "expected": 1,
+    "fields": [
+      "ad",
+      "pay",
+      "profession",
+      "image",
+      "audience",
+      "owner",
+      "resource",
+      "checked"
+    ],
+    "result": [
+      "Можно принять при подтверждённых условиях (предварительная справочная оценка, не юридическое разрешение)."
+    ]
+  },
+  {
+    "name": "Не уточнён формат профильного мероприятия",
+    "id": "А04/ordinary/proevent",
+    "form": "ip",
+    "over": {},
+    "actual": 0,
+    "expected": 1,
+    "fields": [
+      "ad",
+      "pay",
+      "profession",
+      "image",
+      "audience",
+      "owner",
+      "checked"
+    ],
+    "result": [
+      "Можно принять при подтверждённых условиях (предварительная справочная оценка, не юридическое разрешение)."
+    ]
+  },
+  {
+    "name": "НПД: агентская модель (поле скрыто)",
+    "id": "А01/ordinary/vk",
+    "form": "self",
+    "over": {
+      "agent": "agency"
+    },
+    "actual": 2,
+    "expected": 2,
+    "fields": [
+      "ad",
+      "pay",
+      "profession",
+      "image",
+      "audience",
+      "owner",
+      "resource",
+      "checked"
+    ],
+    "result": [
+      "Можно после изменения условий (предварительная справочная оценка, не юридическое разрешение).",
+      "НПД по общему правилу неприменим к агентированию, комиссии и поручению в чужих интересах (422-ФЗ, ст. 4). Изменить реальную модель или статус, не только название договора."
+    ]
+  },
+  {
+    "name": "НПД: неденежное встречное предоставление",
+    "id": "А01/ordinary/vk",
+    "form": "self",
+    "over": {
+      "pay": "barter"
+    },
+    "actual": 0,
+    "expected": 1,
+    "fields": [
+      "ad",
+      "pay",
+      "profession",
+      "image",
+      "audience",
+      "owner",
+      "resource",
+      "checked"
+    ],
+    "result": [
+      "Можно принять при подтверждённых условиях (предварительная справочная оценка, не юридическое разрешение)."
+    ]
+  },
+  {
+    "name": "Медработник: оплаченная реклама БАД без исключения",
+    "id": "А01/bad/vk",
+    "form": "ip",
+    "over": {
+      "profession": "med",
+      "professionalContext": "yes",
+      "company": "bad",
+      "conflict": "no",
+      "exception": "none",
+      "referral": "no"
+    },
+    "actual": 3,
+    "expected": 3,
+    "fields": [
+      "ad",
+      "pay",
+      "profession",
+      "company",
+      "professionalContext",
+      "exception",
+      "referral",
+      "conflict",
+      "image",
+      "audience",
+      "owner",
+      "resource",
+      "material",
+      "checked"
+    ],
+    "result": [
+      "Отказаться от предложенного варианта (предварительная справочная оценка, не юридическое разрешение).",
+      "Получение денежных средств от указанной компании при профессиональной деятельности запрещено ст. 74 при отсутствии применимого исключения."
+    ]
+  },
+  {
+    "name": "Получение медработником образцов для пациентов",
+    "id": "А04/bad/proevent",
+    "form": "ip",
+    "over": {
+      "profession": "med",
+      "professionalContext": "yes",
+      "company": "bad",
+      "conflict": "no",
+      "pay": "none",
+      "samples": "yes",
+      "referral": "no",
+      "exception": "none"
+    },
+    "actual": 3,
+    "expected": 3,
+    "fields": [
+      "ad",
+      "pay",
+      "profession",
+      "company",
+      "professionalContext",
+      "exception",
+      "referral",
+      "samples",
+      "conflict",
+      "image",
+      "audience",
+      "owner",
+      "material",
+      "checked"
+    ],
+    "result": [
+      "Отказаться от предложенного варианта (предварительная справочная оценка, не юридическое разрешение).",
+      "П. 3 ч. 1 ст. 74: получение от компании образцов лекарств, БАД или медизделий для вручения пациентам запрещено, кроме установленных исключений."
+    ]
+  },
+  {
+    "name": "Общая реклама БАД без проверки материала",
+    "id": "А01/bad/vk",
+    "form": "ip",
+    "over": {
+      "material": "unknown"
+    },
+    "actual": 1,
+    "expected": 1,
+    "fields": [
+      "ad",
+      "pay",
+      "profession",
+      "image",
+      "audience",
+      "owner",
+      "resource",
+      "material",
+      "checked"
+    ],
+    "result": [
+      "Недостаточно данных (предварительная справочная оценка, не юридическое разрешение).",
+      "Адресно проверить специальные требования к рекламному материалу."
+    ]
+  },
+  {
+    "name": "Не установлена рекламная квалификация",
+    "id": "А01/ordinary/vk",
+    "form": "ip",
+    "over": {
+      "ad": "unknown"
+    },
+    "actual": 1,
+    "expected": 1,
+    "fields": [
+      "ad",
+      "pay",
+      "profession",
+      "checked"
+    ],
+    "result": [
+      "Недостаточно данных (предварительная справочная оценка, не юридическое разрешение).",
+      "Квалифицировать конкретный материал по ст. 2–3 38-ФЗ и руководству ФАС № 821/23."
+    ]
+  },
+  {
+    "name": "Реклама маркирована? нет отдельного подтверждения",
+    "id": "А01/ordinary/vk",
+    "form": "ip",
+    "over": {},
+    "actual": 0,
+    "expected": 1,
+    "fields": [
+      "ad",
+      "pay",
+      "profession",
+      "image",
+      "audience",
+      "owner",
+      "resource",
+      "checked"
+    ],
+    "result": [
+      "Можно принять при подтверждённых условиях (предварительная справочная оценка, не юридическое разрешение)."
+    ]
+  },
+  {
+    "name": "Медицинский образ: строго профессиональная аудитория, исключение не подтверждено",
+    "id": "А01/ordinary/course",
+    "form": "ip",
+    "over": {
+      "image": "yes",
+      "audience": "professional"
+    },
+    "actual": 1,
+    "expected": 1,
+    "fields": [
+      "ad",
+      "pay",
+      "profession",
+      "image",
+      "audience",
+      "owner",
+      "resource",
+      "checked"
+    ],
+    "result": [
+      "Недостаточно данных (предварительная справочная оценка, не юридическое разрешение).",
+      "Подтвердить конкретное законное исключение для медицинского образа; одной пометки «профессиональная аудитория» недостаточно."
+    ]
+  },
+  {
+    "name": "Медработник, финансирование организации: получатель не уточнён",
+    "id": "А01/bad/vk",
+    "form": "ooo",
+    "over": {
+      "profession": "med",
+      "professionalContext": "yes",
+      "company": "bad",
+      "conflict": "no",
+      "exception": "none",
+      "referral": "no"
+    },
+    "actual": 3,
+    "expected": 1,
+    "fields": [
+      "ad",
+      "pay",
+      "profession",
+      "company",
+      "professionalContext",
+      "exception",
+      "referral",
+      "conflict",
+      "image",
+      "audience",
+      "owner",
+      "resource",
+      "material",
+      "checked"
+    ],
+    "result": [
+      "Отказаться от предложенного варианта (предварительная справочная оценка, не юридическое разрешение).",
+      "Получение денежных средств от указанной компании при профессиональной деятельности запрещено ст. 74 при отсутствии применимого исключения."
+    ]
+  }
+]

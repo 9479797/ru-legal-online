@@ -1,0 +1,25 @@
+'use strict';
+const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs'),path=require('node:path');
+const dir=path.resolve(__dirname,'..'),ctx={window:{}};vm.runInNewContext(fs.readFileSync(path.join(dir,'collaboration-v78.js'),'utf8'),ctx);const C=ctx.window.CollaborationV78;
+assert.equal(C.GROUPS.length,7);assert.equal(C.SCENARIOS.length,22);assert.equal(new Set(C.SCENARIOS.map(s=>s.id)).size,22);
+let count=0;
+for(const o of C.OBJECTS)for(const s of C.SCENARIOS)for(const p of C.destinations(s,o))for(const form of ['none','self','ipnpd','ip','ooo','ano']){const r=C.inspect({path:[o.id,s.id,p.id],values:{}},form);assert(r&&r.severity>=1);assert(r.blocks.every(x=>x[1].length));count++;}
+const evalCase=(path,values,form='ip')=>C.inspect({path,values},form);
+assert.equal(evalCase(['ordinary','А01','instagram'],{ad:'yes'}).severity,3);
+assert.equal(evalCase(['ordinary','А01','instagram'],{ad:'unknown'}).severity,1);
+assert.equal(evalCase(['rx','А01','vk'],{ad:'yes'}).severity,3);
+assert(evalCase(['rx','А04','proevent'],{ad:'yes'}).severity!==3);
+assert.equal(evalCase(['bad','Ж01','none'],{ad:'no',pay:'none',profession:'med',company:'bad',professionalContext:'yes',exception:'none',commitment:'no'}).severity,3);
+assert.equal(evalCase(['ordinary','Ж01','none'],{ad:'no',pay:'none',profession:'other',company:'ordinary',commitment:'no',checked:'yes'}).severity,0);
+assert.equal(evalCase(['bad','Г02','site'],{ad:'yes',image:'yes',audience:'general'}).severity,3);
+assert.equal(evalCase(['ordinary','Б04','deal'],{ad:'no',agent:'agency'},'self').severity,2);
+assert.equal(evalCase(['ordinary','А02','mail'],{ad:'yes',consent:'no'}).severity,2);
+assert.equal(evalCase(['ordinary','В01','site'],{ad:'yes',rights:'no'}).severity,2);
+assert.equal(evalCase(['ordinary','Г03','site'],{ad:'yes',pay:'fixed',profession:'other',company:'ordinary',image:'no',audience:'general',owner:'buyer',rights:'yes',checked:'yes'}).severity,1);
+assert.equal(evalCase(['ordinary','А01','tg'],{ad:'yes',pay:'fixed',profession:'other',company:'ordinary',image:'no',audience:'general',owner:'self',checked:'yes'}).severity,1);
+assert.match(JSON.stringify(evalCase(['ordinary','В01','site'],{ad:'yes'})),/не автоматически распространитель/);
+assert.match(JSON.stringify(evalCase(['ordinary','Ж01','none'],{ad:'no'})),/не назначать интернет-маркировку/i);
+assert.equal(evalCase(['ordinary','Ж01','none'],{ad:'no',commitment:'yes'}).severity,2);
+const html=fs.readFileSync(path.join(dir,'index.html'),'utf8');for(const m of html.matchAll(/<script>([\s\S]*?)<\/script>/g))new vm.Script(m[1]);
+assert(html.includes('window.CollaborationV78.create'));assert(html.includes('collaboration.onClick(e)'));assert(html.includes('collaboration.active()) return collaboration.summary()'));
+console.log('PASS v78: 7 groups, 22 scenarios, '+count+' combinations, 14 targeted checks; inline syntax valid.');

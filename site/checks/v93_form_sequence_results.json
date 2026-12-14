@@ -1,0 +1,345 @@
+{
+  "cases": 24,
+  "matched": 24,
+  "withResets": 0,
+  "missing": 0,
+  "results": [
+    {
+      "name": "Амбассадор: съёмка, размещение, права и промокод",
+      "path": [
+        "ordinary",
+        "В02",
+        "site"
+      ],
+      "form": "ip",
+      "expected": 0,
+      "actual": 0,
+      "missing": [],
+      "resets": [],
+      "why": []
+    },
+    {
+      "name": "Амбассадор: съёмка, размещение, права и промокод",
+      "path": [
+        "ordinary",
+        "А01",
+        "site"
+      ],
+      "form": "ip",
+      "expected": 0,
+      "actual": 0,
+      "missing": [],
+      "resets": [],
+      "why": []
+    },
+    {
+      "name": "Амбассадор: съёмка, размещение, права и промокод",
+      "path": [
+        "ordinary",
+        "Г02",
+        "site"
+      ],
+      "form": "ip",
+      "expected": 0,
+      "actual": 0,
+      "missing": [],
+      "resets": [],
+      "why": []
+    },
+    {
+      "name": "Амбассадор: съёмка, размещение, права и промокод",
+      "path": [
+        "ordinary",
+        "Б01",
+        "site"
+      ],
+      "form": "ip",
+      "expected": 0,
+      "actual": 0,
+      "missing": [],
+      "resets": [],
+      "why": []
+    },
+    {
+      "name": "Подарок и добровольный нерекламный обзор",
+      "path": [
+        "ordinary",
+        "Ж01",
+        "none"
+      ],
+      "form": "ip",
+      "expected": 0,
+      "actual": 0,
+      "missing": [],
+      "resets": [],
+      "why": []
+    },
+    {
+      "name": "Подарок и добровольный нерекламный обзор",
+      "path": [
+        "ordinary",
+        "А01",
+        "site"
+      ],
+      "form": "ip",
+      "expected": 0,
+      "actual": 0,
+      "missing": [],
+      "resets": [],
+      "why": []
+    },
+    {
+      "name": "Взаимопиар с запрещённой площадкой",
+      "path": [
+        "ordinary",
+        "А01",
+        "site"
+      ],
+      "form": "ip",
+      "expected": 0,
+      "actual": 0,
+      "missing": [],
+      "resets": [],
+      "why": []
+    },
+    {
+      "name": "Взаимопиар с запрещённой площадкой",
+      "path": [
+        "ordinary",
+        "А01",
+        "instagram"
+      ],
+      "form": "ip",
+      "expected": 3,
+      "actual": 3,
+      "missing": [],
+      "resets": [],
+      "why": []
+    },
+    {
+      "name": "Производитель БАД оплачивает личную рекламу медработника",
+      "path": [
+        "bad",
+        "В03",
+        "site"
+      ],
+      "form": "ip",
+      "expected": 3,
+      "actual": 3,
+      "missing": [],
+      "resets": [],
+      "why": []
+    },
+    {
+      "name": "Производитель БАД оплачивает личную рекламу медработника",
+      "path": [
+        "bad",
+        "А01",
+        "site"
+      ],
+      "form": "ip",
+      "expected": 3,
+      "actual": 3,
+      "missing": [],
+      "resets": [],
+      "why": []
+    },
+    {
+      "name": "Поддержка АНО и нейтральная благодарность",
+      "path": [
+        "brand",
+        "Е02",
+        "none"
+      ],
+      "form": "ano",
+      "expected": 0,
+      "actual": 0,
+      "missing": [],
+      "resets": [],
+      "why": []
+    },
+    {
+      "name": "Поддержка АНО и нейтральная благодарность",
+      "path": [
+        "brand",
+        "Е02",
+        "site"
+      ],
+      "form": "ano",
+      "expected": 0,
+      "actual": 0,
+      "missing": [],
+      "resets": [],
+      "why": []
+    },
+    {
+      "name": "Рекламная рассылка с промокодом и сбором заявок",
+      "path": [
+        "ordinary",
+        "Б01",
+        "mail"
+      ],
+      "form": "ip",
+      "expected": 0,
+      "actual": 0,
+      "missing": [],
+      "resets": [],
+      "why": []
+    },
+    {
+      "name": "Рекламная рассылка с промокодом и сбором заявок",
+      "path": [
+        "ordinary",
+        "Б03",
+        "form"
+      ],
+      "form": "ip",
+      "expected": 0,
+      "actual": 0,
+      "missing": [],
+      "resets": [],
+      "why": []
+    },
+    {
+      "name": "Рекламная рассылка без согласия",
+      "path": [
+        "ordinary",
+        "Б01",
+        "mail"
+      ],
+      "form": "ip",
+      "expected": 2,
+      "actual": 2,
+      "missing": [],
+      "resets": [],
+      "why": []
+    },
+    {
+      "name": "Рекламная рассылка без согласия",
+      "path": [
+        "ordinary",
+        "Б03",
+        "form"
+      ],
+      "form": "ip",
+      "expected": 0,
+      "actual": 0,
+      "missing": [],
+      "resets": [],
+      "why": []
+    },
+    {
+      "name": "Предоставление прав и управление кабинетом",
+      "path": [
+        "ordinary",
+        "Г02",
+        "site"
+      ],
+      "form": "ip",
+      "expected": 0,
+      "actual": 0,
+      "missing": [],
+      "resets": [],
+      "why": []
+    },
+    {
+      "name": "Предоставление прав и управление кабинетом",
+      "path": [
+        "ordinary",
+        "Д02",
+        "system"
+      ],
+      "form": "ip",
+      "expected": 0,
+      "actual": 0,
+      "missing": [],
+      "resets": [],
+      "why": []
+    },
+    {
+      "name": "Получение товара и обязательный рекламный обзор",
+      "path": [
+        "ordinary",
+        "Ж01",
+        "site"
+      ],
+      "form": "ip",
+      "expected": 2,
+      "actual": 2,
+      "missing": [],
+      "resets": [],
+      "why": []
+    },
+    {
+      "name": "Получение товара и обязательный рекламный обзор",
+      "path": [
+        "ordinary",
+        "А01",
+        "site"
+      ],
+      "form": "ip",
+      "expected": 0,
+      "actual": 0,
+      "missing": [],
+      "resets": [],
+      "why": []
+    },
+    {
+      "name": "Социальная реклама и коммерческая интеграция",
+      "path": [
+        "brand",
+        "А01",
+        "site"
+      ],
+      "form": "ip",
+      "expected": 0,
+      "actual": 0,
+      "missing": [],
+      "resets": [],
+      "why": []
+    },
+    {
+      "name": "Социальная реклама и коммерческая интеграция",
+      "path": [
+        "ordinary",
+        "А01",
+        "site"
+      ],
+      "form": "ip",
+      "expected": 0,
+      "actual": 0,
+      "missing": [],
+      "resets": [],
+      "why": []
+    },
+    {
+      "name": "Два договора с одинаковым маршрутом",
+      "path": [
+        "ordinary",
+        "А01",
+        "site"
+      ],
+      "form": "ip",
+      "expected": 0,
+      "actual": 0,
+      "missing": [],
+      "resets": [],
+      "why": []
+    },
+    {
+      "name": "Два договора с одинаковым маршрутом",
+      "path": [
+        "ordinary",
+        "А01",
+        "site"
+      ],
+      "form": "ip",
+      "expected": 2,
+      "actual": 2,
+      "missing": [],
+      "resets": [],
+      "why": []
+    }
+  ],
+  "scope": "24 single-pass action fixtures through actual JS handlers with a stub environment, not browser"
+}
