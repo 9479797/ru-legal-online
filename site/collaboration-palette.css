@@ -35,3 +35,19 @@ body[data-route-scope="collaboration"] [data-collab-fields] select{background-co
 body[data-route-scope="collaboration"] .foot [role="listitem"]:nth-child(1){color:#087262!important}
 body[data-route-scope="collaboration"] .foot [role="listitem"]:nth-child(2){color:#805000!important}
 body[data-route-scope="collaboration"] .foot [role="listitem"]:nth-child(3){color:#B31D50!important}
+
+/* v101: independent study and proposal-check views, scoped to collaboration */
+body[data-route-scope="collaboration"] #steps>.note{margin-top:16px}
+body[data-route-scope="collaboration"] #steps>.collab-modes{margin:0 0 16px}
+.collab-modes h2,.collab-panel h2{font-size:20px;line-height:1.3;margin:0 0 10px}
+.collab-mode-grid,.collab-question-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.collab-select-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.collab-mode{display:flex;flex-direction:column;gap:6px;align-items:flex-start;text-align:left;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:14px;cursor:pointer}
+.collab-mode[aria-pressed=true]{background:var(--selection-bg);border:2px solid var(--selection);padding:13px}
+.collab-mode strong{font-size:16px}.collab-mode span,.collab-question-help{font-size:13px;line-height:1.45;color:var(--muted)}
+.collab-panel p{margin:6px 0 12px}.collab-panel h3{margin:18px 0 4px;font-size:17px}
+.collab-question{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}
+.collab-question label{display:block;font-weight:700;font-size:14px;line-height:1.4;margin-bottom:8px}
+.collab-question select{display:block;width:100%;min-height:44px;font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px;white-space:normal}
+.collab-question .lnk{margin-top:8px}.collab-final-check{margin-top:14px}.collab-buttons{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.collab-buttons button{white-space:normal;text-align:left;padding-block:9px}.collab-buttons .wbtn{border:1px solid var(--line);background:var(--card);color:var(--pillink)}
+@media(max-width:800px){.collab-select-grid{grid-template-columns:1fr}}@media(max-width:650px){.collab-mode-grid,.collab-question-grid{grid-template-columns:1fr}}

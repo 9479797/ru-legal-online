@@ -1,0 +1,16 @@
+{
+  "checks": [
+    "Study: no questionnaire",
+    "Study: preliminary result",
+    "Study to check: route retained",
+    "Conditional questions",
+    "Round trip: answers retained",
+    "Changed path: correct reset and legal result",
+    "Action store retained",
+    "Other modes unchanged and route retained",
+    "Mobile no horizontal overflow"
+  ],
+  "page_errors": 0,
+  "browser": "144.0.7559.96",
+  "method": "inline"
+}
