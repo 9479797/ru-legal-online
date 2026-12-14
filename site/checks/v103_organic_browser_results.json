@@ -1,0 +1,15 @@
+{
+  "main_link_href": true,
+  "detail_dialogs": 17,
+  "neutral_green": true,
+  "telegram_red": true,
+  "private_green": true,
+  "medical_yellow": true,
+  "persistence": true,
+  "reset": true,
+  "verified_fields_reset_on_platform_change": true,
+  "mobile": true,
+  "return_link_href": true,
+  "js_errors": [],
+  "method": "inline resources; storage mock if unavailable; direct HTTP blocked; links checked by href"
+}

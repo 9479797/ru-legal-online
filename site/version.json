@@ -1,6 +1,6 @@
 {
-  "version": "v102-APPROVED-2026-12-14",
-  "status": "Утверждённая пользователем редакция v102: два режима и структурированные справки третьего столбца.",
+  "version": "v103-DRAFT-2026-12-14",
+  "status": "Рабочая редакция v103: органичное продвижение и коммерческое сотрудничество. На согласовании.",
   "base_repository": "9479797/ru-legal-online",
   "base_commit": "632e56fdc3e6878ed185135d01df8aa633276256",
   "old_book_links_preserved": 56,
@@ -352,15 +352,15 @@
     "approved": false,
     "limitations": "Не проводилась полная медицинская правовая проверка и полноценный браузерный тест"
   },
-  "derived_from": "v94-DRAFT-2026-12-11",
-  "working_branch": "work/v102-place-guidance",
+  "derived_from": "921e34ac45576bd6737939a3cb68c23a96000aa0",
+  "working_branch": "work/v103-organic-collaboration",
   "pull_request": null,
   "main_merged": false,
   "last_checked": "2026-12-11",
   "site_backup_drive_folder": "https://drive.google.com/drive/folders/10BkTBIjl9sIcI2GvyHU4arxgByXkQ8gp",
   "working_preview_file": null,
-  "working_archive": "reklama-site-v102-APPROVED-2026-12-14-r2.zip",
-  "sync_state": "approved snapshot; delivery and merge tracked in GitHub PR and Drive metadata",
+  "working_archive": "reklama-site-v103-DRAFT.zip",
+  "sync_state": "draft; publication and merge not performed",
   "youtube_methods": 14,
   "tiktok_methods": 15,
   "checksum_scheme": "SHA-256 UTF-8 source files in working branch (excluding version.json and sync-manifest.json to avoid self-reference)",
@@ -387,7 +387,7 @@
     "adsell": "pending",
     "partner": "pending"
   },
-  "site_approved": true,
+  "site_approved": false,
   "site_approval_date": "2026-12-14",
   "site_approval_scope": "v102 — интерфейс рекламного сотрудничества и справки; правовые оценки не являются разрешением конкретной кампании.",
   "merged_pull_requests": [
@@ -1132,5 +1132,16 @@
     "approved_at": "2026-12-14",
     "release_technical_fix": "scope selector geometry and three-mode test expectations",
     "release_geometry_checks": 12
+  },
+  "v103": {
+    "status": "draft",
+    "base": "921e34ac45576bd6737939a3cb68c23a96000aa0",
+    "formats": 6,
+    "places": 11,
+    "test_combinations": 1584,
+    "browser_dialogs": 17,
+    "report": "checks/V103_README.md",
+    "research": "docs/ORGANIC_V103_RESEARCH.md",
+    "previous_approved_unchanged": true
   }
 }
