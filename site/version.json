@@ -1,6 +1,6 @@
 {
-  "version": "v101-DRAFT-2026-12-14",
-  "status": "Рабочая редакция v101: два режима рекламного сотрудничества. На согласовании.",
+  "version": "v102-DRAFT-2026-12-14",
+  "status": "Рабочая редакция v102: структурированные справки третьего столбца. На согласовании.",
   "base_repository": "9479797/ru-legal-online",
   "base_commit": "632e56fdc3e6878ed185135d01df8aa633276256",
   "old_book_links_preserved": 56,
@@ -346,18 +346,18 @@
     "limitations": "Не проводилась полная медицинская правовая проверка и полноценный браузерный тест"
   },
   "derived_from": "v94-DRAFT-2026-12-11",
-  "working_branch": "work/v101-collaboration-modes",
+  "working_branch": "work/v102-place-guidance",
   "pull_request": null,
   "main_merged": false,
   "last_checked": "2026-12-11",
   "site_backup_drive_folder": "https://drive.google.com/drive/folders/10BkTBIjl9sIcI2GvyHU4arxgByXkQ8gp",
   "working_preview_file": null,
-  "working_archive": "reklama-site-v101-DRAFT.zip",
+  "working_archive": "reklama-site-v102-DRAFT.zip",
   "sync_state": "local verified draft; GitHub/Drive pending",
   "youtube_methods": 14,
   "tiktok_methods": 15,
   "checksum_scheme": "SHA-256 UTF-8 source files in working branch (excluding version.json and sync-manifest.json to avoid self-reference)",
-  "working_file_count": 223,
+  "working_file_count": 229,
   "telegram_methods": 16,
   "working_archive_drive_url": null,
   "p0_review": {
@@ -1112,5 +1112,15 @@
     "browser_checks": 9,
     "browser_inline_verified": true,
     "report": "checks/V101_README.md"
+  },
+  "v102": {
+    "status": "draft",
+    "base": "7fc1f3df2f7364c701a71fe91a1ab590b3eadcd4",
+    "place_cards": 23,
+    "place_dialogs": 11844,
+    "browser_dialogs": 46,
+    "legal_algorithm_unchanged": true,
+    "routes": 5922,
+    "report": "checks/V102_README.md"
   }
 }
