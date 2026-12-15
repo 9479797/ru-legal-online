@@ -1,0 +1,27 @@
+{
+  "details_focus": true,
+  "separate_results_labels": true,
+  "platform_reset_only_affected": true,
+  "publisher_reset": true,
+  "no_forced_scroll": true,
+  "same_format_model_history": true,
+  "scenario_history": true,
+  "storage_restore": true,
+  "legal_regression": true,
+  "print": true,
+  "empty_placement_guard": true,
+  "global_reset_clears_history": true,
+  "widths": [
+    320,
+    390,
+    600,
+    768,
+    940,
+    1024,
+    1360,
+    1920
+  ],
+  "themes_mobile_first_card": true,
+  "js_errors": [],
+  "method": "inline actual HTML/CSS/JS; emulated localStorage; direct file:// blocked"
+}
