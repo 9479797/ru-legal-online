@@ -6,3 +6,23 @@
 
 /* v103 r3: interface only; legal evaluation and palette are unchanged. */
 .guide{padding:10px 18px;border-top:0}.guide .hero-note{background:var(--soft);color:var(--ink)}.guide:not([open]){box-shadow:none;border:1px solid var(--line)}.guide summary{font-size:14px}.global-status{margin:0;padding:8px 12px;border-left:3px solid var(--pill);background:var(--soft);border-radius:8px}.model-rank{display:block;color:var(--muted);font-size:11px;letter-spacing:.02em;margin-bottom:3px}.primary-model{border-left:4px solid var(--pill)}.secondary-model{border-left:4px solid var(--line)}.opt.sel{border:2px solid #818cf8;border-left-width:4px}.publication-extra{grid-column:1/-1;padding:10px 0 0}.publication-extra summary{color:var(--pill);font-size:14px}.extra-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-top:12px}.status-label{display:block;font-size:12px;font-weight:700;margin:4px 0 6px}.status-label.g{color:light-dark(#087354,#6ce0bc)}.status-label.y{color:light-dark(#805b00,#ffda70)}.status-label.r{color:light-dark(#b22339,#ff94a0)}#ready-hint:empty{display:none}.result-head p{margin-bottom:0}.reset-global{white-space:nowrap}#conditions-status{margin:6px 0 0}@media(max-width:600px){main{gap:12px;padding-top:12px}.bar{gap:5px;padding:7px 12px}.bar .nav,.theme button{padding:6px 10px;font-size:12px}.bar .version{font-size:11px}.hero{padding:14px 16px;border-radius:16px}.hero h1{font-size:clamp(22px,6vw,27px);margin-bottom:5px}.hero p{font-size:14px;margin:4px 0}.guide{padding:8px 12px}.guide summary{font-size:13px}.extra-grid{grid-template-columns:1fr}.steps{gap:12px}.step h2{font-size:19px}.num{font-size:23px}}@media print{#print-result,.global-status,.guide{display:none!important}#result[hidden]{display:none!important}}
+
+/* v103 r4 */
+.result-head h4,.pending h4{font-size:15px;margin:12px 0 5px}
+.issue-list li+li{margin-top:10px}
+.result-head,.pending,.publication legend{overflow-wrap:anywhere;max-width:100%}
+.pending{background:var(--soft);border-radius:12px;padding:14px;margin:14px 0 20px}
+.pending h3{margin-top:0}
+.pending ul:last-child,.issue-list:last-child{margin-bottom:0}
+.screen-hint{color:var(--muted);font-size:14px}
+.query-link{border:0;padding:3px 0;background:none;color:var(--ink);text-align:left;text-decoration:underline;text-underline-offset:3px;white-space:normal;overflow-wrap:anywhere;max-width:100%}
+.query-link:hover{color:var(--pill)}
+.publication legend{white-space:normal}
+@media print{
+  .screen-hint{display:none}
+  .query-link{padding:0;text-decoration:none}
+  .issue-list li,.pending li,.result-head{break-inside:avoid}
+  #result h3,#result h4{break-after:avoid}
+  :root,:root[data-theme=dark]{color-scheme:light}
+  #result,.result-head,.pending,.query-link{color:#111;background:white}
+}

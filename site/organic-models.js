@@ -1,4 +1,4 @@
-/* v103 r2 — draft, 15.12.2026. Working classification, not a legal authorization. */
+/* v103 r4 — draft, 22.12.2026. Working classification, not a legal authorization. */
 (function(root){
 const base=typeof module!=='undefined'?require('./organic-data.js'):root.OrganicData;
 const models=[
@@ -15,8 +15,125 @@ const matrix=[[2,2,2,2,2,1],[2,2,2,2,1,1],[2,2,2,2,2,1],[2,2,2,2,1,1],[0,1,1,1,0
 const examples={placement:['Авторский урок с обычным использованием инструмента','Совместный учебный ролик о технике работы','Лицензия на ранее снятый урок','Финансирование самостоятельной серии уроков','','','Съёмка ролика для сайта производителя','Регулярное производство самостоятельных материалов'],interview:['Интервью с инженером о безопасности изделий','Совместная серия профессиональных бесед','Права на ранее записанное интервью','Финансирование тематической серии','Подготовка профессиональных вопросов','','Интервью для ресурсов заказчика','Регулярная подготовка выпусков'],education:['Урок о выборе одежды по погоде','Совместная методика безопасных упражнений','Права на существующую библиотеку уроков','Финансирование серии о бытовой безопасности','Методическая экспертиза','Разработка учебной методики','Инструкции для покупателей','Регулярное обновление учебных материалов'],report:['Репортаж о методах испытания колясок','Совместный выпуск о производстве','Права на ранее снятый репортаж','Финансирование отраслевого проекта','Изучение процесса и консультации','Исследование технологии','Репортаж для сайта предприятия','Регулярная серия отраслевых сюжетов'],ugc:['Создание набора роликов по заданию','Совместное производство видеоматериалов','Права на готовое видео','Финансирование самостоятельного медиапроекта','','','Рекламные креативы для допустимых ресурсов','Ежемесячное производство контента'],expert:['Разработка экспертного заключения','Совместная разработка продукта','Права на ранее созданную методику','Финансирование самостоятельного исследования','Оценка прототипа','Исследование потребительских свойств','Профессиональные инструкции','Участие в экспертном совете']};
 function options(format){const i=base.formats.findIndex(f=>f.id===format);return i<0?[]:models.map((m,j)=>({...m,rank:matrix[j][i],example:examples[format][j]})).filter(m=>m.rank).sort((a,b)=>b.rank-a.rank);}
 const status=(risk,text)=>({risk,text});
+// Shared by the questions and the assessment. Hidden answers must not affect a decision.
+const isAd = u => u.purpose === 'promote' || u.sponsor === 'promo' || u.obligation === 'promotion';
+const asksRegistry = platform => !!platform && !['site','private'].includes(platform);
+const asksImage = (u, facts) => isAd(u) || !u.purpose || u.purpose === 'unknown' ||
+  u.accent === 'yes' || facts.pay === 'exposure';
+const hasProfession = a => ['medical','pharma'].includes(a.profession);
+const asksWork = a => hasProfession(a) && a.company !== 'ordinary' &&
+  (a.pay !== 'none' || (a.profession === 'medical' && a.patient === 'yes'));
+const unknown = x => !x || x === 'unknown';
+function unanswered(facts, uses) {
+  const pending = [];
+  function ask(obj, key, label, index) {
+    if (unknown(obj[key])) pending.push({key, label, index});
+  }
+  ask(facts,'result','Какой самостоятельный результат получит компания?');
+  ask(facts,'pay','Предусмотрено ли вознаграждение и за что?');
+  ask(facts,'rights','Согласованы ли права на материал и использование изображения?');
+  ask(facts,'profession','Есть ли у автора профессиональные ограничения?');
+  ask(facts,'object','Что за товар или услуга и есть ли ограничения на рекламу?');
+  if (hasProfession(facts)) {
+    ask(facts,'company','Распространяется ли ст. 74 закона № 323-ФЗ на эту компанию?');
+    if (asksWork(facts)) ask(facts,'medwork','Какую работу выполняет специалист?');
+    ask(facts,'patient',facts.profession === 'medical' ?
+      'Есть ли соглашение рекомендовать продукцию пациентам?' :
+      'Есть ли соглашение предлагать населению конкретные препараты или медизделия?');
+  }
+  uses.forEach((u,i) => {
+    const field = (k,t) => ask(u,k,t,i);
+    field('platform','Где выйдет материал?');
+    field('purpose','Какова цель публикации?');
+    field('obligation','Что автор или заказчик обязан опубликовать по договорённости?');
+    field('sponsor','Как будет упомянут спонсор?');
+    if (!isAd(u)) {
+      field('accent','Будут ли отдельно подчёркнуты преимущества товара?');
+      field('editorial','Сохраняет ли материал самостоятельную ценность и редакционную независимость?');
+    }
+    field('resource','Есть ли запреты на рекламу на этом ресурсе?');
+    if (asksRegistry(u.platform)) field('registry','Нужно ли включать страницу в перечень РКН и включена ли она?');
+    if (asksImage(u,facts)) field('medimage','Есть ли в рекламе образ медицинского или фармацевтического работника и применимо ли исключение?');
+  });
+  return pending;
+}
+function assessPublication(u,i,facts) {
+  const platform=base.platforms.find(p=>p.id===u.platform);
+  const title='Размещение '+(i+1)+' · '+(u.who==='own'?'Автор':'Заказчик')+' → '+(platform?.name||'площадка не выбрана');
+  const ad=isAd(u), registry=asksRegistry(u.platform);
+  const issues=[];
+  const issue=(code,reason,action)=>issues.push({code,reason,action});
+  if (platform?.mode==='blocked') {
+    issue('platform','На выбранной площадке действует ограничение на рекламу (ч. 10.7 ст. 5 закона № 38-ФЗ).',
+      'Исключите рекламную публикацию на этой площадке. Для другой площадки проведите отдельную проверку.');
+  } else if (platform?.mode==='transition') {
+    issue('platform','Для '+platform.name+' на 2027 год учитываем ч. 10.7 ст. 5 закона № 38-ФЗ и позицию ФАС о завершении переходного периода 31.12.2026.',
+      'Не планируйте здесь рекламу. Перед размещением повторно проверьте статус площадки и актуальные разъяснения ФАС.');
+  } else if (u.resource==='blocked') {
+    issue('resource','Вы указали, что на конкретном ресурсе реклама запрещена.',
+      'Не размещайте здесь рекламу. Проверьте другой ресурс и его владельца.');
+  }
+  if (registry && u.registry==='missing') {
+    issue('registry','По вашим ответам, страницу с аудиторией свыше 10 000 пользователей необходимо включить в перечень РКН, но её там нет (ч. 10.6 ст. 5 закона № 38-ФЗ, ст. 10.6 закона № 149-ФЗ).',
+      'Владельцу страницы нужно подать сведения в РКН. Дождитесь включения страницы в перечень и проверьте его перед размещением рекламы.');
+  }
+  if (facts.object==='prohibited') {
+    issue('object','Вы указали, что реклама самого объекта запрещена.',
+      'Откажитесь от рекламы этого объекта. Смена площадки и маркировка не устранят запрет.');
+  }
+  if (asksImage(u,facts) && u.medimage==='forbidden') {
+    issue('image','В материале использован образ медицинского или фармацевтического работника без применимого исключения (п. 4 ч. 5 ст. 5 закона № 38-ФЗ).',
+      'Уберите этот образ из рекламы и заново проверьте готовый материал.');
+  }
+  const blocked=ad && issues.length>0;
+  const notes=[];
+  let kind, text, marking;
+  if (ad) {
+    kind='Есть признаки рекламы';
+    text=blocked?'Не размещайте рекламу в этом виде.':'До размещения проверьте готовый материал и допустимость рекламы на выбранном ресурсе.';
+    if (['info','organic'].includes(u.purpose)) notes.push('Заявленная нерекламная цель расходится с рекламными обязательствами. Сверьте договор и содержание материала.');
+    marking=blocked?'Маркировка не снимает запрет.':'Если применима ст. 18.1 закона № 38-ФЗ, получите erid через ОРД, добавьте пометку «Реклама» и сведения о рекламодателе или ссылку на них. Обеспечьте передачу сведений в ЕРИР. Отдельно проверьте обязанность по отчислениям с учётом роли и дохода.';
+  } else {
+    const unclear=!platform || platform.mode==='private' || !['info','organic'].includes(u.purpose) ||
+      !['none','publish'].includes(u.obligation) || !['no','disclosure'].includes(u.sponsor) ||
+      u.accent!=='no' || u.editorial!=='yes' || !['work','none'].includes(facts.pay) ||
+      facts.result!=='yes' || facts.rights!=='yes';
+    kind=unclear?'Рекламный характер пока не установлен':u.purpose==='organic'?
+      'Возможна органичная интеграция (п. 9 ч. 2 ст. 2 закона № 38-ФЗ)':
+      'Возможен информационный материал (п. 3 ч. 2 ст. 2 закона № 38-ФЗ)';
+    text=unclear?'Сопоставьте цель, содержание и договорённости до публикации.':
+      'Проверьте, сохраняет ли готовый материал самостоятельную ценность и нет ли в нём отдельного продвижения товара.';
+    if (u.accent==='yes') notes.push('Акцент на преимуществах товара может указывать на рекламу. Проверьте текст, кадры и ссылки.');
+    if (u.editorial==='no') notes.push('Вы не подтвердили самостоятельную ценность и независимость материала. Проверьте, кто определяет содержание.');
+    if (facts.pay==='exposure') text+=' Учтите, что оплата охвата или показа может указывать на продвижение.';
+    if (facts.pay==='barter') notes.push('Уточните, что компания получает в обмен на товар или услугу.');
+    if (u.sponsor==='disclosure') notes.push('Проверьте, ограничено ли упоминание спонсора раскрытием финансирования.');
+    if (registry && u.registry==='missing') notes.push('Отдельно проверьте запрет на предложения о финансировании владельца страницы по ч. 1.3 ст. 10.6 закона № 149-ФЗ.');
+    marking='Если материал действительно не является рекламой, рекламная маркировка и отчисления за её распространение не требуются.';
+  }
+  if (platform?.mode==='unknown') notes.push('Для выбранной площадки нет общей оценки. Проверьте конкретный ресурс и формат публикации на планируемую дату.');
+  if (facts.object==='special') notes.push('До публикации проверьте специальные требования к рекламе этой категории товаров или услуг.');
+  return {title,kind,risk:blocked?'r':'y',text,marking,issues,notes,ad};
+}
+function assessTransfer(facts) {
+  const issues=[];
+  const add=(code,reason,action)=>issues.push({code,reason,action});
+  if (facts.object==='prohibited') add('object','Вы указали, что рекламу объекта распространять нельзя. Передача файла заказчику сама по себе не означает, что изготовление рекламы допустимо.',
+    'Если заказан рекламный материал, откажитесь от его подготовки для продвижения этого объекта. Для внутренней работы уточните цель и дальнейшее использование результата.');
+  if (facts.object==='special') add('special','Для объекта предусмотрены специальные требования к рекламе.',
+    'Если заказан рекламный материал, проверьте требования к его содержанию до изготовления.');
+  if (facts.pay==='exposure') add('exposure','Оплата за показ или охват не согласуется с передачей без публикации.',
+    'Уточните, кто будет размещать материал. Если публикация предусмотрена, выберите её в шаге 03 и проверьте каждое размещение.');
+  return {title:'Передача конкретному заказчику',kind:'Без публичного распространения',
+    risk:issues.length?'y':'g',text:'Закрытая передача файлов сама по себе не является публичным распространением рекламы. Будущие публикации проверяются отдельно.',
+    issues,notes:issues.some(x=>['object','special'].includes(x.code))?
+      ['Рекламопроизводитель может отвечать за нарушение, если доказана его вина (ч. 8 ст. 38 закона № 38-ФЗ).']:[],
+    marking:'Сама передача без распространения не требует erid и не образует основания для рекламных отчислений.'};
+}
+
 function evaluate(v){const f=base.formats.find(f=>f.id===v.format),m=options(v.format).find(m=>m.id===v.model);if(!f||!m)return null;
-const facts=v.facts||{}, used=v.uses||[], validUses=used.filter(u=>['own','client'].includes(u.who));
+const facts=v.facts||{}, used=v.mode==='public' && Array.isArray(v.uses)?v.uses:[];
+const validUses=used.filter(u=>['own','client'].includes(u.who));
 const paid=['work','exposure','barter'].includes(facts.pay);
 let work=status('g','Самостоятельная работа возможна при реальном результате и законности предмета.');
 let pay=status('g','Вознаграждение за фактически выполненную работу или права возможно.');
@@ -26,30 +143,34 @@ if(facts.pay==='none')pay=status('g','Оплата не предусмотрен
 if(facts.pay==='unknown'||!facts.pay)pay=status('y','Не установлено, за что платит компания.');
 if(facts.pay==='exposure')pay=status('y','Оплата продвижения или показа аудитории — сильный рекламный признак. Оформлять как рекламу на допустимом ресурсе, если подтверждена рекламная цель.');
 if(facts.pay==='barter')pay=status('y','Оценить встречные обязательства и стоимость предоставленного блага.');
-if(facts.object==='unknown'||!facts.object)work=status('y','Уточнить объект работы и применимые ограничения.');
+if(unknown(facts.object))work=status('y','Уточните объект работы и применимые ограничения.');
+if(facts.object==='prohibited') {
+  work=status('y','Разграничьте самостоятельную работу и изготовление рекламы. Проверьте задание и предполагаемое использование материала до начала работы.');
+  if(facts.pay==='work' && facts.result==='yes') pay=status('y','Уточните, за какой результат платит компания. Вознаграждение за работу не устраняет запрет на рекламу объекта.');
+}
+if(facts.object==='special' && work.risk==='g')work=status('y','Проверьте, какие требования действуют для этой категории и для изготовления рекламного материала.');
 if(facts.rights==='yes')rights=status('g','По указанным сведениям права и допустимые способы использования согласованы.');
 if(facts.rights==='no')rights=status('y','До использования результата получить необходимые права и согласия.');
 if(facts.profession==='unknown'||!facts.profession){work=status('y','Уточнить профессиональный статус и специальные ограничения.');pay=status('y','Уточнить применимость профессиональных запретов.');}
 if(['medical','pharma'].includes(facts.profession)){
  if(facts.company==='regulated'&&paid){if(facts.profession==='medical'&&['science','teaching','clinical'].includes(facts.medwork)){pay=status('y','Возможно узкое исключение ст. 74 323-ФЗ при реальной научной, педагогической деятельности или предусмотренных законом исследованиях/испытаниях. Проверить статус, договор, конфликт интересов; подарки не входят в исключение для вознаграждений.');}else if(facts.medwork==='unknown'||!facts.medwork){pay=status('y','Определить точный предмет работы и применимость исключения ст. 74 323-ФЗ.');}else {pay=status('r','Если ст. 74 323-ФЗ применима, денежное вознаграждение или подарок от указанной компании вне законного исключения запрещены. Для фармработника не переносить исключения медработника автоматически.');}}
- else if(facts.company!=='ordinary'||facts.pay==='unknown')pay=status('y','Проверить категорию компании, вознаграждение и ст. 74–75 323-ФЗ.');
- if(facts.patient==='yes'){work=facts.profession==='medical'&&facts.medwork==='clinical'?status('y','Проверить предусмотренное законом исключение для договора о клиническом исследовании или испытании; обычные рекламные рекомендации не разрешаются.'):status('r',facts.profession==='medical'?'Договорённость о назначении или рекомендации пациентам продукции охваченной компании запрещена в случаях ст. 74 323-ФЗ.':'Соглашение о предложении населению определённых лекарственных препаратов или медицинских изделий запрещено по ч. 2 ст. 74 323-ФЗ.');}
- if(facts.patient==='unknown'&&work.risk==='g')work=status('y','Уточнить отсутствие запрещённых соглашений с компанией.');
+ else if(facts.pay!=='none' && (facts.company!=='ordinary'||facts.pay==='unknown'))pay=status('y','Проверить категорию компании, вознаграждение и ст. 74–75 323-ФЗ.');
+ if(facts.patient==='yes' && facts.company!=='regulated')work=status('y','Сверьте ответы о компании и соглашении с ней. Уточните, применяется ли ст. 74 закона № 323-ФЗ.');
+ else if(facts.patient==='yes'){work=facts.profession==='medical'&&facts.medwork==='clinical'?status('y','Проверить предусмотренное законом исключение для договора о клиническом исследовании или испытании; обычные рекламные рекомендации не разрешаются.'):status('r',facts.profession==='medical'?'Договорённость о назначении или рекомендации пациентам продукции охваченной компании запрещена в случаях ст. 74 323-ФЗ.':'Соглашение о предложении населению определённых лекарственных препаратов или медицинских изделий запрещено по ч. 2 ст. 74 323-ФЗ.');}
+ if((unknown(facts.patient)||unknown(facts.company))&&work.risk==='g')work=status('y','Уточнить отсутствие запрещённых соглашений с компанией.');
 }
-const results=validUses.map(u=>{const p=base.platforms.find(p=>p.id===u.platform);const title=(u.who==='own'?'Автор':'Заказчик')+' → '+(p?.name||'площадка не выбрана');
-const ad=u.purpose==='promote'||u.sponsor==='promo'||u.obligation==='promotion';
-const unresolved=!p||p.mode==='private'||!['info','organic','promote'].includes(u.purpose)||!['none','publish','promotion'].includes(u.obligation)||!['no','promo','disclosure'].includes(u.sponsor)||u.accent!=='no'||u.editorial!=='yes'||facts.pay==='exposure'||facts.pay==='barter'||facts.pay==='unknown'||facts.result!=='yes'||facts.rights!=='yes';
-const blocked=p&&['blocked','transition'].includes(p.mode)||u.resource==='blocked'||u.registry==='missing';
-let r=status('y','Самостоятельная информационная или органичная публикация возможна, но нужно установить фактическую цель, содержание и договорённости.');let kind='Не установлено';
-if(ad){kind='Признаки рекламы';r=blocked||facts.object==='prohibited'||u.medimage==='forbidden'?status('r','Рекламное размещение недопустимо по указанным обстоятельствам. Маркировка не снимает запрет.'):status('y','Рекламное размещение возможно только на допустимом ресурсе при соблюдении требований к содержанию, маркировке и учёту.');}
-else if(!unresolved){kind=u.purpose==='organic'?'Возможна органичная интеграция (п. 9 ч. 2 ст. 2)':'Возможен информационный материал (п. 3 ч. 2 ст. 2)';r=status('y','При указанных условиях возможен нерекламный материал. Это предварительная квалификация конкретной публикации, а не разрешение ФАС.');}
-if(!ad&&(u.accent==='yes'||facts.pay==='exposure'||u.sponsor==='disclosure'))r=status('y','Есть обстоятельства, требующие индивидуальной квалификации: рекламные акценты, оплата охвата или раскрытие спонсора. Не размещать рекламу на запрещённом ресурсе.');
-if(!ad&&u.registry==='missing')r=status('y','Нерекламная публикация оценивается отдельно; для страницы без обязательного включения в перечень РКН также проверить запрет предложений о финансировании владельца.');
-if(!p||p.mode==='unknown'||u.resource!=='clear'||u.registry!=='clear'||facts.object!=='ordinary')if(r.risk!=='r')r.text+=' Уточнить статус ресурса, перечень РКН и применимые специальные требования.';
-return {title,kind,...r,marking:ad?(r.risk==='r'?'Не размещать.':'Для допустимой интернет-рекламы: erid, «Реклама», сведения о рекламодателе, ЕРИР; 3% — по роли и доходу.'): 'Если материал действительно не реклама, рекламная маркировка и отчисления не требуются. При неустановленной квалификации сначала определить её.'};});
-if(v.mode==='private')results.push({title:'Передача конкретному заказчику',kind:'Без публичного распространения',...status('g','Закрытая передача сама по себе не является распространением. Требования к изготовлению рекламного материала сохраняются; будущие размещения оцениваются отдельно.'),marking:'Само изготовление/передача не образует обязанности по маркировке и 3% только из этой роли.'});
+const results=validUses.map((u,i)=>assessPublication(u,i,facts));
+if(v.mode==='private') results.push(assessTransfer(facts));
+const pending=unanswered(facts,validUses);
+if(!results.length) pending.push({key:'mode',label:'Как будет использован результат работы?'});
 if(!results.length)results.push({title:'Использование не указано',kind:'Не установлено',...status('y','Укажите фактические публикации или закрытую передачу.'),marking:'Зависит от фактического использования.'});
-const risk=[work,pay,rights,...results].some(x=>x.risk==='r')?'r':[work,pay,rights,...results].some(x=>x.risk==='y')?'y':'g';return {format:f,model:m,work,pay,rights,results,risk};}
+const risk=[work,pay,rights,...results].some(x=>x.risk==='r')?'r':pending.length||[work,pay,rights,...results].some(x=>x.risk==='y')?'y':'g';
+return {format:f,model:m,work,pay,rights,results,pending,risk};}
 const sources=[...base.sources,['ФАС: сообщение от 14.12.2026','https://www.consultant.ru/law/hotdocs/96677.html','Переходный период завершается 31.12.2026; оригинал на сайте ведомства не получен.'],['ГК РФ, ст. 1296','https://www.consultant.ru/document/cons_doc_LAW_64629/e1a2a66199f94c314b8613a44d2abbad7203f7ee/','Создание произведения по заказу исполнителем, не являющимся его автором.'],['ПП РФ № 1224','https://www.consultant.ru/document/cons_doc_LAW_512361/','Отчисления за распространение интернет-рекламы; отдельно проверять посредников.']];
-const api={...base,sources,models,matrix,options,evaluate};if(typeof module!=='undefined')module.exports=api;else root.OrganicModels=api;
+sources.push(
+  ['Закон № 38-ФЗ, ст. 5','https://www.consultant.ru/document/cons_doc_LAW_58968/f67f81c57fdcdacc2643d19d59369f7e185e1156/','Образы медицинских и фармацевтических работников, перечень РКН и ограничения площадок.'],
+  ['Закон № 38-ФЗ, ст. 7','https://www.consultant.ru/document/cons_doc_LAW_58968/3bfc26317bd01efad6f67aadf9981b248a57ef4b/','Объекты, реклама которых не допускается.'],
+  ['Руководство ФАС № 1079/23, раздел IV','https://www.consultant.ru/document/cons_doc_LAW_478673/4dba8eb707d2a2132f35a8cc4f396b53e857b352/','Образы медицинских и фармацевтических работников и исключения.']
+);
+const api={...base,sources,models,matrix,options,evaluate,asksRegistry,asksImage,asksWork,isAd,hasProfession};if(typeof module!=='undefined')module.exports=api;else root.OrganicModels=api;
 })(typeof window!=='undefined'?window:globalThis);
